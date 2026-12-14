@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Der Fall der verschwundenen Prozente</title>
+<meta name="claude:search" content="Ein Escape-Lernpfad im Stil eines Detektivbüros zur Prozentrechnung und Zinsrechnung für Klasse 7. Schülerinnen und Schüler öffnen Raum für Raum, sehen ein Lernvideo, lesen Merknotizen, bearbeiten eine Fallakte und knacken einen Tresor mit Zufallsaufgaben. Im letzten Raum wartet ein Endgegner mit einem gemischten Abschlusstest. Ähnlich einem digitalen Escape Room oder Lernspiel.">
+<meta name="claude:search" content="Ein gezeichnetes 2D-Escape-Game im Stil eines alten Detektivbüros zum Thema Prozentrechnung und Zinsen. Lernende gehen durch einen Flur mit Milchglastüren und arbeiten in sieben Räumen der Reihe nach Beweisvideo, Ermittlungsnotizen, Fallakte und Tresor ab. Jeder geknackte Tresor liefert einen Buchstaben für den Code des Chefbüros. Noir-Atmosphäre mit Regen am Fenster, grüner Schreibtischlampe und Pinnwand mit roten Fäden.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Nunito:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1d2421;--paper:#fbfaf6;--acc:#c8322b;--acc2:#a3231d;--gold:#e2b84f;--grn:#1f6b4a;--dark:#14191a;--soft:#eceae2;--line:#d8d4c8;--ok:#1f7a4f;--bad:#b3261e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--dark);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100dvh}
+h1,h2,h3,h4{font-family:"Special Elite",Courier,monospace;font-weight:400;line-height:1.1;margin:0 0 .4em}
+button{font:800 17px Nunito,sans-serif;min-height:46px;padding:10px 20px;border-radius:12px;border:0;cursor:pointer;background:var(--acc);color:#fff;display:inline-flex;align-items:center;gap:8px}
+button.sec{background:var(--soft);color:var(--ink)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,summary:focus-visible,.hs:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+input{font:700 20px Nunito,sans-serif;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--ink);min-height:48px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;line-height:1.15;margin:0 .12em}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 .2em}
+.mx{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));background:#0d1112;color:#efe9da;border-bottom:2px solid #2a3230}
+#where{font:22px/1.1 "Special Elite",monospace;color:#fff}
+#sub{font-size:14px;opacity:.8}
+#chk{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0;font-size:14px}
+#chk li{padding:4px 10px;border-radius:99px;background:#222a29;color:#9aa5a1}
+#chk li.now{background:var(--acc);color:#fff;font-weight:800}
+#chk li.done{background:#1d3d2e;color:#9de3bd}
+.tr{display:flex;gap:8px;align-items:center}
+.lt{display:flex;gap:3px}
+.lt span{width:26px;height:30px;border-radius:5px;background:#262e2d;color:#fff;display:grid;place-items:center;font:20px "Special Elite",monospace}
+.lt span.on{background:var(--acc)}
+#menu{min-height:44px;padding:8px 14px;background:#262e2d}
+#stage{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#0b0e0f}
+#stage.hub{overflow-x:auto;overflow-y:hidden;justify-content:flex-start;-webkit-overflow-scrolling:touch}
+#stage svg{display:block;max-width:100%;max-height:100%;width:100%;height:100%}
+#stage.hub svg{height:100%;width:auto;max-width:none;flex:none;margin:0 auto}
+#cap{background:#0d1112;color:#efe9da;padding:10px max(14px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));font:17px/1.45 "Special Elite",monospace;border-top:2px solid #2a3230;min-height:52px}
+#cap b{color:var(--gold);font-weight:400}
+.hs{cursor:pointer}
+.hs .hl{opacity:0;transition:opacity .2s}
+.hs:hover .hl,.hs:focus .hl{opacity:1}
+.hs:focus{outline:none}
+.pulse{animation:pu 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pu{50%{transform:scale(1.14)}}
+.rain{animation:rn .7s linear infinite}
+@keyframes rn{to{transform:translate(-14px,60px)}}
+.flick{animation:fl 6s infinite}
+@keyframes fl{0%,92%,100%{opacity:1}94%{opacity:.55}96%{opacity:.9}}
+#toast{position:fixed;z-index:7;left:50%;top:22%;transform:translateX(-50%);background:var(--paper);color:var(--ink);border:3px solid var(--acc);border-radius:12px;padding:12px 18px;font:18px "Special Elite",monospace;max-width:min(90vw,480px);text-align:center;display:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#toast.show{display:block}
+</style>
+<header id="top">
+  <div><div id="where">Detektei Kommarius</div><div id="sub"></div></div>
+  <ul id="chk"></ul>
+  <div class="tr"><div id="lt" class="lt" aria-label="Gefundene Buchstaben"></div><button id="menu">Menü</button></div>
+</header>
+<main id="stage"></main>
+<div id="cap" role="status"></div>
+<div id="toast" role="alert"></div>
+
+<style>
+.ov{position:fixed;inset:0;z-index:10;background:rgba(5,8,8,.78);display:none;align-items:center;justify-content:center;padding:14px}
+.ov.show{display:flex}
+.pan{background:var(--paper);border-radius:10px;width:min(880px,100%);max-height:calc(100% - 8px);overflow:auto;padding:clamp(16px,3vw,30px);position:relative;box-shadow:0 20px 60px rgba(0,0,0,.6);border-top:10px solid #d9b56b}
+.pan .x{position:sticky;top:0;float:right;margin:-6px -6px 0 10px;z-index:2}
+.pan h2{font-size:clamp(26px,4vw,36px)}
+#start .pan{background:#1a201f;color:#efe9da;border-top-color:var(--acc)}
+#start h1{font-size:clamp(36px,6vw,58px);color:#fff}
+#start .tag{color:var(--gold);font-weight:800}
+#start p{font-size:18px}
+#start details{margin-top:16px;background:rgba(255,255,255,.06);border-radius:10px;padding:6px 14px}
+#start summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+.steps4{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0 18px}
+.steps4 div{background:rgba(255,255,255,.07);border-radius:10px;padding:10px 12px;border-left:4px solid var(--acc)}
+.steps4 b{display:block;font:19px "Special Elite",monospace;color:#fff}
+.small{font-size:14px;opacity:.85}
+.vid{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.vlink{display:inline-block;margin-top:6px;font-weight:700;color:var(--acc2)}
+.merk{border:3px solid var(--ink);border-radius:8px;padding:14px 18px;background:#fff}
+.merk h4{font-size:22px}
+.merk ul,.merk ol{margin:.2em 0;padding-left:1.3em}
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}
+.ex div{border:2px solid var(--line);border-radius:8px;padding:10px 14px;font-size:19px;background:#fff}
+.ex small{display:block;font-size:14px;opacity:.8}
+.warn{margin-top:12px;border-left:5px solid var(--acc);padding:8px 14px;background:#fff;border-radius:0 8px 8px 0}
+.mat{border:2px dashed #b9a77a;border-radius:8px;padding:14px 18px;font-size:18px;background:#fff}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.dots{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.dots i{width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px}
+.dots i.ok{background:var(--ok);color:#fff}.dots i.no{background:var(--bad);color:#fff}.dots i.cur{outline:3px solid var(--acc)}
+.q{font-size:22px;line-height:1.6;margin:6px 0 14px}
+.q .calc{font-size:28px;font-weight:800}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row input{flex:1 1 200px;max-width:320px}
+.fb{margin-top:14px;padding:12px 16px;border-radius:10px;font-size:18px;display:none}
+.fb.show{display:block}
+.fb.ok{background:#e3f4ec;border:2px solid var(--ok)}
+.fb.no{background:#fbe6e4;border:2px solid var(--bad)}
+.fb.info{background:var(--soft);border:2px solid var(--line)}
+.fmt{font-size:14px;opacity:.85;margin-top:8px}
+.result{text-align:center;padding:10px}
+.result .big{font:clamp(70px,14vw,120px)/1 "Special Elite",monospace;color:var(--acc)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.opts button{justify-content:flex-start;text-align:left;font-size:18px;min-height:54px;border:2px solid var(--line)}
+.opts button.right{background:#e3f4ec;border-color:var(--ok)}.opts button.wrong{background:#fbe6e4;border-color:var(--bad)}
+.opts button:disabled{opacity:1}
+.tiles{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.tiles span{width:56px;height:64px;border-radius:6px;background:#1d2421;color:#fff;font:38px "Special Elite",monospace;display:grid;place-items:center}
+</style>
+<div id="start" class="ov show"><div class="pan">
+  <div class="tag" id="stag"></div>
+  <h1 id="stitle"></h1>
+  <div id="sintro"></div>
+  <p>In jedem Raum folgst du vier Hinweisen <b>der Reihe nach</b>. Jeder geknackte Tresor verrät einen Buchstaben des Codes für das Chefbüro.</p>
+  <div class="steps4">
+    <div><b>1 Beweisvideo</b>Am alten Fernseher</div>
+    <div><b>2 Notizen</b>An der Pinnwand</div>
+    <div><b>3 Fallakte</b>Auf dem Schreibtisch – dein Trainingsblatt</div>
+    <div><b>4 Tresor</b><span id="sneed"></span></div>
+  </div>
+  <p class="small">Tippe auf Türen und Gegenstände. Im Flur kannst du nach links und rechts wischen.</p>
+  <button id="go">Fall übernehmen</button>
+  <details id="teach"><summary>Für Lehrkräfte</summary>
+    <p class="small">Der Fortschritt wird nur auf diesem Gerät gespeichert. Mit dem Lehrkraft-Code öffnen sich alle Räume und Hinweise, und das Lösungswort wird angezeigt.</p>
+    <div class="row"><input id="tcode" type="password" autocomplete="off" placeholder="Lehrkraft-Code" aria-label="Lehrkraft-Code"><button id="tbtn" class="sec">Freischalten</button></div>
+    <p id="tout" class="small"></p>
+    <button id="reset" class="sec">Fortschritt löschen</button>
+    <p class="small" id="squelle"></p>
+  </details>
+</div></div>
+<div id="modal" class="ov"><div class="pan"><button class="x sec" id="mx" aria-label="Schließen">Schließen</button><div id="mb"></div></div></div>
+
+<script>
+{
+/* ===== ENGINE MATHE: Bruch- und Dezimal-Werkzeuge (nicht ändern) ===== */
+/* ---------- Bruch-Werkzeuge ---------- */
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const F=(n,d=1)=>{if(d<0){n=-n;d=-d}const g=gcd(n,d)||1;return{n:n/g,d:d/g}};
+const mul=(x,y)=>F(x.n*y.n,x.d*y.d), dv=(x,y)=>F(x.n*y.d,x.d*y.n), add=(x,y)=>F(x.n*y.d+y.n*x.d,x.d*y.d), sub=(x,y)=>F(x.n*y.d-y.n*x.d,x.d*y.d);
+const eq=(x,y)=>x.n===y.n&&x.d===y.d;
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[ri(0,a.length-1)];
+const cop=(lo,hi)=>{const b=ri(lo,hi);let a;do{a=ri(1,b-1)}while(gcd(a,b)!==1);return[a,b]};
+const P=k=>10**k;
+const f=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const mx=(w,n,d)=>`<span class="mx">${w}${f(n,d)}</span>`;
+const fH=x=>x.d===1?`${x.n}`:f(x.n,x.d);
+const show=x=>{if(x.d===1)return `${x.n}`;if(x.n>x.d){const w=Math.floor(x.n/x.d);return `${f(x.n,x.d)} = ${mx(w,x.n-w*x.d,x.d)}`}return f(x.n,x.d)};
+const decs=x=>{let k=0;while(P(k)%x.d!==0&&k<15)k++;return k};
+const D=x=>{const k=decs(x);let m=Math.abs(x.n*(P(k)/x.d));let s=String(Math.round(m));if(k>0){s=s.padStart(k+1,'0');s=s.slice(0,-k)+','+s.slice(-k);s=s.replace(/0+$/,'').replace(/,$/,'')}let[i,p]=s.split(',');if(i.length>4)i=i.replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (x.n<0?'−':'')+i+(p?','+p:'')};
+const dec=(n,k)=>F(n,P(k));
+const nz=(lo,hi)=>{let n;do{n=ri(lo,hi)}while(n%10===0);return n};
+
+function parse(s){
+  s=s.trim().replace(/[−–]/g,'-').replace(/[  ]/g,' ').replace(/\s+/g,' ');
+  if(!s)return null;let m;
+  if(s.includes('/')){
+    s=s.replace(/\s*\/\s*/,'/');
+    if(m=s.match(/^(\d+) (\d+)\/(\d+)$/)){const w=+m[1],n=+m[2],d=+m[3];if(!d)return null;return{val:F(w*d+n,d),kind:'mixed',red:gcd(n,d)===1&&n<d}}
+    if(m=s.match(/^(-?\d+)\/(\d+)$/)){const n=+m[1],d=+m[2];if(!d)return null;return{val:F(n,d),kind:'frac',red:gcd(n,d)===1}}
+    return null}
+  s=s.replace(/ /g,'');
+  if(m=s.match(/^(-?)(\d*)(?:[.,](\d+))?$/)){if(!m[2]&&!m[3])return null;const fr=m[3]||'';const n=+((m[2]||'0')+fr)*(m[1]?-1:1);return{val:F(n,P(fr.length)),kind:fr?'dec':'int',red:true}}
+  return null}
+
+
+/* Aufgaben-Bausteine (siehe references/inhalt-format.md) */
+const T=(q,ans,mode,sol,hint)=>({q,ans,mode,sol,hint});
+const MC=(q,opts,sol,hint)=>({q,opts,mode:'mc',sol:sol||'Richtig ist: <b>'+opts[0]+'</b>',hint});
+const TXT=(q,ans,sol,hint)=>({q,ans:[].concat(ans),mode:'text',sol:sol||'Richtig ist: <b>'+[].concat(ans)[0]+'</b>',hint});
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ===== INHALT: Mathematik Klasse 7 – Prozentrechnung und Zinsrechnung (Kapitel III, ohne Zinseszinsen) ===== */
+const CONFIG={
+  key:'detektei-m7-prozent',
+  fach:'Mathematik', klasse:'7', thema:'Prozentrechnung und Zinsen',
+  fallname:'Der Fall der verschwundenen Prozente',
+  einleitung:'<p>In der Stadt stimmt nichts mehr: Preisschilder sind gefälscht, Rabatte erfunden und Sparbücher manipuliert. Hinter allem steckt eine Bande unter ihrem Anführer, dem <b>Rabattkönig</b>. Er hat die Detektei Kommarius verriegelt und das Beweismaterial im Tresor des Chefbüros eingeschlossen.</p><p>Knacke Raum für Raum die Tresore. Im letzten Raum wartet der Rabattkönig selbst auf sein Verhör.</p>',
+  wortHinweis:'Gesucht ist das, womit die Bande die Leute getäuscht hat: ein Preisnachlass.',
+  abschluss:'Der Tresor im Chefbüro springt auf. Darin liegen alle gefälschten Preisschilder und Kassenbons. Der Rabattkönig ist überführt! Detektivin Kommarius schüttelt dir die Hand: Du kannst jetzt Prozentsätze, Prozentwerte und Grundwerte sicher berechnen, prozentuale Änderungen durchschauen und Zinsen ausrechnen.',
+  lehrercode:'kgn7',
+  aufgabenProTest:6, mindestRichtig:5,
+  quellen:'Lernvideos: YouTube (eingebettet über youtube-nocookie.com). Buch: Kapitel III Prozentrechnung – Zinsrechnung – gibt es im Unterricht.'
+};
+const WORD='RABATT';
+
+/* ---------- eigene Helfer ---------- */
+const PZ='<div class="fmt">Gib nur die Zahl an, ohne %-Zeichen.</div>';
+const NUM='<div class="fmt">Gib nur die Zahl an, ohne Einheit und ohne Tausenderpunkt.</div>';
+const CENT='<div class="fmt">Runde auf Cent. Gib nur die Zahl an, z. B. 3,45.</div>';
+const pp=p=>F(p,100);                                   /* Prozentsatz als Bruch */
+const eu=x=>{const c=Math.round(x.n*100/x.d);let s=String(c).padStart(3,'0'),i=s.slice(0,-2),k=s.slice(-2);if(i.length>4)i=i.replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (k==='00'?i:i+','+k)+' €'};
+const rc=x=>F(Math.floor((2*x.n*100+x.d)/(2*x.d)),100);  /* auf Cent runden (positiv) */
+const pf=x=>D(x)+' %';
+const ZS=[dec(5,1),dec(8,1),F(1),dec(12,1),dec(15,1),F(2),dec(25,1),F(3),dec(35,1)];
+const MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+
+/* ---------- Aufgaben-Generatoren ---------- */
+const G=[
+ /* 1 Prozentsätze berechnen */
+ [()=>{const G0=pick([20,25,50,200,400,500]);let p;do{p=ri(1,19)*5}while(p*G0%100);const W=p*G0/100;return T(`<b>Berechne</b> den Prozentsatz im Kopf.<div class="calc">${W} von ${G0}</div>${PZ}`,F(p),'num',`p = ${f(W,G0)} = ${f(p,100)} = ${p} %`,'Erweitere oder kürze den Bruch W/G so, dass im Nenner 100 steht.')},
+  ()=>{const G0=pick([40,60,80,120,150,250,300,400,600]);let p;do{p=ri(2,98)}while(p*G0%100);const W=p*G0/100;return T(`Im Archiv liegen ${G0} Akten. ${W} davon hat das Team schon durchsucht. <b>Berechne</b>, wie viel Prozent das sind.${PZ}`,F(p),'num',`G = ${G0}, W = ${W}<br>p = ${f(W,G0)} = ${D(F(W,G0))} = ${p} %`,'Alle Akten sind der Grundwert. Teile den Prozentwert durch den Grundwert.')},
+  ()=>{const[u,v,m,ctx]=pick([['min','1 h',60,'Eine Beschattung dauert ${v}. Davon waren ${W} ${u} spannend.'],['s','1 min',60,'Ein abgehörter Funkspruch dauert ${v}. Davon waren ${W} ${u} verschlüsselt.']]),W=ri(1,19)*3,p=W*100/m;return T(`${ctx.replace('${v}',v).replace('${W}',W).replace('${u}',u)} <b>Berechne</b> den Prozentsatz.${PZ}`,F(p),'num',`${v} = ${m} ${u}<br>p = ${f(W,m)} = ${D(F(W,m))} = ${p} %`,`Rechne ${v} zuerst in ${u} um.`)},
+  ()=>{let G0,p;do{G0=ri(2,15)*20;p=pick([10,15,20,25,30,35,40,45,50,60])}while(G0*p%100);const N=G0-G0*p/100;return T(`Ein Trenchcoat wird von ${G0} € auf ${N} € reduziert. <b>Berechne</b>, um wie viel Prozent der Preis gesenkt wurde.${PZ}`,F(p),'num',`Preisnachlass: W = ${G0} € − ${N} € = ${G0-N} €<br>G = ${G0} € (alter Preis)<br>p = ${f(G0-N+' €',G0+' €')} = ${D(F(G0-N,G0))} = ${p} %`,'Berechne zuerst, um wie viel Euro der Preis gesunken ist. Grundwert ist der alte Preis.')},
+  ()=>{const a=ri(4,12)*5,b=a+ri(1,4)*5,neu=Math.random()<.5;return MC(neu?`Eine Lupe kostete ${a} €, jetzt kostet sie ${b} €. Du willst wissen, um wie viel Prozent der <b>neue Preis</b> höher ist <b>als der alte Preis</b>. <b>Gib an</b>, was der Grundwert ist.`:`Eine Lupe kostete ${a} €, jetzt kostet sie ${b} €. Du willst wissen, um wie viel Prozent der <b>alte Preis</b> niedriger war <b>als der neue Preis</b>. <b>Gib an</b>, was der Grundwert ist.`,neu?[`der alte Preis (${a} €)`,`der neue Preis (${b} €)`,`der Preisunterschied (${b-a} €)`,'100 €']:[`der neue Preis (${b} €)`,`der alte Preis (${a} €)`,`der Preisunterschied (${b-a} €)`,'100 €'],`Der Grundwert steht hinter dem Wort „als“. Hier also: <b>${neu?`der alte Preis (${a} €)`:`der neue Preis (${b} €)`}</b>.`,'Achte auf das Wort „als“.')},
+  ()=>{let G0,p;do{G0=pick([20,25,40,50,80]);p=ri(11,30)*10}while(G0*p%100);const W=G0*p/100,mehr=Math.random()<.5;return T(mehr?`Letztes Jahr hat die Detektei ${G0} Fälle gelöst, dieses Jahr ${W}. <b>Berechne</b>, um wie viel Prozent es dieses Jahr mehr Fälle sind.${PZ}`:`Letztes Jahr hat die Detektei ${G0} Fälle gelöst, dieses Jahr ${W}. <b>Berechne</b>, wie viel Prozent der Fälle vom letzten Jahr das sind.${PZ}`,F(mehr?p-100:p),'num',`G = ${G0} (letztes Jahr), W = ${W}<br>p = ${f(W,G0)} = ${D(F(W,G0))} = ${p} %${mehr?`<br>Das sind ${p} % − 100 % = <b>${p-100} %</b> mehr.`:''}`,mehr?'Berechne zuerst, wie viel Prozent es insgesamt sind. Ziehe dann 100 % ab.':'Prozentsätze können auch über 100 % liegen.')}],
+ /* 2 Prozentwerte berechnen */
+ [()=>{const p=pick([1,10,20,25,50,75]),st=100/gcd(p,100),G0=st*ri(2,Math.max(2,Math.floor(400/st))),u=pick(['kg','m','€','g']),W=G0*p/100;return T(`<b>Berechne</b> den Prozentwert im Kopf.<div class="calc">${p} % von ${G0} ${u}</div>${NUM}`,F(W),'num',`${p} % = ${f(p,100)}${F(p,100).n===p?'':' = '+fH(F(p,100))}<br>${fH(F(p,100))} von ${G0} ${u} = ${W} ${u}`,p===1?'1 % ist der hundertste Teil.':p===10?'10 % ist der zehnte Teil.':p===20?'20 % ist ein Fünftel.':p===25?'25 % ist ein Viertel.':p===50?'50 % ist die Hälfte.':'75 % sind drei Viertel.')},
+  ()=>{const p=ri(2,95),G0=ri(2,40)*50,W=mul(pp(p),F(G0));return T(`<b>Berechne</b> den Prozentwert.<div class="calc">G = ${G0}; p = ${p} %</div>`,W,'num',`W = p · G = ${D(pp(p))} · ${G0} = ${D(W)}`,'W = p · G. Schreibe den Prozentsatz als Dezimalzahl.')},
+  ()=>{const p=ri(1,19)*5,G0=ri(11,49),W=mul(pp(p),F(G0));return T(`Die große Pinnwand ist ${G0} dm² groß. Etwa ${p} % davon sind mit Beweisfotos beklebt. <b>Berechne</b> die Fläche mit Fotos.${NUM}`,W,'num',`Dreisatz: 100 % ≙ ${G0} dm² → 1 % ≙ ${D(F(G0,100))} dm² → ${p} % ≙ <b>${D(W)} dm²</b>`,'Berechne zuerst, wie viel 1 % ist.')},
+  ()=>{const G0=ri(4,40)*5,p=pick([10,15,20,25,30,40,50]),N=mul(F(G0),pp(100-p));return T(`Ein Fernglas kostet ${G0} €. Im Ausverkauf gibt es ${p} % Rabatt. <b>Berechne</b> den neuen Preis.${NUM}`,N,'num',`Neuer Preis = 100 % − ${p} % = ${100-p} % des alten Preises<br>W = ${D(pp(100-p))} · ${G0} € = <b>${eu(N)}</b>`,`Der neue Preis ist ${100-p} % des alten Preises.`)},
+  ()=>{const G0=ri(2,40)*5,p=pick([5,10,15,20,25,30]),N=mul(F(G0),pp(100+p));return T(`Die Miete für die Pinnwand-Zentrale beträgt ${G0} €. Sie wird um ${p} % erhöht. <b>Berechne</b> die neue Miete.${NUM}`,N,'num',`Neue Miete = 100 % + ${p} % = ${100+p} % der alten Miete<br>W = ${D(pp(100+p))} · ${G0} € = <b>${eu(N)}</b>`,`Die neue Miete ist ${100+p} % der alten Miete.`)},
+  ()=>{const p=pick([5,10,15,20,25,30,40]),up=Math.random()<.5,r=D(pp(up?100+p:100-p));return MC(`Ein Preis wird um ${p} % ${up?'erhöht':'gesenkt'}. <b>Gib an</b>, mit welcher Zahl du den alten Preis multiplizieren musst, um den neuen Preis zu erhalten.`,[r,D(pp(p)),D(pp(up?100-p:100+p)),String(up?100+p:100-p)],`${up?'100 % + ':'100 % − '}${p} % = ${up?100+p:100-p} % = <b>${r}</b>`,'Wie viel Prozent des alten Preises ist der neue Preis? Schreibe das als Dezimalzahl.')}],
+ /* 3 Grundwerte berechnen */
+ [()=>{const p=pick([1,5,10,20,25,50]),st=100/gcd(p,100),G0=st*ri(2,Math.max(2,Math.floor(1500/st))),W=G0*p/100;return T(`<b>Gib an</b>, wie viel 100 % sind. Rechne im Kopf.<div class="calc">${p} % sind ${W}</div>${NUM}`,F(G0),'num',`${p} % ≙ ${W} → 100 % ≙ ${W} · ${100/p} = ${G0}`,`Wie oft passen ${p} % in 100 %?`)},
+  ()=>{const p=pick([30,40,60,70,80,12,15,35,45,75]),st=100/gcd(p,100),G0=st*ri(2,Math.max(2,Math.floor(600/st))),W=G0*p/100;return T(`<b>Berechne</b> den Grundwert.<div class="calc">${p} % entsprechen ${W}</div>${NUM}`,F(G0),'num',`G = W : p = ${W} : ${D(pp(p))} = ${G0}<br><small>Dreisatz: ${p} % ≙ ${W} → 1 % ≙ ${D(F(W,p))} → 100 % ≙ ${G0}</small>`,'G = W : p. Oder Dreisatz: erst 1 %, dann 100 %.')},
+  ()=>{const G0=ri(4,40)*5,p=pick([10,20,25,30,40,50]),N=mul(F(G0),pp(100-p));return T(`Nach ${p} % Rabatt kostet ein Diktiergerät nur noch ${eu(N)}. <b>Berechne</b> den ursprünglichen Preis.${NUM}`,F(G0),'num',`Der neue Preis entspricht 100 % − ${p} % = ${100-p} % des alten Preises.<br>G = ${eu(N)} : ${D(pp(100-p))} = <b>${G0} €</b>`,`Der neue Preis ist nicht 100 %, sondern ${100-p} %.`)},
+  ()=>{const n=ri(10,400),b=mul(F(n),F(119,100));return T(`Auf einer Rechnung für einen Aktenschrank steht der Preis inklusive 19 % Mehrwertsteuer: ${eu(b)}. <b>Berechne</b> den Preis ohne Mehrwertsteuer.${NUM}`,F(n),'num',`Preis mit MwSt. = 100 % + 19 % = 119 % des Preises ohne MwSt.<br>G = ${eu(b)} : 1,19 = <b>${n} €</b>`,'Der Preis mit Mehrwertsteuer entspricht 119 %.')},
+  ()=>{const G0=ri(2,30)*20,p=pick([5,10,20,25,50]),N=G0*(100+p)/100;return T(`Die Miete für das Archiv wurde um ${p} % erhöht. Sie beträgt jetzt ${N} €. <b>Berechne</b> die Miete vor der Erhöhung.${NUM}`,F(G0),'num',`Neue Miete = ${100+p} % der alten Miete.<br>G = ${N} € : ${D(pp(100+p))} = <b>${G0} €</b>`,`Die neue Miete ist ${100+p} % der alten Miete.`)},
+  ()=>{const p=pick([10,20,25,40]),N=ri(3,30)*4,k=D(pp(100-p));return MC(`Ein Paar Handschuhe kostet nach ${p} % Rabatt noch ${N} €. <b>Gib an</b>, mit welcher Rechnung du den alten Preis erhältst.`,[`${N} € : ${k}`,`${N} € · ${k}`,`${N} € : ${D(pp(p))}`,`${N} € · ${D(pp(100+p))}`],`Der neue Preis ist ${100-p} % = ${k} des alten Preises. Also G = W : p = <b>${N} € : ${k}</b>.`,'Gesucht ist der Grundwert. Welche Formel brauchst du dafür?')}],
+ /* 4 Überall Prozente */
+ [()=>{const t=ri(0,2),p=ri(2,19)*5,G0=ri(3,40)*10,W=ri(3,40),names=['Prozentwert','Prozentsatz','Grundwert'],q=[`${p} % von ${G0} kg`,`${W} von ${G0} Personen`,`${p} % sind ${G0} €`][t],r=[0,1,2][t],o=[names[r]].concat(names.filter((_,k)=>k!==r));return MC(`<b>Entscheide</b>, welche Größe gesucht ist.<div class="calc">${q}</div>`,o,`Gesucht ist der <b>${names[r]}</b>. ${['Gegeben sind Prozentsatz und Grundwert.','Gegeben sind Prozentwert und Grundwert.','Gegeben sind Prozentsatz und Prozentwert.'][t]}`,'Markiere zuerst, was gegeben ist: Steht ein %-Zeichen da? Steht „von“ vor einer Zahl?')},
+  ()=>{const a=dec(ri(150,799),2),b=dec(ri(1250,3999),2),na=ri(2,4),nb=ri(1,2),sum=add(mul(F(na),a),mul(F(nb),b)),r=rc(mul(sum,F(4,5)));return T(`Die Detektivin kauft ${na} Paar Wollsocken für je ${eu(a)} und ${nb} Paar Stiefel für je ${eu(b)}. An der Kasse gibt es auf alles noch einmal 20 % Rabatt. <b>Berechne</b>, wie viel sie bezahlt.${CENT}`,r,'num',`1. Summe ohne Rabatt: ${na} · ${eu(a)} + ${nb} · ${eu(b)} = ${eu(sum)}<br>2. Es bleiben 80 %: 0,8 · ${eu(sum)} ≈ <b>${eu(r)}</b>`,'Mache einen Rechenplan: Erst alles zusammenrechnen, dann den Rabatt.')},
+  ()=>{let B,p;do{B=ri(4,40)*5;p=pick([10,20,25,50])}while(B*p%100);const A=B*(100+p)/100;return T(`Ein Funkgerät kostet bei Händler A ${A} € und bei Händler B ${B} €. <b>Berechne</b>, um wie viel Prozent es bei A teurer ist als bei B.${PZ}`,F(p),'num',`Grundwert ist der Preis hinter „als“: G = ${B} €<br>W = ${A} € − ${B} € = ${A-B} €<br>p = ${f(A-B,B)} = ${D(F(A-B,B))} = <b>${p} %</b>`,'Teurer als B: Der Preis bei B ist der Grundwert.')},
+  ()=>{const p=pick([10,20,25]),W=pick([100,150,200,250,300]),G0=W*100/p;return T(`Bei einer Sturmversicherung muss man ${p} % des Schadens selbst bezahlen, höchstens aber ${W} €. <b>Berechne</b>, bei welcher Schadenshöhe dieser Höchstbetrag erreicht wird.${NUM}`,F(G0),'num',`Gegeben: p = ${p} %, W = ${W} €; gesucht: Grundwert<br>G = ${W} € : ${D(pp(p))} = <b>${G0} €</b>`,'Was ist gegeben, was ist gesucht? Der ganze Schaden ist der Grundwert.')},
+  ()=>{const G0=ri(2,20)*50,p1=pick([10,20,25]),p2=pick([10,20]),m=mul(F(G0),pp(100+p1)),r=mul(m,pp(100-p2));return T(`Der Preis für ein Nachtsichtgerät von ${G0} € wird erst um ${p1} % erhöht. Danach wird der neue Preis um ${p2} % gesenkt. <b>Berechne</b> den Endpreis.${NUM}`,r,'num',`1. ${D(pp(100+p1))} · ${G0} € = ${eu(m)}<br>2. ${D(pp(100-p2))} · ${eu(m)} = <b>${eu(r)}</b>`,'Zwei Schritte! Der zweite Prozentsatz bezieht sich auf den neuen Preis.')},
+  ()=>{const p=pick([10,20,25,30,40,50]),e=mul(mul(F(100),pp(100-p)),pp(100+p));return MC(`Wahr oder falsch? Ein Preis wird um ${p} % gesenkt und danach um ${p} % erhöht. Dann ist er wieder genauso hoch wie am Anfang.`,['Falsch: Er ist niedriger als am Anfang.','Wahr: Er ist genauso hoch.','Falsch: Er ist höher als am Anfang.'],`Beispiel mit 100 €: ${D(pp(100-p))} · 100 € = ${eu(mul(F(100),pp(100-p)))}, dann ${D(pp(100+p))} · ${eu(mul(F(100),pp(100-p)))} = ${eu(e)}. Die Erhöhung bezieht sich auf den <b>kleineren</b> Preis. Also ist er am Ende <b>niedriger</b>.`,'Rechne es mit einem Preis von 100 € aus.')}],
+ /* 5 Zinsen */
+ [()=>{const K=ri(4,80)*100,p=pick(ZS),Z=mul(F(K),dv(p,F(100)));return T(`Kommissar Fuchs hat ${K} € auf seinem Sparbuch. Die Bank zahlt ${pf(p)} Zinsen pro Jahr. <b>Berechne</b> die Jahreszinsen.${NUM}`,Z,'num',`Zinsen = Zinssatz · Startkapital<br>Z = ${D(dv(p,F(100)))} · ${K} € = <b>${eu(Z)}</b>`,'Die Zinsen sind der Prozentwert. W = p · G.')},
+  ()=>{const K=ri(4,50)*100+pick([0,50]),p=pick(ZS),E=mul(F(K),add(F(1),dv(p,F(100))));return T(`In der Schatzkiste auf dem Dachboden liegt ein Sparbuch mit ${K} € Startguthaben. Es wird ein Jahr lang mit ${pf(p)} verzinst. <b>Berechne</b> das Guthaben am Jahresende.${NUM}`,E,'num',`Am Jahresende: 100 % + ${pf(p)} = ${D(add(F(100),p))} %<br>${D(add(F(1),dv(p,F(100))))} · ${K} € = <b>${eu(E)}</b>`,'Guthaben am Jahresende = Startkapital + Zinsen.')},
+  ()=>{const K=ri(5,60)*100,p=pick(ZS),Z=mul(F(K),dv(p,F(100)));return T(`Für ein Guthaben von ${K} € bekommt Frau Lux nach einem Jahr ${eu(Z)} Zinsen. <b>Berechne</b> den Zinssatz.${PZ}`,p,'num',`p = Z : K = ${eu(Z)} : ${K} € = ${D(dv(p,F(100)))} = <b>${pf(p)}</b>`,'Der Zinssatz ist der Prozentsatz: p = W : G.')},
+  ()=>{const K=ri(5,60)*100,p=pick(ZS),Z=mul(F(K),dv(p,F(100)));return T(`Bei einem Zinssatz von ${pf(p)} bekommt ein Spitzel am Jahresende ${eu(Z)} Zinsen. Sein Guthaben hat sich im Jahr nicht verändert. <b>Berechne</b> das Startkapital.${NUM}`,F(K),'num',`K = Z : p = ${eu(Z)} : ${D(dv(p,F(100)))} = <b>${K} €</b>`,'Das Startkapital ist der Grundwert: G = W : p.')},
+  ()=>{const K=ri(5,60)*100,p=pick(ZS),m=ri(2,11),t=30*m,Jz=mul(F(K),dv(p,F(100))),Z=rc(mul(Jz,F(t,360)));return T(`Ein Guthaben von ${K} € liegt ${m} Monate auf einem Konto. Der Zinssatz beträgt ${pf(p)} pro Jahr. Die Bank rechnet mit 30 Tagen pro Monat und 360 Tagen pro Jahr. <b>Berechne</b> die Zinsen für diese Zeit.${CENT}`,Z,'num',`Jahreszinsen: ${D(dv(p,F(100)))} · ${K} € = ${eu(Jz)}<br>${m} Monate = ${t} Tage<br>${f(t,360)} · ${eu(Jz)} ≈ <b>${eu(Z)}</b>`,'Berechne zuerst die Jahreszinsen. Davon bekommst du nur den Anteil Tage/360.')},
+  ()=>{const K=ri(10,80)*100,p=pick(ZS),E=mul(F(K),add(F(1),dv(p,F(100))));return T(`Ein Verdächtiger will am Jahresende ${eu(E)} abheben. Die Bank zahlt ${pf(p)} Zinsen. <b>Berechne</b>, wie viel er am Jahresanfang einzahlen muss.${NUM}`,F(K),'num',`${eu(E)} entsprechen 100 % + ${pf(p)} = ${D(add(F(100),p))} %.<br>K = ${eu(E)} : ${D(add(F(1),dv(p,F(100))))} = <b>${K} €</b>`,'Das Endguthaben ist mehr als 100 % des Startkapitals.')}],
+ /* 6 Endgegner: Check-out */
+ [()=>{let G0,p;do{G0=pick([125,250,625,400,800,160]);p=ri(3,97)}while(G0*p%100);const W=G0*p/100;return T(`Der Rabattkönig grinst: „${W} von ${G0} Preisschildern sind gefälscht. Wie viel Prozent sind das?“ <b>Bestimme</b> den Prozentsatz.${PZ}`,F(p),'num',`p = ${f(W,G0)} = ${D(F(W,G0))} = <b>${p} %</b>`,'p = W : G')},
+  ()=>{const p=pick([6,8,12,15,24,35]),st=100/gcd(p,100),G0=st*ri(2,Math.max(2,Math.floor(3000/st))),W=G0*p/100;return T(`„${p} % meiner Beute sind ${W} €“, gibt der Rabattkönig zu. <b>Ermittle</b> die gesamte Beute.${NUM}`,F(G0),'num',`G = W : p = ${W} € : ${D(pp(p))} = <b>${G0} €</b>`,'Gesucht ist das Ganze, also der Grundwert.')},
+  ()=>{const p=pick([25,20,10,30]),st=100/gcd(100-p,100),c=st*ri(Math.ceil(30/st),Math.floor(300/st)),G0=F(c,100),N=mul(G0,pp(100-p));return T(`Beim Lager-Ausverkauf der Bande gibt es auf einen Notizblock ${p} % Rabatt. Der alte Preis war ${eu(G0)}. <b>Bestimme</b> den neuen Preis.${NUM}`,N,'num',`Es bleiben ${100-p} %: ${D(pp(100-p))} · ${eu(G0)} = <b>${eu(N)}</b>`,`Der neue Preis ist ${100-p} % des alten Preises.`)},
+  ()=>{const p=pick([150,240,320,520]),G0=ri(2,40)*25,W=mul(F(G0),pp(p));return T(`Das Versteck der Bande liegt ${G0} km von der Detektei entfernt. Das Ferienhaus des Rabattkönigs liegt ${p} % dieser Entfernung von der Detektei weg. <b>Berechne</b> diese Entfernung.${NUM}`,W,'num',`W = p · G = ${D(pp(p))} · ${G0} km = <b>${D(W)} km</b>`,'Mehr als 100 % heißt: Das Ergebnis ist größer als der Grundwert.')},
+  ()=>{const n=ri(12,250),b=mul(F(n),F(119,100));return T(`Ein Bauteil für das Funkgerät kostet mit 19 % Mehrwertsteuer ${eu(b)}. <b>Ermittle</b>, wie viel es ohne Mehrwertsteuer kostet.${NUM}`,F(n),'num',`${eu(b)} ≙ 119 %<br>G = ${eu(b)} : 1,19 = <b>${n} €</b>`,'Mit Mehrwertsteuer sind es 119 %.')},
+  ()=>{const K1=ri(2,8)*50,K2=ri(2,8)*25,m=ri(2,11),mo=13-m,p=pick([2,3,4]),Z1=mul(F(K1),pp(p)),Z2=mul(mul(F(K2),pp(p)),F(mo,12)),E=rc(add(add(F(K1+K2),Z1),Z2));return T(`Am 1. Januar hat der Rabattkönig ${K1} € auf seinem Sparkonto. Am 1. ${MON[m-1]} zahlt er noch ${K2} € ein. Der Zinssatz beträgt ${p} % pro Jahr (30 Tage pro Monat). <b>Bestimme</b>, wie viel Euro er am Jahresende abheben kann.${CENT}`,E,'num',`Zinsen für ${K1} € (12 Monate): ${D(pp(p))} · ${K1} € = ${eu(Z1)}<br>Zinsen für ${K2} € (${mo} Monate): ${f(mo,12)} · ${D(pp(p))} · ${K2} € ≈ ${eu(rc(Z2))}<br>${K1} € + ${K2} € + Zinsen ≈ <b>${eu(E)}</b>`,'Die zweite Einzahlung wird nur für die restlichen Monate verzinst.')}]
+];
+
+/* ---------- Stationen ---------- */
+const S=[
+ {t:'Prozentsätze berechnen',book:'S. 84–85',kv:'AB 1',letter:'T',raum:0,
+  mat:'<b>Arbeitsblatt AB 1</b> (Fallakte 1: Prozentsätze berechnen) – bekommst du von deiner Lehrkraft. Löse es und vergleiche mit der Lösung.<br>Nachlesen im Buch: Kapitel III, Abschnitt 1, S. 84–85.',
+  story:'Auf dem Schreibtisch liegt ein Stapel gefälschter Preisschilder. Wie groß ist der Anteil der Fälschungen? Hier berechnest du Prozentsätze.',
+  v:['ydlXV65fbos','xh3aWMHGyw4'],vt:['Dreisatz – Prozentsatz berechnen (Lehrerschmidt)','Prozentsatz mit der Formel berechnen (Lehrerschmidt)'],
+  merk:`<h4>Merke</h4><ul><li>Das Ganze heißt <b>Grundwert G</b> (= 100 %). Der Teil davon heißt <b>Prozentwert W</b>. Der Anteil in Prozent heißt <b>Prozentsatz p</b>.</li><li>Formel: <b>p = W : G</b> = ${f('W','G')}. Das Ergebnis schreibst du in Prozent.</li><li>Den Grundwert erkennst du oft am Wort <b>„von“</b> (30 <b>von</b> 50) oder er steht <b>hinter „als“</b>.</li><li>Prozentsätze können auch größer als 100 % sein.</li></ul>`,
+  ex:[`18 von 24 Akten<small>p = ${f(18,24)} = ${f(3,4)} = ${f(75,100)} = 75 %</small>`,`Preis von 60 € auf 45 € gesenkt<small>W = 15 €, G = 60 € → p = ${f(15,60)} = 0,25 = 25 %</small>`,`Dreisatz: 40 Fälle ≙ 100 %<small>4 Fälle ≙ 10 % → 14 Fälle ≙ 35 %</small>`],
+  warn:'Achtung beim Vergleich mit „als“: Der Wert hinter „als“ ist der Grundwert. „Um wie viel Prozent ist der neue Preis teurer als der alte?“ → G = alter Preis.'},
+ {t:'Prozentwerte berechnen',book:'S. 89–90',kv:'AB 2',letter:'A',raum:1,
+  mat:'<b>Arbeitsblatt AB 2</b> (Fallakte 2: Prozentwerte berechnen) – bekommst du von deiner Lehrkraft. Löse es und vergleiche mit der Lösung.<br>Nachlesen im Buch: Kapitel III, Abschnitt 2, S. 89–90.',
+  story:'An der Pinnwand hängen Werbeplakate der Bande: „Alles 20 % billiger!“ Rechne nach, wie viel die Dinge wirklich kosten.',
+  v:['FpAzwrPi4kg','PiTFi7dFXAI'],vt:['Dreisatz – Prozentwert berechnen (Lehrerschmidt)','Prozentwert mit der Formel berechnen (Lehrerschmidt)'],
+  merk:`<h4>Merke</h4><ul><li>Formel: <b>W = p · G</b>. Den Prozentsatz schreibst du als Bruch oder Dezimalzahl: 7 % = ${f(7,100)} = 0,07.</li><li>Dreisatz: 100 % ≙ G → 1 % ≙ G : 100 → p % ≙ W.</li><li><b>Preis senken um 20 %:</b> Es bleiben 80 %. Neuer Preis = 0,8 · alter Preis.</li><li><b>Preis erhöhen um 20 %:</b> Es sind 120 %. Neuer Preis = 1,2 · alter Preis.</li></ul>`,
+  ex:[`35 % von 240 m<small>W = 0,35 · 240 m = 84 m</small>`,`Dreisatz: 6 % von 450 €<small>100 % ≙ 450 € → 1 % ≙ 4,50 € → 6 % ≙ 27 €</small>`,`80 € um 15 % reduziert<small>0,85 · 80 € = 68 €</small>`],
+  warn:'Bei Rabatt nicht den Rabatt selbst als neuen Preis angeben! 20 % von 80 € sind 16 € Ersparnis. Der neue Preis ist 64 €.'},
+ {t:'Grundwerte berechnen',book:'S. 94–95',kv:'AB 3',letter:'B',raum:2,
+  mat:'<b>Arbeitsblatt AB 3</b> (Fallakte 3: Grundwerte berechnen) – bekommst du von deiner Lehrkraft. Löse es und vergleiche mit der Lösung.<br>Nachlesen im Buch: Kapitel III, Abschnitt 3, S. 94–95.',
+  story:'Im Archiv liegen nur noch die reduzierten Kassenbons. Die Originalpreise hat die Bande gelöscht. Rechne zurück auf die 100 %!',
+  v:['K04wnXsmzOE','VIQzSrTaiS4'],vt:['Dreisatz – Grundwert berechnen (Lehrerschmidt)','Grundwert mit der Formel berechnen (Lehrerschmidt)'],
+  merk:`<h4>Merke</h4><ul><li>Formel: <b>G = W : p</b> = ${f('W','p')}.</li><li>Dreisatz: p % ≙ W → 1 % ≙ W : p → 100 % ≙ G.</li><li><b>Nach 20 % Rabatt</b> entspricht der neue Preis 80 % des alten: G = neuer Preis : 0,8.</li><li><b>Preis mit 19 % MwSt.</b> entspricht 119 % des Preises ohne MwSt.: G = Preis : 1,19.</li></ul>`,
+  ex:[`30 % sind 54<small>G = 54 : 0,3 = 180</small>`,`Nach 25 % Rabatt noch 90 €<small>90 € ≙ 75 % → G = 90 € : 0,75 = 120 €</small>`,`Mit MwSt. 59,50 €<small>G = 59,50 € : 1,19 = 50 €</small>`],
+  warn:'Typischer Fehler: Bei „nach 20 % Rabatt kostet es 16 €“ einfach 20 % aufschlagen. 16 € + 20 % = 19,20 € ist falsch! Richtig: 16 € : 0,8 = 20 €.'},
+ {t:'Überall Prozente',book:'S. 99–100',kv:'AB 4',letter:'A',raum:4,
+  mat:'<b>Arbeitsblatt AB 4</b> (Fallakte 4: Überall Prozente) – bekommst du von deiner Lehrkraft. Löse es und vergleiche mit der Lösung.<br>Nachlesen im Buch: Kapitel III, Abschnitt 4, S. 99–100.',
+  story:'Im Funkraum laufen abgehörte Gespräche der Bande ein: Rabatte, Aufschläge, Versicherungen. Finde heraus, was gesucht ist, und rechne es aus.',
+  v:['D56bgocG_qU','b0LtdkZK_48'],vt:['Verminderter Grundwert (Lehrerschmidt)','Vermehrter und verminderter Grundwert'],
+  merk:`<h4>Merke: Grundaufgaben lösen</h4><ol style="margin:.2em 0;padding-left:1.3em"><li><b>Aufgabe verstehen:</b> Was ist gegeben (G, W, p)? Was ist gesucht?</li><li><b>Rechnen:</b> mit dem Dreisatz oder der passenden Formel:<br>p = W : G &nbsp;·&nbsp; W = p · G &nbsp;·&nbsp; G = W : p</li><li><b>Rückschau:</b> Überschlag oder Skizze. Antwortsatz schreiben.</li></ol><p style="margin:.3em 0 0">Bei mehreren Schritten hilft ein <b>Rechenplan</b>.</p>`,
+  ex:[`Preis von 50 € auf 30 € gesenkt<small>gesucht p: ${f(20,50)} = 40 %</small>`,`50 € um 40 % gesenkt<small>gesucht W: 0,6 · 50 € = 30 €</small>`,`nach 40 % Rabatt 30 €<small>gesucht G: 30 € : 0,6 = 50 €</small>`],
+  warn:'Zwei Änderungen nacheinander darfst du nicht einfach addieren: −20 % und dann +20 % ergibt nicht wieder 100 %, sondern 0,8 · 1,2 = 0,96, also 96 %.'},
+ {t:'Zinsen',book:'S. 104–105',kv:'AB 5',letter:'R',raum:5,
+  mat:'<b>Arbeitsblatt AB 5</b> (Fallakte 5: Zinsen) – bekommst du von deiner Lehrkraft. Löse es und vergleiche mit der Lösung.<br>Nachlesen im Buch: Kapitel III, Abschnitt 5, S. 104–105.',
+  story:'In einer Schatzkiste auf dem Dachboden liegen die Sparbücher der Bande. Wie viel Geld haben die Konten durch Zinsen gebracht?',
+  v:['MgeUs-fppBA','HHSO2nretiw'],vt:['Zinsrechnung – Grundformel und Begriffe (Lehrerschmidt)','Zinsrechnung mit Zinstagen (Lehrerschmidt)'],
+  merk:`<h4>Merke</h4><table style="border-collapse:collapse;margin:.2em 0"><tr><td style="padding:2px 12px 2px 0"><b>Startkapital K</b></td><td>≙ Grundwert</td></tr><tr><td style="padding:2px 12px 2px 0"><b>Zinssatz p</b></td><td>≙ Prozentsatz</td></tr><tr><td style="padding:2px 12px 2px 0"><b>Zinsen Z</b></td><td>≙ Prozentwert</td></tr></table><ul><li>Jahreszinsen: <b>Z = p · K</b>. Guthaben nach einem Jahr: K + Z, z. B. 1,02 · K bei 2 %.</li><li>Für einen Teil des Jahres rechnet die Bank mit 30 Tagen pro Monat und 360 Tagen pro Jahr: Z = Jahreszinsen · ${f('Tage',360)}.</li></ul>`,
+  ex:[`800 € zu 1,5 %<small>Z = 0,015 · 800 € = 12 €</small>`,`2400 € bringen 30 € Zinsen<small>p = ${f(30,2400)} = 0,0125 = 1,25 %</small>`,`Jahreszinsen 12 €, 7 Monate (210 Tage)<small>${f(210,360)} · 12 € = 7 €</small>`],
+  warn:'Ein Jahr hat bei der Bank 360 Tage, nicht 365. Und: Das Guthaben am Jahresende ist mehr als 100 % des Startkapitals.'},
+ {t:'Endgegner: Der Rabattkönig',book:'Check-out S. 73–75; Rückblick und Test S. 116–117',kv:'AB 7',letter:'T',raum:6,
+  mat:'<b>Arbeitsblatt AB 7</b> (Check-out: Das Verhör des Rabattkönigs) – bekommst du von deiner Lehrkraft. Schätze dich zuerst mit der Checkliste ein. Löse dann die Aufgaben und vergleiche mit der Lösung.<br>Zum Wiederholen im Buch: Rückblick S. 116 und Test S. 117 (ohne Zinseszins-Aufgaben).',
+  story:'Im Verhörraum sitzt der Rabattkönig. Er glaubt, er kann dich mit Zahlen austricksen. Zeig ihm, dass du alles kannst: Prozentsatz, Prozentwert, Grundwert, Rabatt, Mehrwertsteuer und Zinsen.',
+  v:['mLbK1IHIN7U'],vt:['Prozentrechnung mit dem Dreisatz – alle drei Grundaufgaben'],
+  merk:`<h4>Spickzettel für das Verhör</h4><ul><li><b>p = W : G</b> &nbsp; <b>W = p · G</b> &nbsp; <b>G = W : p</b></li><li>Rabatt p %: Rest = (100 − p) %. Erhöhung p %: neu = (100 + p) %.</li><li>Mit 19 % MwSt.: 119 %. Ohne MwSt.: Preis : 1,19.</li><li>Zinsen: Startkapital ≙ G, Zinssatz ≙ p, Zinsen ≙ W. Teiljahr: · ${f('Tage',360)}.</li><li>Immer zuerst fragen: <b>Was ist gegeben, was ist gesucht?</b></li></ul>`,
+  ex:[`275 von 625<small>p = 0,44 = 44 %</small>`,`12 % entsprechen 240 €<small>G = 240 € : 0,12 = 2000 €</small>`,`mit MwSt. 47,60 €<small>47,60 € : 1,19 = 40 €</small>`],
+  warn:'Der Rabattkönig will dich verwirren. Lies jede Aufgabe genau: Ist der gegebene Wert 100 % oder ein veränderter Wert (z. B. 80 % oder 119 %)?'}
+];
+
+/* ===== ENGINE SPIEL: Detektei, Räume, Ablauf (nicht ändern) ===== */
+/* ---------- Detektei: Räume ---------- */
+const R=[
+ {name:'Das Büro',wall:'#2f4a3a',stripe:'#365443',win:'city',extra:'pizza'},
+ {name:'Die Pinnwand-Zentrale',wall:'#22474a',stripe:'#285155',win:'city',extra:'map'},
+ {name:'Das Archiv',wall:'#4a3a2a',stripe:'#544230',win:'shelves',extra:'boxes'},
+ {name:'Die Dunkelkammer',wall:'#3a1d1d',stripe:'#432222',win:'red',extra:'photos'},
+ {name:'Der Funkraum',wall:'#2b3b49',stripe:'#314353',win:'city',extra:'radio'},
+ {name:'Der Dachboden',wall:'#5a4030',stripe:'#634736',win:'attic',extra:'trunk'},
+ {name:'Der Verhörraum',wall:'#474d4e',stripe:'#4e5455',win:'mirror',extra:'bulb'}
+];
+const RM=i=>S[i].raum!=null?S[i].raum:i;
+const STEPS=['Beweisvideo','Notizen','Fallakte','Tresor'];
+const WHERE=['am Fernseher rechts','an der Pinnwand links','auf dem Schreibtisch','am Tresor rechts'];
+
+/* ---------- Speicher ---------- */
+const KEY=CONFIG.key||'detektei-escape';
+const N=S.length,NEED=CONFIG.mindestRichtig||5,NT=CONFIG.aufgabenProTest||6;
+const fresh=()=>({solved:Array(N).fill(0),steps:Array.from({length:N},()=>[0,0,0]),teach:0,exit:0});
+let st=fresh();
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.solved)&&s.solved.length===N&&Array.isArray(s.steps))st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const isOpen=i=>st.teach||i===0||st.solved[i-1];
+const allDone=()=>st.solved.every(Boolean);
+const stepDone=(i,k)=>k<3?!!st.steps[i][k]:!!st.solved[i];
+const nextStep=i=>{for(let k=0;k<4;k++)if(!stepDone(i,k))return k;return 4};
+const $=id=>document.getElementById(id);
+let toastT=0;
+function toast(t){const e=$('toast');e.innerHTML=t;e.className='show';clearTimeout(toastT);toastT=setTimeout(()=>e.className='',2800)}
+let seed=1;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+
+/* ---------- Zeichen-Bausteine ---------- */
+const DEFS=`<defs>
+<linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4a2a"/><stop offset="1" stop-color="#4c2c17"/></linearGradient>
+<linearGradient id="gWoodD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a341d"/><stop offset="1" stop-color="#321c0f"/></linearGradient>
+<linearGradient id="gFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2516"/><stop offset="1" stop-color="#5e3b22"/></linearGradient>
+<linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#08121f"/><stop offset="1" stop-color="#1f3a55"/></linearGradient>
+<radialGradient id="gTv" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#d7f1ff"/><stop offset=".6" stop-color="#6aa6c8"/><stop offset="1" stop-color="#22465c"/></radialGradient>
+<radialGradient id="gTvGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#8fd0ff" stop-opacity=".35"/><stop offset="1" stop-color="#8fd0ff" stop-opacity="0"/></radialGradient>
+<linearGradient id="gCone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient>
+<radialGradient id="gPool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe7a0" stop-opacity=".45"/><stop offset="1" stop-color="#ffe7a0" stop-opacity="0"/></radialGradient>
+<radialGradient id="gVig" cx=".5" cy=".48" r=".72"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".62"/></radialGradient>
+<linearGradient id="gSafe" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4b5759"/><stop offset=".5" stop-color="#6b7a7c"/><stop offset="1" stop-color="#394345"/></linearGradient>
+<linearGradient id="gBrass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d58a"/><stop offset="1" stop-color="#9c7425"/></linearGradient>
+<linearGradient id="gGlassOn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e6b0"/><stop offset="1" stop-color="#d8bd73"/></linearGradient>
+<linearGradient id="gGlassOff" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4c5654"/><stop offset="1" stop-color="#2f3634"/></linearGradient>
+<linearGradient id="gShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f9a68"/><stop offset="1" stop-color="#0f5236"/></linearGradient>
+<radialGradient id="gRed" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#ff3b2f" stop-opacity=".35"/><stop offset="1" stop-color="#7a0000" stop-opacity=".25"/></radialGradient>
+<radialGradient id="gSconce" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffdc8a" stop-opacity=".5"/><stop offset="1" stop-color="#ffdc8a" stop-opacity="0"/></radialGradient>
+</defs>`;
+const TX=(x,y,s,txt,o='')=>`<text x="${x}" y="${y}" font-family="Special Elite,Courier,monospace" font-size="${s}" ${o}>${txt}</text>`;
+function badge(x,y,k,state){const c=state==='done'?'#1f7a4f':state==='now'?'#c8322b':'#5d6664';const t=state==='done'?'✓':k+1;return `<g ${state==='now'?'class="pulse"':''}><circle cx="${x}" cy="${y}" r="30" fill="${c}" stroke="#fff" stroke-width="5"/><text x="${x}" y="${y+12}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="34" fill="#fff">${t}</text></g>`}
+function tag(x,y,txt,w){return `<g transform="rotate(-2 ${x} ${y})"><rect x="${x-w/2}" y="${y-22}" width="${w}" height="40" rx="4" fill="#f4ecd6" stroke="#8a7550" stroke-width="2"/>${TX(x,y+7,22,txt,'text-anchor="middle" fill="#2a2418"')}</g>`}
+function hs(a,label,inner,hl){return `<g class="hs" data-a="${a}" tabindex="0" role="button" aria-label="${label}">${inner}<rect class="hl" x="${hl[0]}" y="${hl[1]}" width="${hl[2]}" height="${hl[3]}" rx="12" fill="rgba(255,220,120,.07)" stroke="#ffd66b" stroke-width="5" stroke-dasharray="14 10"/></g>`}
+
+function cityWindow(x,y,w,h){
+  seed=7;let b='';let bx=x;
+  while(bx<x+w){const bw=40+rnd()*70,bh=70+rnd()*(h*.55);b+=`<rect x="${bx}" y="${y+h-bh}" width="${bw}" height="${bh}" fill="${rnd()<.5?'#0d1a28':'#122234'}"/>`;
+    for(let wy=y+h-bh+12;wy<y+h-10;wy+=22)for(let wx=bx+8;wx<bx+bw-12;wx+=18)if(rnd()<.32)b+=`<rect x="${wx}" y="${wy}" width="8" height="11" fill="#ffd36b" opacity="${.5+rnd()*.5}"/>`;bx+=bw+4}
+  let rain='';for(let k=0;k<46;k++){const rx=x+rnd()*(w+60),ry=y-60+rnd()*(h+60);rain+=`<line x1="${rx}" y1="${ry}" x2="${rx-7}" y2="${ry+26}"/>`}
+  let blinds='';for(let k=0;k<4;k++)blinds+=`<rect x="${x}" y="${y+k*20}" width="${w}" height="13" fill="#cdb98c"/><rect x="${x}" y="${y+k*20+13}" width="${w}" height="2" fill="#7d6a46"/>`;
+  return `<clipPath id="wc"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath>
+  <g clip-path="url(#wc)"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#gSky)"/><circle cx="${x+w*.78}" cy="${y+h*.42}" r="26" fill="#f2efd8"/><circle cx="${x+w*.78}" cy="${y+h*.42}" r="60" fill="#f2efd8" opacity=".08"/>${b}<g class="rain" stroke="#b9d4ff" stroke-opacity=".38" stroke-width="2">${rain}</g>${blinds}</g>
+  <rect x="${x-14}" y="${y-14}" width="${w+28}" height="${h+28}" fill="none" stroke="url(#gWoodD)" stroke-width="16"/>
+  <rect x="${x+w/2-5}" y="${y}" width="10" height="${h}" fill="#3a2414"/><rect x="${x}" y="${y+h*.55}" width="${w}" height="9" fill="#3a2414"/>
+  <rect x="${x-30}" y="${y+h+10}" width="${w+60}" height="18" rx="3" fill="url(#gWood)"/>
+  <path d="M${x+20} ${y+h+28} l40 330 h120 l-60 -330z" fill="#ffffff" opacity=".035"/>`;
+}
+function shelvesWall(x,y,w,h){seed=3;let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#gWoodD)"/>`;for(let r=0;r<4;r++){const sy=y+18+r*(h/4);let bx=x+12;while(bx<x+w-40){const bw=34+rnd()*26,c=['#b98a4a','#8a6236','#cfa865','#6d4b2a','#a8743e'][Math.floor(rnd()*5)];s+=`<rect x="${bx}" y="${sy+8}" width="${bw}" height="${h/4-26}" fill="${c}"/><rect x="${bx+6}" y="${sy+22}" width="${bw-12}" height="14" fill="#f0e3c2" opacity=".85"/>`;bx+=bw+4}s+=`<rect x="${x}" y="${sy+h/4-18}" width="${w}" height="10" fill="#2a170b"/>`}return s}
+function redWindow(x,y,w,h){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#120606"/><rect x="${x-14}" y="${y-14}" width="${w+28}" height="${h+28}" fill="none" stroke="#2a1010" stroke-width="16"/>${TX(x+w/2,y+h/2,30,'NICHT ÖFFNEN','text-anchor="middle" fill="#ff5a4a" opacity=".8"')}<circle cx="${x+w/2}" cy="${y-60}" r="22" fill="#ff2b1c" class="flick"/><g opacity=".16"><circle cx="${x+w/2}" cy="${y-60}" r="110" fill="#ff2b1c" class="flick"/></g>`}
+function atticWindow(x,y,w,h){const cx=x+w/2,cy=y+h/2,r=Math.min(w,h)/2;seed=11;let stars='';for(let k=0;k<26;k++){stars+=`<circle cx="${cx-r+rnd()*2*r}" cy="${cy-r+rnd()*2*r}" r="${1+rnd()*2}" fill="#fff" opacity="${.4+rnd()*.6}"/>`}
+  return `<clipPath id="wc"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath><g clip-path="url(#wc)"><rect x="${cx-r}" y="${cy-r}" width="${2*r}" height="${2*r}" fill="url(#gSky)"/>${stars}<circle cx="${cx+40}" cy="${cy-30}" r="38" fill="#f2efd8"/><circle cx="${cx+54}" cy="${cy-40}" r="34" fill="#13253a"/><path d="M${cx-r} ${cy+r*.6} q60 -50 120 -10 t140 -20 t160 30 v200 h-500z" fill="#0b1520"/></g><circle cx="${cx}" cy="${cy}" r="${r+8}" fill="none" stroke="#3a2414" stroke-width="18"/><line x1="${cx-r}" y1="${cy}" x2="${cx+r}" y2="${cy}" stroke="#3a2414" stroke-width="10"/><line x1="${cx}" y1="${cy-r}" x2="${cx}" y2="${cy+r}" stroke="#3a2414" stroke-width="10"/>`}
+function mirrorWindow(x,y,w,h){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#1a2224"/><path d="M${x} ${y+h} L${x+w*.45} ${y} h80 L${x+70} ${y+h}z" fill="#fff" opacity=".07"/><path d="M${x+w*.6} ${y+h} L${x+w} ${y+40} v50 L${x+w*.72} ${y+h}z" fill="#fff" opacity=".05"/><rect x="${x-12}" y="${y-12}" width="${w+24}" height="${h+24}" fill="none" stroke="#2b3133" stroke-width="14"/>${TX(x+w/2,y+h+50,22,'Spiegelglas – Beobachtungsraum','text-anchor="middle" fill="#9aa3a3"')}`}
+
+function tvObj(){return `<ellipse cx="1150" cy="410" rx="210" ry="170" fill="url(#gTvGlow)"/>
+<rect x="1030" y="560" width="240" height="140" rx="6" fill="url(#gWood)"/><rect x="1045" y="578" width="100" height="105" rx="4" fill="#5a341d"/><rect x="1155" y="578" width="100" height="105" rx="4" fill="#5a341d"/><circle cx="1130" cy="630" r="6" fill="url(#gBrass)"/><circle cx="1170" cy="630" r="6" fill="url(#gBrass)"/>
+<line x1="1120" y1="372" x2="1075" y2="300" stroke="#222" stroke-width="5"/><line x1="1180" y1="372" x2="1230" y2="296" stroke="#222" stroke-width="5"/><circle cx="1075" cy="300" r="6" fill="#222"/><circle cx="1230" cy="296" r="6" fill="#222"/>
+<rect x="1040" y="372" width="220" height="190" rx="18" fill="#6b4425"/><rect x="1040" y="372" width="220" height="190" rx="18" fill="none" stroke="#3a2414" stroke-width="5"/>
+<rect x="1058" y="392" width="150" height="130" rx="22" fill="url(#gTv)"/><path d="M1115 432 l40 25 l-40 25z" fill="#fff" opacity=".9"/>
+<circle cx="1234" cy="412" r="10" fill="#2a1a0e"/><circle cx="1234" cy="446" r="10" fill="#2a1a0e"/><rect x="1222" y="480" width="24" height="34" rx="3" fill="#3a2414"/>
+${TX(1150,546,16,'BEWEISVIDEO','text-anchor="middle" fill="#f0d9a8"')}`}
+function boardObj(r){seed=5+r;let notes='';const cols=['#f6e7a1','#f4c7c3','#cfe5f3','#f7f3e8'];const pts=[[180,190],[330,170],[420,250],[230,320],[380,360],[290,260]];
+  pts.forEach(([x,y],k)=>{const rot=-8+rnd()*16,c=cols[k%4];notes+=k%3===1?`<g transform="rotate(${rot} ${x} ${y})"><rect x="${x-38}" y="${y-30}" width="76" height="86" fill="#f7f4ea"/><rect x="${x-30}" y="${y-22}" width="60" height="54" fill="#3c4446"/><circle cx="${x}" cy="${y-2}" r="14" fill="#6c7678"/><rect x="${x-16}" y="${y+10}" width="32" height="22" rx="10" fill="#6c7678"/></g>`:`<g transform="rotate(${rot} ${x} ${y})"><rect x="${x-42}" y="${y-32}" width="84" height="70" fill="${c}"/><line x1="${x-30}" y1="${y-10}" x2="${x+28}" y2="${y-10}" stroke="#555" stroke-width="3"/><line x1="${x-30}" y1="${y+6}" x2="${x+20}" y2="${y+6}" stroke="#555" stroke-width="3"/><line x1="${x-30}" y1="${y+22}" x2="${x+10}" y2="${y+22}" stroke="#555" stroke-width="3"/></g>`});
+  const str=`<polyline points="180,170 330,150 420,232 380,340 230,300 180,170 290,240 420,232" fill="none" stroke="#d0261c" stroke-width="3"/>`;
+  const pins=pts.map(([x,y])=>`<circle cx="${x}" cy="${y-24}" r="7" fill="#d0261c" stroke="#7a1410" stroke-width="2"/>`).join('');
+  return `<rect x="120" y="110" width="370" height="320" rx="6" fill="#3a2414"/><rect x="134" y="124" width="342" height="292" fill="#b88a57"/><rect x="134" y="124" width="342" height="292" fill="#a0734a" opacity=".25"/>${notes}${str}${pins}${TX(305,460,18,'ERMITTLUNGSNOTIZEN','text-anchor="middle" fill="#e9d9b3"')}`}
+function deskObj(r,extra){return `<polygon points="720,300 650,600 960,600 880,300" fill="url(#gCone)"/>
+<ellipse cx="800" cy="600" rx="200" ry="36" fill="url(#gPool)"/>
+<rect x="520" y="590" width="560" height="26" rx="4" fill="#8a5530"/><rect x="520" y="590" width="560" height="8" fill="#a8693c"/>
+<rect x="540" y="616" width="520" height="150" fill="url(#gWood)"/><rect x="560" y="632" width="150" height="54" rx="3" fill="#5a341d"/><rect x="560" y="696" width="150" height="54" rx="3" fill="#5a341d"/><rect x="890" y="632" width="150" height="118" rx="3" fill="#5a341d"/><circle cx="635" cy="659" r="6" fill="url(#gBrass)"/><circle cx="635" cy="723" r="6" fill="url(#gBrass)"/><circle cx="965" cy="690" r="6" fill="url(#gBrass)"/>
+<rect x="740" y="270" width="12" height="40" fill="url(#gBrass)" transform="rotate(-12 746 290)"/>
+<path d="M700 300 q46 -40 120 -6 l-6 18 q-60 -20 -108 4z" fill="url(#gShade)"/><ellipse cx="760" cy="314" rx="58" ry="8" fill="#fff3c4" opacity=".9"/>
+<rect x="752" y="300" width="8" height="250" fill="url(#gBrass)" transform="rotate(4 756 425)"/><ellipse cx="770" cy="586" rx="46" ry="10" fill="url(#gBrass)"/>
+<g transform="rotate(-4 860 575)"><rect x="808" y="556" width="130" height="34" rx="3" fill="#d9b56b"/><rect x="808" y="550" width="50" height="10" rx="2" fill="#d9b56b"/><rect x="815" y="560" width="116" height="26" fill="#e7c987"/>${TX(873,580,17,'FALLAKTE','text-anchor="middle" fill="#a3231d"')}</g>
+<g><rect x="580" y="556" width="90" height="34" rx="12" fill="#151515"/><path d="M585 556 q40 -30 80 0" fill="none" stroke="#151515" stroke-width="16" stroke-linecap="round"/><circle cx="625" cy="574" r="13" fill="#e8e2d0"/><circle cx="625" cy="574" r="5" fill="#151515"/></g>
+<g><rect x="960" y="560" width="32" height="30" rx="4" fill="#efe9da"/><path d="M992 568 q14 4 0 16" fill="none" stroke="#efe9da" stroke-width="5"/><path d="M970 552 q4 -10 0 -18 M982 552 q4 -10 0 -18" stroke="#efe9da" stroke-opacity=".5" stroke-width="3" fill="none"/></g>
+${extra==='pizza'?`<g transform="rotate(6 1020 585)"><rect x="985" y="572" width="80" height="16" fill="#c49a5c"/><path d="M990 572 l35 -22 l35 22z" fill="#e4b25a" opacity=".6"/></g>`:''}`}
+function safeObj(){return `<rect x="1290" y="470" width="220" height="250" rx="10" fill="url(#gSafe)"/><rect x="1290" y="470" width="220" height="250" rx="10" fill="none" stroke="#1f2526" stroke-width="5"/>
+<rect x="1310" y="490" width="180" height="210" rx="6" fill="#55625f" stroke="#2a3132" stroke-width="4"/>
+<circle cx="1400" cy="585" r="46" fill="#2a3132"/><circle cx="1400" cy="585" r="38" fill="url(#gBrass)"/><circle cx="1400" cy="585" r="12" fill="#5a4418"/>
+${Array.from({length:12},(_,k)=>{const a=k*Math.PI/6;return `<line x1="${1400+Math.cos(a)*30}" y1="${585+Math.sin(a)*30}" x2="${1400+Math.cos(a)*37}" y2="${585+Math.sin(a)*37}" stroke="#5a4418" stroke-width="3"/>`}).join('')}
+<rect x="1450" y="560" width="14" height="60" rx="6" fill="url(#gBrass)"/><rect x="1294" y="510" width="12" height="40" rx="3" fill="url(#gBrass)"/><rect x="1294" y="640" width="12" height="40" rx="3" fill="url(#gBrass)"/>
+<rect x="1355" y="652" width="90" height="26" rx="3" fill="url(#gBrass)"/>${TX(1400,671,15,'TRESOR','text-anchor="middle" fill="#3a2a0a"')}
+<rect x="1300" y="720" width="30" height="14" fill="#1f2526"/><rect x="1470" y="720" width="30" height="14" fill="#1f2526"/>`}
+function backDoor(){return `<rect x="10" y="240" width="96" height="460" fill="#2a170b"/><rect x="18" y="250" width="80" height="450" fill="url(#gWood)"/><rect x="28" y="270" width="60" height="170" rx="4" fill="url(#gGlassOn)" opacity=".8"/>${TX(58,370,18,'FLUR','text-anchor="middle" fill="#5a4418" transform="rotate(-90 58 362)"')}<circle cx="88" cy="490" r="8" fill="url(#gBrass)"/>`}
+function extras(e){
+  if(e==='map')return `<g transform="rotate(2 1400 260)"><rect x="1300" y="160" width="210" height="160" fill="#efe4c4"/><path d="M1310 190 q60 30 100 0 t90 20 M1330 300 q40 -60 90 -20 t70 -50" stroke="#8aa07a" stroke-width="10" fill="none"/><rect x="1380" y="220" width="50" height="40" fill="none" stroke="#d0261c" stroke-width="4"/>${TX(1405,312,16,'STADTGARTEN','text-anchor="middle" fill="#5a4a2a"')}</g>`;
+  if(e==='boxes')return `<g>${[0,1,2].map(k=>`<rect x="${1530-k*6}" y="${640-k*50}" width="70" height="48" fill="#b98a4a" stroke="#6d4b2a" stroke-width="3"/><rect x="${1545-k*6}" y="${652-k*50}" width="40" height="14" fill="#f0e3c2"/>`).join('')}</g>`;
+  if(e==='photos')return `<line x1="560" y1="150" x2="1260" y2="170" stroke="#2a1a1a" stroke-width="3"/>${[600,700,800,900,1000,1100,1200].map((x,k)=>`<rect x="${x}" y="${158+k*3}" width="64" height="80" fill="#e9e2d6"/><rect x="${x+6}" y="${164+k*3}" width="52" height="56" fill="${k%2?'#5a4a48':'#3a3030'}"/><rect x="${x+28}" y="${150+k*3}" width="8" height="16" fill="#8a6a2a"/>`).join('')}`;
+  if(e==='radio')return `<rect x="1300" y="300" width="210" height="130" rx="8" fill="#3c4a3e"/><rect x="1316" y="316" width="110" height="60" rx="4" fill="#d9c48a"/><line x1="1330" y1="346" x2="1412" y2="346" stroke="#5a4a2a" stroke-width="3"/><rect x="1366" y="330" width="4" height="32" fill="#c8322b"/><circle cx="1460" cy="340" r="18" fill="#222"/><circle cx="1460" cy="395" r="12" fill="#222"/><circle cx="1350" cy="404" r="10" fill="#9de3bd" class="flick"/><line x1="1490" y1="300" x2="1520" y2="200" stroke="#222" stroke-width="4"/>`;
+  if(e==='trunk')return `<rect x="1530" y="640" width="70" height="80" rx="6" fill="#6d3b20"/><rect x="1530" y="660" width="70" height="8" fill="url(#gBrass)"/><path d="M0 0 L520 140 L520 160 L0 30z" fill="#2f1d10"/><path d="M1600 0 L1080 140 L1080 160 L1600 30z" fill="#2f1d10"/><rect x="0" y="0" width="1600" height="20" fill="#2f1d10"/>`;
+  if(e==='bulb')return `<line x1="800" y1="0" x2="800" y2="120" stroke="#111" stroke-width="3"/><circle cx="800" cy="132" r="16" fill="#fff4c8" class="flick"/><g opacity=".07"><polygon points="790,140 520,900 1080,900 810,140" fill="#fff4c8" class="flick"/></g>`;
+  return `<line x1="1555" y1="300" x2="1555" y2="720" stroke="#2a170b" stroke-width="10"/><path d="M1525 300 q30 -20 60 0 l-6 10 h-48z" fill="#2a2a2a"/><rect x="1520" y="300" width="70" height="10" fill="#1a1a1a"/><path d="M1535 330 q20 -8 40 0 l10 200 h-60z" fill="#6a5a44"/><rect x="1520" y="716" width="70" height="10" rx="4" fill="#2a170b"/>`;
+}
+/* ---------- Flur ---------- */
+const DX=i=>230+i*300,CX=()=>DX(N-1)+360,HW=()=>CX()+210;
+function hubSVG(){
+  let wall='';for(let x=0;x<HW();x+=60)wall+=`<rect x="${x}" y="0" width="26" height="560" fill="#2c4334"/>`;
+  let tiles='';for(let y=700;y<900;y+=50)for(let x=(y/50%2)*50;x<HW();x+=100)tiles+=`<rect x="${x}" y="${y}" width="50" height="50" fill="#d9d2c0" opacity=".14"/>`;
+  const doors=S.map((s,i)=>{const x=DX(i),done=st.solved[i],op=isOpen(i),now=op&&!done&&st.solved.findIndex(v=>!v)===i;
+    const glass=op?'url(#gGlassOn)':'url(#gGlassOff)';
+    const inner=`<rect x="${x-104}" y="250" width="208" height="452" fill="#2a170b"/><rect x="${x-92}" y="262" width="184" height="440" fill="url(#gWood)"/>
+    <rect x="${x-74}" y="282" width="148" height="190" rx="4" fill="${glass}"/>
+    ${TX(x,350,46,String(i+1),`text-anchor="middle" fill="${op?'#3a2a0a':'#7d8784'}"`)}
+    ${TX(x,392,17,R[RM(i)].name.replace(/^(Das|Die|Der) /,''),`text-anchor="middle" fill="${op?'#3a2a0a':'#7d8784'}"`)}
+    <rect x="${x-74}" y="492" width="148" height="190" rx="4" fill="none" stroke="#3a2414" stroke-width="5"/>
+    <circle cx="${x+70}" cy="520" r="11" fill="url(#gBrass)"/>
+    ${op?`<polygon points="${x-80},702 ${x+80},702 ${x+150},860 ${x-150},860" fill="#ffe3a0" opacity=".08"/>`:`<g transform="rotate(-6 ${x+30} 560)"><line x1="${x+60}" y1="526" x2="${x+30}" y2="556" stroke="#222" stroke-width="2"/><line x1="${x+80}" y1="526" x2="${x+110}" y2="556" stroke="#222" stroke-width="2"/><rect x="${x+8}" y="554" width="124" height="40" fill="#efe9da"/>${TX(x+70,580,16,'VERSCHLOSSEN','text-anchor="middle" fill="#a3231d"')}</g>`}
+    ${done?`<g transform="rotate(-14 ${x} 452)"><rect x="${x-70}" y="430" width="140" height="44" fill="none" stroke="#c8322b" stroke-width="5"/>${TX(x,463,28,'GELÖST','text-anchor="middle" fill="#c8322b"')}</g>`:''}`;
+    return hs('d'+i,`Tür ${i+1}: ${R[RM(i)].name}`,inner,[x-112,240,224,472])
+      +(done?`<g pointer-events="none"><circle cx="${x}" cy="200" r="34" fill="#c8322b" stroke="#fff" stroke-width="5"/>${TX(x,214,40,s.letter,'text-anchor="middle" fill="#fff"')}</g>`:now?`<g pointer-events="none" class="pulse"><circle cx="${x}" cy="200" r="30" fill="#c8322b" stroke="#fff" stroke-width="5"/><path d="M${x-12} 192 l12 16 l12 -16" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/></g>`:'')
+      +`<g pointer-events="none"><rect x="${x+134}" y="300" width="26" height="40" rx="6" fill="url(#gBrass)"/><ellipse cx="${x+147}" cy="300" rx="90" ry="110" fill="url(#gSconce)"/></g>`}).join('');
+  const eo=allDone()||st.teach;const cx=CX(),W=HW();
+  const chef=hs('chef','Chefbüro mit Tresor',`<rect x="${cx-150}" y="210" width="300" height="492" fill="#1a0f08"/><rect x="${cx-136}" y="224" width="134" height="478" fill="url(#gWoodD)"/><rect x="${cx+2}" y="224" width="134" height="478" fill="url(#gWoodD)"/>
+  <rect x="${cx-120}" y="250" width="102" height="200" rx="4" fill="${eo?'url(#gGlassOn)':'url(#gGlassOff)'}"/><rect x="${cx+18}" y="250" width="102" height="200" rx="4" fill="${eo?'url(#gGlassOn)':'url(#gGlassOff)'}"/>
+  ${TX(cx,180,40,'CHEFBÜRO','text-anchor="middle" fill="#e2b84f"')}<circle cx="${cx-18}" cy="520" r="10" fill="url(#gBrass)"/><circle cx="${cx+18}" cy="520" r="10" fill="url(#gBrass)"/>
+  ${TX(cx,360,20,eo?'Code eingeben':`${N} Buchstaben nötig`,'text-anchor="middle" fill="'+(eo?'#3a2a0a':'#8a9390')+'"')}`,[cx-158,150,316,560]);
+  return `<svg viewBox="0 0 ${W} 900" style="aspect-ratio:${W}/900" role="img" aria-label="Flur der Detektei">${DEFS}
+  <rect width="${W}" height="700" fill="#24382b"/>${wall}
+  <rect y="520" width="${W}" height="180" fill="url(#gWoodD)"/>${Array.from({length:Math.ceil(W/200)},(_,k)=>`<rect x="${10+k*200}" y="540" width="180" height="140" rx="4" fill="none" stroke="#2a170b" stroke-width="4"/>`).join('')}<rect y="512" width="${W}" height="14" fill="#7a4a2a"/>
+  <rect y="700" width="${W}" height="200" fill="#3d3a33"/>${tiles}<rect y="760" width="${W}" height="80" fill="#6b1f1a"/><rect y="766" width="${W}" height="4" fill="#c49a5c" opacity=".6"/><rect y="830" width="${W}" height="4" fill="#c49a5c" opacity=".6"/>
+  <rect x="40" y="60" width="140" height="100" fill="#efe4c4" transform="rotate(-3 110 110)"/>${TX(110,100,18,'DETEKTEI','text-anchor="middle" fill="#3a2a0a" transform="rotate(-3 110 110)"')}${TX(110,130,18,'KOMMARIUS','text-anchor="middle" fill="#a3231d" transform="rotate(-3 110 110)"')}
+  ${doors}${chef}
+  <g pointer-events="none"><rect x="${cx-212}" y="640" width="44" height="62" fill="#7a3a2a"/><path d="M${cx-190} 640 q-40 -60 -10 -120 q20 40 10 120 q10 -80 40 -110 q0 70 -40 110" fill="#2f6b45"/></g>
+  <rect width="${W}" height="900" fill="url(#gVig)" pointer-events="none" opacity=".7"/>
+  </svg>`;
+}
+
+/* ---------- Bausteine für unterschiedliche Räume ---------- */
+const mv=(s,ox,oy,ax,ay,k=1)=>`<g transform="translate(${ax} ${ay}) scale(${k}) translate(${-ox} ${-oy})">${s}</g>`;
+const play=(cx,cy,s=1,c='#fff')=>`<path d="M${cx-14*s} ${cy-22*s} l${40*s} ${22*s} l${-40*s} ${22*s}z" fill="${c}" opacity=".9"/>`;
+function bgStripes(wall,stripe){let s=`<rect width="1600" height="690" fill="${wall}"/>`;for(let x=0;x<1600;x+=46)s+=`<rect x="${x}" width="18" height="560" fill="${stripe}"/>`;return s+wains()}
+function wains(){return `<rect y="520" width="1600" height="170" fill="url(#gWoodD)"/>${[0,1,2,3,4,5,6,7].map(k=>`<rect x="${20+k*200}" y="540" width="170" height="125" rx="4" fill="none" stroke="#2a170b" stroke-width="4"/>`).join('')}<rect y="512" width="1600" height="14" fill="#7a4a2a"/>`}
+function bgDiamond(wall,c2){return `<pattern id="pd" width="70" height="70" patternUnits="userSpaceOnUse"><rect width="70" height="70" fill="${wall}"/><path d="M35 4 L66 35 L35 66 L4 35z" fill="none" stroke="${c2}" stroke-width="3"/><circle cx="35" cy="35" r="4" fill="${c2}"/></pattern><rect width="1600" height="690" fill="url(#pd)"/>`+wains()}
+function bgTiles(wall,line){let s=`<rect width="1600" height="690" fill="${wall}"/>`;for(let y=0;y<690;y+=46)s+=`<rect y="${y}" width="1600" height="3" fill="${line}"/>`;for(let y=0;y<690;y+=46)for(let x=(y/46%2)*32;x<1600;x+=64)s+=`<rect x="${x}" y="${y}" width="3" height="46" fill="${line}"/>`;return s}
+function bgConcrete(){seed=21;let s=`<rect width="1600" height="690" fill="#5d6466"/>`;for(let x=0;x<1600;x+=320)s+=`<rect x="${x}" width="4" height="690" fill="#4a5052"/>`;s+=`<rect y="330" width="1600" height="4" fill="#4a5052"/>`;for(let k=0;k<14;k++)s+=`<ellipse cx="${rnd()*1600}" cy="${rnd()*650}" rx="${20+rnd()*60}" ry="${10+rnd()*30}" fill="#3e4446" opacity=".25"/>`;return s+`<rect y="660" width="1600" height="30" fill="#3e4446"/>`}
+function bgMetal(){let s=`<rect width="1600" height="690" fill="#5f7466"/>`;for(let x=0;x<1600;x+=200)for(let y=0;y<690;y+=170){s+=`<rect x="${x+4}" y="${y+4}" width="192" height="162" fill="#6b8273" stroke="#4a5a50" stroke-width="3"/>`;for(const[a,b]of[[14,14],[186,14],[14,156],[186,156]])s+=`<circle cx="${x+a}" cy="${y+b}" r="4" fill="#3d4a42"/>`}
+  return s+`<rect y="40" width="1600" height="22" fill="#8a8f88"/><rect y="70" width="1600" height="12" fill="#a66a3a"/><rect y="600" width="1600" height="90" fill="#3d4a42"/>`}
+function bgAttic(){let s=`<rect width="1600" height="690" fill="#5a4030"/>`;for(let x=0;x<1600;x+=64)s+=`<rect x="${x}" width="60" height="690" fill="${x/64%2?'#634736':'#583e2e'}"/><line x1="${x+20}" y1="${(x*7)%400+100}" x2="${x+20}" y2="${(x*7)%400+108}" stroke="#2f1d10" stroke-width="3"/>`;
+  return s+`<path d="M0 0 L560 300 L560 330 L0 60z" fill="#3a2414"/><path d="M1600 0 L1040 300 L1040 330 L1600 60z" fill="#3a2414"/><path d="M0 0 H1600 V20 H0z" fill="#2f1d10"/><rect x="545" y="300" width="30" height="390" fill="#3a2414"/><rect x="1025" y="300" width="30" height="390" fill="#3a2414"/><path d="M40 40 q40 30 80 0 M60 40 l20 26 l20 -26" stroke="#d9d2c0" stroke-opacity=".25" fill="none" stroke-width="2"/>`}
+function floorPlanks(){let s=`<rect y="690" width="1600" height="210" fill="url(#gFloor)"/>`;for(let y=690;y<900;y+=38)s+=`<line x1="0" y1="${y}" x2="1600" y2="${y}" stroke="#2c1a0e" stroke-width="3"/>`;return s}
+function floorChecker(a,b){let s=`<rect y="690" width="1600" height="210" fill="${a}"/>`;for(let y=690;y<900;y+=52)for(let x=((y-690)/52%2)*52;x<1600;x+=104)s+=`<rect x="${x}" y="${y}" width="52" height="52" fill="${b}"/>`;return s}
+function floorConcrete(c='#3c4244'){return `<rect y="690" width="1600" height="210" fill="${c}"/><rect y="690" width="1600" height="6" fill="#2a2f30"/><ellipse cx="420" cy="820" rx="160" ry="20" fill="#2a2f30" opacity=".4"/>`}
+const rug=(cx,cy,rx,ry,c)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${c}"/><ellipse cx="${cx}" cy="${cy}" rx="${rx-30}" ry="${ry-12}" fill="none" stroke="#c49a5c" stroke-width="4" opacity=".6"/>`;
+const pendant=(x,y,len)=>`<line x1="${x}" y1="0" x2="${x}" y2="${y}" stroke="#111" stroke-width="3"/><path d="M${x-50} ${y+40} q50 -70 100 0z" fill="url(#gShade)"/><ellipse cx="${x}" cy="${y+40}" rx="50" ry="8" fill="#fff3c4"/><g opacity=".22"><polygon points="${x-48},${y+42} ${x+48},${y+42} ${x+len*.55},${y+len} ${x-len*.55},${y+len}" fill="url(#gCone)"/></g>`;
+function doorAt(x,y=240,label='FLUR'){return `<rect x="${x}" y="${y}" width="96" height="${700-y}" fill="#2a170b"/><rect x="${x+8}" y="${y+10}" width="80" height="${690-y}" fill="url(#gWood)"/><rect x="${x+18}" y="${y+30}" width="60" height="170" rx="4" fill="url(#gGlassOn)" opacity=".8"/>${TX(x+48,y+130,18,label,`text-anchor="middle" fill="#5a4418" transform="rotate(-90 ${x+48} ${y+122})"`)}<circle cx="${x+78}" cy="${y+250}" r="8" fill="url(#gBrass)"/>`}
+function metalDoor(x){return `<rect x="${x}" y="230" width="110" height="470" fill="#2b3133"/><rect x="${x+8}" y="238" width="94" height="462" fill="#7a8385"/><rect x="${x+28}" y="270" width="54" height="80" fill="#1a2224" stroke="#2b3133" stroke-width="4"/><line x1="${x+28}" y1="290" x2="${x+82}" y2="330" stroke="#3a4446" stroke-width="3"/><rect x="${x+76}" y="470" width="20" height="8" rx="3" fill="#2b3133"/>${TX(x+55,420,16,'FLUR','text-anchor="middle" fill="#2b3133"')}`}
+function trapdoor(x,y){return `<path d="M${x} ${y} h240 l30 80 h-300z" fill="#2a170b"/><path d="M${x+8} ${y+6} h224 l26 68 h-276z" fill="url(#gWood)"/><line x1="${x+20}" y1="${y+40}" x2="${x+232}" y2="${y+40}" stroke="#2a170b" stroke-width="4"/><circle cx="${x+120}" cy="${y+56}" r="12" fill="none" stroke="url(#gBrass)" stroke-width="5"/>${TX(x+120,y+32,18,'LUKE ZUM FLUR','text-anchor="middle" fill="#f0d9a8"')}`}
+
+function pullScreen(x,y,w,h){return `<rect x="${x-14}" y="${y-22}" width="${w+28}" height="22" rx="10" fill="#2a2a2a"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#f2efe4"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#gTvGlow)"/><rect x="${x}" y="${y+h-10}" width="${w}" height="10" fill="#2a2a2a"/>${play(x+w/2-6,y+h/2-10,1.5,'#7aa7c4')}${TX(x+w/2,y+h-28,20,'BEWEISVIDEO','text-anchor="middle" fill="#7a8a90"')}`}
+const beam=(lx,ly,x,y,w,h)=>`<g opacity=".13" pointer-events="none"><polygon points="${lx},${ly} ${x},${y} ${x+w},${y} ${x+w},${y+h} ${x},${y+h}" fill="#fff6cf"/></g>`;
+function projector(x,y){const reel=(cx,cy)=>`<circle cx="${cx}" cy="${cy}" r="38" fill="#2a2a2a"/><circle cx="${cx}" cy="${cy}" r="30" fill="#4a4a4a"/>${[0,1,2].map(k=>`<line x1="${cx}" y1="${cy}" x2="${cx+Math.cos(k*2.1)*28}" y2="${cy+Math.sin(k*2.1)*28}" stroke="#2a2a2a" stroke-width="6"/>`).join('')}<circle cx="${cx}" cy="${cy}" r="7" fill="#999"/>`;
+  return `${reel(x-38,y-110)}${reel(x+40,y-110)}<rect x="${x-80}" y="${y-72}" width="160" height="72" rx="10" fill="#3c4548"/><rect x="${x-110}" y="${y-56}" width="36" height="36" rx="6" fill="#222"/><circle cx="${x-110}" cy="${y-38}" r="14" fill="#fff6cf"/><rect x="${x-60}" y="${y-60}" width="60" height="14" rx="4" fill="#59666a"/><circle cx="${x+50}" cy="${y-36}" r="8" fill="#c8322b"/>`}
+function table(x,y,w,c='#7a4a2a'){return `<rect x="${x}" y="${y}" width="${w}" height="20" rx="3" fill="${c}"/><rect x="${x+14}" y="${y+20}" width="14" height="${700-y-20}" fill="#3a2414"/><rect x="${x+w-28}" y="${y+20}" width="14" height="${700-y-20}" fill="#3a2414"/>`}
+function crate(x,y,w,h){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#9a6d3f" stroke="#5a3a1c" stroke-width="5"/><line x1="${x}" y1="${y}" x2="${x+w}" y2="${y+h}" stroke="#5a3a1c" stroke-width="6"/><line x1="${x}" y1="${y+h/2}" x2="${x+w}" y2="${y+h/2}" stroke="#5a3a1c" stroke-width="4"/>`}
+function chalk(x,y,w,h,ink='#e9efe6',bg='#2c4a3a',title='Merke!'){return `<rect x="${x-14}" y="${y-14}" width="${w+28}" height="${h+28}" rx="4" fill="#6b4425"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${bg}"/>${TX(x+30,y+56,40,title,`fill="${ink}"`)}
+<g stroke="${ink}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"><path d="M${x+40} ${y+100} h${w*.5}"/><path d="M${x+40} ${y+140} h${w*.35}"/><path d="M${x+60} ${y+190} h40 M${x+60} ${y+205} h40"/><path d="M${x+120} ${y+200} l20 10 l-20 10"/><path d="M${x+170} ${y+190} h40 M${x+170} ${y+205} h40"/>${TX(x+70,y+186,26,'3','fill="'+ink+'" stroke="none"')}${TX(x+70,y+238,26,'4','fill="'+ink+'" stroke="none"')}${TX(x+180,y+186,26,'?','fill="'+ink+'" stroke="none"')}</g>
+<rect x="${x-6}" y="${y+h+12}" width="${w+12}" height="12" fill="#5a3a1c"/><rect x="${x+30}" y="${y+h+4}" width="30" height="8" fill="#f4f1e8"/>`}
+function whiteboard(x,y,w,h){return `<rect x="${x-8}" y="${y-8}" width="${w+16}" height="${h+16}" rx="4" fill="#b8bec0"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#f7f8f5"/>${TX(x+28,y+52,36,'Merke!','fill="#1b4fa0"')}<g stroke="#1b4fa0" stroke-width="4" fill="none" stroke-linecap="round"><path d="M${x+30} ${y+90} h${w*.55}"/><path d="M${x+30} ${y+128} h${w*.4}"/><path d="M${x+30} ${y+166} h${w*.6}"/></g><circle cx="${x+w-70}" cy="${y+180}" r="44" fill="none" stroke="#c8322b" stroke-width="5"/>${TX(x+w-70,y+192,30,'?','text-anchor="middle" fill="#c8322b"')}<rect x="${x+20}" y="${y+h+8}" width="${w-40}" height="10" fill="#9aa1a3"/><rect x="${x+50}" y="${y+h}" width="36" height="9" rx="3" fill="#1b4fa0"/>`}
+function lightbox(x,y,w,h){let fr='';for(let k=0;k<5;k++)fr+=`<rect x="${x+20+k*(w-40)/5}" y="${y+40}" width="${(w-40)/5-10}" height="${h-110}" fill="#3a2b26" opacity=".75"/>`;return `<rect x="${x-10}" y="${y-10}" width="${w+20}" height="${h+20}" rx="6" fill="#222"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff3e0"/><rect x="${x+14}" y="${y+30}" width="${w-28}" height="${h-90}" fill="#1a1414"/>${fr}${play(x+w/2-6,y+h/2-20,1.4)}${TX(x+w/2,y+h-22,20,'BEWEISFILM','text-anchor="middle" fill="#3a2b26"')}`}
+function noteLine(x1,x2,y){let s=`<path d="M${x1} ${y} Q${(x1+x2)/2} ${y+40} ${x2} ${y}" fill="none" stroke="#1a1010" stroke-width="3"/>`;const n=6;for(let k=0;k<n;k++){const x=x1+40+k*(x2-x1-80)/(n-1),yy=y+Math.sin(k/(n-1)*Math.PI)*36;s+=`<g transform="rotate(${k%2?4:-4} ${x} ${yy})"><rect x="${x-40}" y="${yy+6}" width="80" height="${k%2?96:84}" fill="${k%2?'#efe7d6':'#f6e7a1'}"/>${k%2?`<rect x="${x-32}" y="${yy+14}" width="64" height="58" fill="#3a3030"/><circle cx="${x}" cy="${yy+40}" r="14" fill="#6a5a58"/>`:`<line x1="${x-28}" y1="${yy+34}" x2="${x+26}" y2="${yy+34}" stroke="#555" stroke-width="3"/><line x1="${x-28}" y1="${yy+52}" x2="${x+18}" y2="${yy+52}" stroke="#555" stroke-width="3"/><line x1="${x-28}" y1="${yy+70}" x2="${x+8}" y2="${yy+70}" stroke="#555" stroke-width="3"/>`}<rect x="${x-5}" y="${yy-4}" width="10" height="18" fill="#8a6a2a"/></g>`}return s}
+function trays(x,y){return table(x,y,620,'#4a3a36')+[0,1,2].map(k=>`<rect x="${x+30+k*190}" y="${y-22}" width="170" height="24" rx="5" fill="${['#e8e2d6','#d9d2c6','#cfc8bc'][k]}"/><rect x="${x+40+k*190}" y="${y-18}" width="150" height="14" fill="#7a2020" opacity=".55"/>`).join('')+`<g transform="rotate(-8 ${x+300} ${y-30})"><rect x="${x+250}" y="${y-48}" width="110" height="30" fill="#d9b56b"/>${TX(x+305,y-27,16,'FALLAKTE','text-anchor="middle" fill="#a3231d"')}</g>`}
+function chemCab(x,y,w,h){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#5a6062"/><rect x="${x+12}" y="${y+12}" width="${w/2-18}" height="${h-24}" fill="#6c7476"/><rect x="${x+w/2+6}" y="${y+12}" width="${w/2-18}" height="${h-24}" fill="#6c7476"/><path d="M${x+w/2} ${y+60} l40 70 h-80z" fill="#f2c230" stroke="#222" stroke-width="4"/>${TX(x+w/2,y+122,40,'!','text-anchor="middle" fill="#222"')}<circle cx="${x+w/2}" cy="${y+h/2+30}" r="34" fill="#2a3132"/><circle cx="${x+w/2}" cy="${y+h/2+30}" r="26" fill="url(#gBrass)"/><circle cx="${x+w/2}" cy="${y+h/2+30}" r="8" fill="#5a4418"/>${TX(x+w/2,y+h-40,16,'GEHEIMFACH','text-anchor="middle" fill="#e9e2d6"')}`}
+function radioRack(x,y,w,h){const unit=(yy,c)=>`<rect x="${x+16}" y="${yy}" width="${w-32}" height="90" rx="6" fill="${c}"/><circle cx="${x+60}" cy="${yy+45}" r="22" fill="#222"/><circle cx="${x+w-60}" cy="${yy+45}" r="16" fill="#222"/><rect x="${x+100}" y="${yy+25}" width="${w-200}" height="40" rx="4" fill="#d9c48a"/><rect x="${x+150}" y="${yy+28}" width="4" height="34" fill="#c8322b"/>`;
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#2a3230"/>${unit(y+20,'#3c4a3e')}<rect x="${x+16}" y="${y+124}" width="${w-32}" height="190" rx="8" fill="#1a1f1e"/><rect x="${x+40}" y="${y+142}" width="${w-80}" height="150" rx="16" fill="#0e2a1c"/><rect x="${x+40}" y="${y+142}" width="${w-80}" height="150" rx="16" fill="url(#gTvGlow)"/><path d="M${x+50} ${y+217} q30 -50 60 0 t60 0 t60 0 t60 0" stroke="#7af0a8" stroke-width="3" fill="none" opacity=".5"/>${play(x+w/2-6,y+217,1.3,'#9dffc4')}${unit(y+330,'#4a3c2e')}<circle cx="${x+w-40}" cy="${y+h-30}" r="9" fill="#9de3bd" class="flick"/>${TX(x+w/2,y+h-20,16,'BEWEISVIDEO','text-anchor="middle" fill="#9de3bd"')}`}
+function wallMap(x,y,w,h){seed=31;let roads='';for(let k=0;k<7;k++)roads+=`<path d="M${x} ${y+rnd()*h} Q${x+w/2} ${y+rnd()*h} ${x+w} ${y+rnd()*h}" stroke="#c9b48a" stroke-width="${4+rnd()*5}" fill="none"/>`;
+  const pins=[[.2,.3],[.55,.2],[.8,.55],[.4,.7],[.65,.8]].map(([a,b])=>[x+a*w,y+b*h]);
+  return `<rect x="${x-10}" y="${y-10}" width="${w+20}" height="${h+20}" fill="#3a2414"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#e8dcb8"/><path d="M${x+w*.6} ${y} q-40 ${h*.5} ${w*.4} ${h}" fill="#a9c6cf" opacity=".7"/>${roads}<polyline points="${pins.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#d0261c" stroke-width="3"/>${pins.map(([a,b])=>`<circle cx="${a}" cy="${b}" r="8" fill="#d0261c"/>`).join('')}<g transform="rotate(-6 ${x+60} ${y+h-40})"><rect x="${x+20}" y="${y+h-80}" width="110" height="70" fill="#f6e7a1"/>${TX(x+75,y+h-50,18,'Merke!','text-anchor="middle" fill="#a3231d"')}</g>${TX(x+w/2,y+h+40,18,'ERMITTLUNGSKARTE','text-anchor="middle" fill="#e9e2d6"')}`}
+function funkDesk(x,y,w){return `<rect x="${x}" y="${y}" width="${w}" height="24" fill="#5a6a60"/><rect x="${x+20}" y="${y+24}" width="${w-40}" height="${700-y-24}" fill="#46554c"/><rect x="${x+40}" y="${y+50}" width="${w-80}" height="${700-y-80}" fill="none" stroke="#3a463f" stroke-width="4"/>
+<g><rect x="${x+60}" y="${y-60}" width="12" height="60" fill="#222"/><ellipse cx="${x+66}" cy="${y-70}" rx="20" ry="26" fill="#333"/><ellipse cx="${x+66}" cy="${y-2}" rx="36" ry="8" fill="#222"/></g>
+<path d="M${x+130} ${y-6} q40 -70 80 0" fill="none" stroke="#222" stroke-width="10"/><ellipse cx="${x+130}" cy="${y-6}" rx="16" ry="10" fill="#222"/><ellipse cx="${x+210}" cy="${y-6}" rx="16" ry="10" fill="#222"/>
+<g transform="rotate(-5 ${x+w-170} ${y-40})"><rect x="${x+w-230}" y="${y-80}" width="120" height="82" rx="4" fill="#8a5a30"/><rect x="${x+w-222}" y="${y-70}" width="104" height="70" fill="#f4ecd6"/><rect x="${x+w-190}" y="${y-88}" width="40" height="16" rx="3" fill="#aaa"/>${TX(x+w-170,y-40,15,'FALLAKTE','text-anchor="middle" fill="#a3231d"')}</g>`}
+function tallSafe(x,y,w,h){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="url(#gSafe)" stroke="#1f2526" stroke-width="5"/><line x1="${x+w/2}" y1="${y+14}" x2="${x+w/2}" y2="${y+h-14}" stroke="#2a3132" stroke-width="4"/><circle cx="${x+w/2}" cy="${y+h*.42}" r="52" fill="none" stroke="url(#gBrass)" stroke-width="8"/>${[0,1,2,3].map(k=>{const a=k*Math.PI/2+.4;return `<line x1="${x+w/2}" y1="${y+h*.42}" x2="${x+w/2+Math.cos(a)*52}" y2="${y+h*.42+Math.sin(a)*52}" stroke="url(#gBrass)" stroke-width="8"/>`}).join('')}<circle cx="${x+w/2}" cy="${y+h*.42}" r="14" fill="url(#gBrass)"/><rect x="${x+w/2-50}" y="${y+h*.7}" width="100" height="44" rx="4" fill="#1a1f1e"/>${[0,1,2].map(k=>`<rect x="${x+w/2-42+k*30}" y="${y+h*.7+8}" width="24" height="28" fill="#9de3bd" opacity=".5"/>`).join('')}${TX(x+w/2,y+h-24,16,'PANZERSCHRANK','text-anchor="middle" fill="#e9e2d6"')}`}
+function sheet(x,y,w,h){return `<line x1="${x-30}" y1="${y}" x2="${x+w+30}" y2="${y}" stroke="#2a1a0e" stroke-width="4"/><path d="M${x} ${y} h${w} l-10 ${h} q-${w/2} 20 -${w-20} 0z" fill="#ece6d4"/><path d="M${x+w*.3} ${y+10} l-6 ${h-20} M${x+w*.65} ${y+10} l6 ${h-20}" stroke="#cfc6ad" stroke-width="4"/>${[0.2,0.5,0.8].map(a=>`<rect x="${x+a*w-6}" y="${y-10}" width="12" height="22" fill="#8a6a2a"/>`).join('')}<rect x="${x+20}" y="${y+20}" width="${w-50}" height="${h-50}" fill="url(#gTvGlow)"/>${play(x+w/2-6,y+h/2,1.5,'#6d8fa8')}`}
+function slateEasel(x,y){return `<line x1="${x+20}" y1="${y}" x2="${x-10}" y2="${y+330}" stroke="#5a3a1c" stroke-width="12"/><line x1="${x+180}" y1="${y}" x2="${x+210}" y2="${y+330}" stroke="#5a3a1c" stroke-width="12"/><line x1="${x+100}" y1="${y}" x2="${x+100}" y2="${y+320}" stroke="#4a2e14" stroke-width="10"/>${chalk(x,y+20,200,180,'#e9efe6','#2e3436','Merke!')}`}
+function suitcase(x,y){return `<path d="M${x} ${y} h230 l-20 -120 h-190z" fill="#6d3b20"/><rect x="${x+10}" y="${y-110}" width="210" height="10" fill="#4a2814"/><rect x="${x}" y="${y}" width="230" height="70" rx="8" fill="#7d4426"/><rect x="${x+10}" y="${y+8}" width="210" height="54" fill="#d9c9a4"/><g transform="rotate(-6 ${x+115} ${y+20})"><rect x="${x+50}" y="${y}" width="130" height="40" fill="#d9b56b"/>${TX(x+115,y+27,17,'FALLAKTE','text-anchor="middle" fill="#a3231d"')}</g><rect x="${x+100}" y="${y+66}" width="30" height="10" rx="4" fill="url(#gBrass)"/>`}
+function chest(x,y){return `<rect x="${x}" y="${y-110}" width="210" height="110" rx="6" fill="#7a4a2a" stroke="#3a2414" stroke-width="5"/><path d="M${x} ${y-110} q105 -70 210 0z" fill="#8a5530" stroke="#3a2414" stroke-width="5"/>${[30,105,180].map(a=>`<rect x="${x+a-8}" y="${y-160}" width="16" height="160" fill="url(#gBrass)" opacity=".85"/>`).join('')}<rect x="${x+80}" y="${y-100}" width="50" height="56" rx="8" fill="url(#gBrass)"/><circle cx="${x+105}" cy="${y-72}" r="16" fill="#3a2a0a"/><path d="M${x+90} ${y-100} v-16 a15 15 0 0 1 30 0 v16" fill="none" stroke="#777" stroke-width="7"/>${TX(x+105,y-14,15,'SCHATZKISTE','text-anchor="middle" fill="#f0d9a8"')}`}
+function cardCatalog(x,y,w,h){let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#gWood)" stroke="#3a2414" stroke-width="5"/>`;const c=4,r=6,cw=(w-20)/c,ch=(h-20)/r;for(let i=0;i<c;i++)for(let j=0;j<r;j++){if(i===1&&j===2)continue;s+=`<rect x="${x+10+i*cw+4}" y="${y+10+j*ch+4}" width="${cw-8}" height="${ch-8}" fill="#5a341d"/><rect x="${x+10+i*cw+cw/2-14}" y="${y+10+j*ch+10}" width="28" height="12" fill="#f0e3c2"/><circle cx="${x+10+i*cw+cw/2}" cy="${y+10+j*ch+ch-14}" r="4" fill="url(#gBrass)"/>`}
+  const dx=x+10+cw,dy=y+10+2*ch;s+=`<rect x="${dx-6}" y="${dy+4}" width="${cw+12}" height="${ch+36}" fill="#6b4425" stroke="#3a2414" stroke-width="3"/><rect x="${dx+4}" y="${dy-40}" width="${cw-8}" height="60" fill="#f7f3e8" transform="rotate(-4 ${dx} ${dy})"/>${TX(dx+cw/2,dy-8,18,'Merke!','text-anchor="middle" fill="#a3231d" transform="rotate(-4 '+dx+' '+dy+')"')}`;return s+TX(x+w/2,y+h+30,17,'KARTEIKASTEN','text-anchor="middle" fill="#f0d9a8"')}
+function lectern(x,y){return `<rect x="${x+70}" y="${y}" width="40" height="${700-y}" fill="#5a341d"/><rect x="${x+30}" y="686" width="120" height="16" fill="#3a2414"/><path d="M${x} ${y} l180 -40 l10 30 l-180 40z" fill="#6b4425"/><path d="M${x+18} ${y-10} q40 -30 80 -18 q40 -26 76 -8 l-4 10 q-36 -14 -72 8 q-40 -12 -76 18z" fill="#f4ecd6"/>${TX(x+95,y-34,14,'FALLAKTE','text-anchor="middle" fill="#a3231d" transform="rotate(-12 '+(x+95)+' '+(y-34)+')"')}`}
+function vault(cx,cy,r){return `<circle cx="${cx}" cy="${cy}" r="${r+24}" fill="#2a2f30"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#gSafe)" stroke="#1f2526" stroke-width="6"/><circle cx="${cx}" cy="${cy}" r="${r-26}" fill="none" stroke="#3c4648" stroke-width="5"/>${Array.from({length:12},(_,k)=>{const a=k*Math.PI/6;return `<circle cx="${cx+Math.cos(a)*(r-12)}" cy="${cy+Math.sin(a)*(r-12)}" r="6" fill="#2a3132"/>`}).join('')}${[0,1,2,3,4,5].map(k=>{const a=k*Math.PI/3;return `<line x1="${cx}" y1="${cy}" x2="${cx+Math.cos(a)*62}" y2="${cy+Math.sin(a)*62}" stroke="url(#gBrass)" stroke-width="10" stroke-linecap="round"/>`}).join('')}<circle cx="${cx}" cy="${cy}" r="62" fill="none" stroke="url(#gBrass)" stroke-width="8"/><circle cx="${cx}" cy="${cy}" r="18" fill="url(#gBrass)"/>${TX(cx,cy+r+56,17,'ARCHIVTRESOR','text-anchor="middle" fill="#f0d9a8"')}`}
+function microReader(x,y){return `<rect x="${x}" y="${y}" width="230" height="40" fill="#3c4548"/><path d="M${x+20} ${y} l20 -220 h170 l0 220z" fill="#4a5558"/><rect x="${x+50}" y="${y-205}" width="146" height="150" rx="10" fill="url(#gTv)"/>${play(x+117,y-130,1.2)}<circle cx="${x+60}" cy="${y+20}" r="9" fill="#222"/><circle cx="${x+170}" cy="${y+20}" r="9" fill="#222"/>${TX(x+115,y-20,14,'MIKROFILM','text-anchor="middle" fill="#cfe0e6"')}`}
+function ladder(x,y,h){let s=`<line x1="${x}" y1="${y}" x2="${x+60}" y2="${y+h}" stroke="#6b4425" stroke-width="10"/><line x1="${x+70}" y1="${y}" x2="${x+130}" y2="${y+h}" stroke="#6b4425" stroke-width="10"/>`;for(let k=1;k<9;k++){const t=k/9;s+=`<line x1="${x+t*60}" y1="${y+t*h}" x2="${x+70+t*60}" y2="${y+t*h}" stroke="#6b4425" stroke-width="7"/>`}return s}
+function lockers(x,y,w,h){let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#4a5a62"/>`;const c=2,r=4,cw=w/c,ch=(h-40)/r;for(let i=0;i<c;i++)for(let j=0;j<r;j++){s+=`<rect x="${x+i*cw+6}" y="${y+j*ch+6}" width="${cw-12}" height="${ch-12}" fill="#6a7c86" stroke="#3a464c" stroke-width="3"/>${[0,1,2].map(q=>`<rect x="${x+i*cw+20}" y="${y+j*ch+20+q*10}" width="${cw-40}" height="4" fill="#3a464c"/>`).join('')}${TX(x+i*cw+cw/2,y+j*ch+ch-22,18,String(j*2+i+1),'text-anchor="middle" fill="#e9e2d6"')}`}
+  return s+`<rect x="${x+w/2-40}" y="${y+h-38}" width="80" height="32" fill="#1a1f1e"/><rect x="${x+w/2-32}" y="${y+h-32}" width="64" height="20" fill="#9de3bd" opacity=".55"/>${TX(x+w/2,y+h+30,16,'ASSERVATEN','text-anchor="middle" fill="#e9e2d6"')}`}
+function interTable(x,y){return `<rect x="${x}" y="${y}" width="480" height="22" fill="#8a9396"/><rect x="${x+20}" y="${y+22}" width="16" height="${700-y-22}" fill="#4a5052"/><rect x="${x+444}" y="${y+22}" width="16" height="${700-y-22}" fill="#4a5052"/>
+<g><rect x="${x-90}" y="${y-110}" width="16" height="260" fill="#3e4446"/><rect x="${x-110}" y="${y+40}" width="100" height="16" fill="#3e4446"/><rect x="${x-100}" y="${y+56}" width="12" height="${700-y-56}" fill="#3e4446"/><rect x="${x-24}" y="${y+56}" width="12" height="${700-y-56}" fill="#3e4446"/></g>
+<g><rect x="${x+554}" y="${y-110}" width="16" height="260" fill="#3e4446"/><rect x="${x+490}" y="${y+40}" width="100" height="16" fill="#3e4446"/><rect x="${x+498}" y="${y+56}" width="12" height="${700-y-56}" fill="#3e4446"/><rect x="${x+574}" y="${y+56}" width="12" height="${700-y-56}" fill="#3e4446"/></g>
+<g transform="rotate(-6 ${x+240} ${y-10})"><rect x="${x+170}" y="${y-30}" width="140" height="34" fill="#d9b56b"/>${TX(x+240,y-6,18,'FALLAKTE','text-anchor="middle" fill="#a3231d"')}</g><rect x="${x+340}" y="${y-30}" width="24" height="30" rx="3" fill="#e8e2d6"/>`}
+function avCart(x,y){return `<rect x="${x}" y="${y}" width="230" height="14" fill="#2a2f30"/><rect x="${x}" y="${y+120}" width="230" height="14" fill="#2a2f30"/><rect x="${x+10}" y="${y}" width="10" height="${700-y-20}" fill="#2a2f30"/><rect x="${x+210}" y="${y}" width="10" height="${700-y-20}" fill="#2a2f30"/><circle cx="${x+15}" cy="690" r="10" fill="#111"/><circle cx="${x+215}" cy="690" r="10" fill="#111"/><rect x="${x+40}" y="${y+80}" width="150" height="40" rx="4" fill="#1a1a1a"/><rect x="${x+60}" y="${y+92}" width="60" height="10" fill="#333"/>`}
+
+/* ---------- die sieben Räume ---------- */
+const st4=[];
+function roomDef(i){
+  switch(i){
+  case 0:return{bg:bgStripes('#2f4a3a','#365443')+floorPlanks()+rug(800,800,520,70,'#5a1d1a')+cityWindow(640,110,320,170)+extras('coat'),
+    door:doorAt(10),dhl:[6,236,104,470],
+    s:[{d:tvObj(),hl:[1020,280,260,430],b:[1150,262],t:[1150,740,220],w:'am Fernseher rechts'},
+       {d:boardObj(0),hl:[110,100,390,380],b:[305,92],t:[305,500,170],w:'an der Pinnwand links'},
+       {d:deskObj(0,''),hl:[520,250,560,520],b:[870,512],t:[690,800,190],w:'auf dem Schreibtisch'},
+       {d:safeObj(),hl:[1280,460,240,280],b:[1400,446],t:[1400,770,170],w:'am Tresor rechts'}]};
+  case 1:return{bg:bgDiamond('#1f3d40','#2c5559')+floorPlanks()+rug(800,810,560,64,'#1f3d5a')+pendant(800,330,330)+`<rect x="1250" y="150" width="20" height="20" fill="#000" opacity="0"/>`,
+    door:doorAt(10),dhl:[6,236,104,470],after:beam(1090,540,560,100,440,250),
+    s:[{d:pullScreen(560,100,440,250)+table(1040,560,260,'#5a341d')+projector(1180,560),hl:[540,70,790,500],b:[1010,80],t:[780,400,220],w:'an der Leinwand mit dem Projektor'},
+       {d:mv(boardObj(1),305,430,330,520,1.2),hl:[130,90,400,450],b:[330,80],t:[330,580,170],w:'an der großen Pinnwand links'},
+       {d:table(520,640,560,'#6b4425')+[0,1,2,3].map(k=>`<rect x="${580+k*16}" y="${612-k*12}" width="150" height="14" fill="${['#d9b56b','#c9a25a','#e2c27a','#b98a4a'][k]}"/>`).join('')+`<g transform="rotate(-3 900 620)"><rect x="830" y="600" width="160" height="40" fill="#d9b56b"/>${TX(910,628,18,'FALLAKTE','text-anchor="middle" fill="#a3231d"')}</g>`,hl:[510,560,580,150],b:[760,560],t:[800,830,190],w:'auf dem großen Tisch vorne'},
+       {d:`<rect x="1350" y="190" width="200" height="200" fill="#1a1f1e"/><circle cx="1450" cy="290" r="54" fill="url(#gSafe)"/><circle cx="1450" cy="290" r="30" fill="url(#gBrass)"/><circle cx="1450" cy="290" r="9" fill="#5a4418"/><g transform="rotate(-18 1350 190)"><rect x="1220" y="180" width="140" height="220" fill="#6b4425"/><rect x="1232" y="192" width="116" height="196" fill="#c9b48a"/><path d="M1240 360 q40 -90 100 -40 v68 h-100z" fill="#7a8f6a"/><circle cx="1310" cy="250" r="22" fill="#e8d18a"/></g>${TX(1450,420,16,'WANDTRESOR','text-anchor="middle" fill="#e9e2d6"')}`,hl:[1200,150,380,300],b:[1450,160],t:[1440,470,170],w:'im Wandtresor hinter dem Bild rechts'}]};
+  case 2:return{bg:shelvesWall(0,40,1600,520)+`<rect y="560" width="1600" height="130" fill="url(#gWoodD)"/>`+floorPlanks()+ladder(560,120,570)+pendant(420,140,360)+pendant(1100,140,360),
+    door:doorAt(10),dhl:[6,236,104,470],
+    s:[{d:table(130,560,300,'#5a341d')+microReader(160,560),hl:[120,320,330,380],b:[275,320],t:[280,760,220],w:'am Mikrofilm-Gerät links'},
+       {d:cardCatalog(690,380,240,300),hl:[680,300,260,420],b:[810,300],t:[810,770,170],w:'am Karteikasten in der Mitte'},
+       {d:lectern(990,560),hl:[980,480,210,230],b:[1090,470],t:[1090,770,190],w:'auf dem Lesepult'},
+       {d:vault(1420,420,150),hl:[1240,240,360,420],b:[1420,240],t:[1420,700,170],w:'an der großen Tresortür rechts'}]};
+  case 3:return{bg:bgTiles('#4a2020','#2a1010')+floorConcrete('#2e2424')+`<rect x="1080" y="470" width="150" height="40" fill="#cfc8bc"/><rect x="1100" y="510" width="110" height="180" fill="#3a3030"/><path d="M1150 470 v-60 h30" stroke="#999" stroke-width="8" fill="none"/>`+`<circle cx="800" cy="40" r="22" fill="#ff2b1c" class="flick"/><g opacity=".2"><circle cx="800" cy="40" r="160" fill="#ff2b1c" class="flick"/></g>`,
+    door:doorAt(10),dhl:[6,236,104,470],after:'<rect width="1600" height="900" fill="url(#gRed)" pointer-events="none"/>',
+    s:[{d:lightbox(150,140,320,240),hl:[130,120,360,300],b:[310,110],t:[310,450,200],w:'am Leuchtkasten links'},
+       {d:noteLine(540,1260,130),hl:[520,110,760,200],b:[900,100],t:[900,340,170],w:'an der Leine mit den Fotos'},
+       {d:trays(480,600),hl:[470,520,640,200],b:[790,510],t:[790,800,190],w:'auf dem Tisch mit den Entwicklerschalen'},
+       {d:chemCab(1290,300,240,390),hl:[1280,290,260,420],b:[1410,280],t:[1410,770,190],w:'am Geheimfach-Schrank rechts'}]};
+  case 4:return{bg:bgMetal()+floorChecker('#2e3a33','#3d4b42')+`<rect x="1080" y="120" width="180" height="120" fill="#0d1a28"/><rect x="1072" y="112" width="196" height="136" fill="none" stroke="#3d4a42" stroke-width="10"/><g opacity=".7">${[0,1,2,3,4].map(k=>`<rect x="${1090+k*34}" y="${150+(k%3)*20}" width="22" height="${90-(k%3)*20}" fill="#122234"/>`).join('')}</g><circle cx="1230" cy="150" r="14" fill="#f2efd8"/>`+pendant(820,280,380),
+    door:doorAt(1494),dhl:[1490,236,104,470],
+    s:[{d:radioRack(110,200,400,490),hl:[100,180,420,520],b:[310,175],t:[310,760,220],w:'am Funkgeräte-Regal links'},
+       {d:wallMap(600,110,420,270),hl:[580,90,460,350],b:[810,80],t:[1090,320,170],w:'an der Ermittlungskarte'},
+       {d:funkDesk(560,580,560),hl:[550,480,580,230],b:[1000,470],t:[700,800,190],w:'auf dem Funkpult'},
+       {d:tallSafe(1240,290,220,400),hl:[1230,280,240,450],b:[1350,270],t:[1350,800,190],w:'am Panzerschrank rechts'}]};
+  case 5:return{bg:bgAttic()+floorPlanks()+atticWindow(700,70,200,200)+`<g opacity=".08"><polygon points="760,250 840,250 1000,700 600,700" fill="#dfe8ff"/></g>`+crate(1180,590,120,110)+crate(1220,500,80,90),
+    door:trapdoor(40,780),dhl:[30,770,320,100],after:beam(700,560,130,170,360,280),
+    s:[{d:sheet(130,170,360,280)+crate(640,580,140,120)+projector(720,580),hl:[110,140,700,580],b:[310,140],t:[310,500,220],w:'an der Leinwand aus Bettlaken'},
+       {d:slateEasel(860,320),hl:[840,300,250,370],b:[960,290],t:[960,700,170],w:'an der Schiefertafel'},
+       {d:suitcase(1110,700),hl:[1100,560,250,230],b:[1220,560],t:[1180,850,190],w:'im offenen Koffer'},
+       {d:chest(1370,720),hl:[1360,540,230,200],b:[1475,530],t:[1475,860,180],w:'an der Schatzkiste rechts'}]};
+  case 6:return{bg:bgConcrete()+floorConcrete()+mirrorWindow(560,110,480,200)+extras('bulb'),
+    door:metalDoor(10),dhl:[6,226,118,476],
+    s:[{d:avCart(1150,560)+mv(tvObj(),1150,560,1265,560,.95),hl:[1140,270,250,440],b:[1265,250],t:[1265,750,220],w:'am Fernseher auf dem Rollwagen'},
+       {d:whiteboard(150,150,360,260),hl:[130,130,400,320],b:[330,120],t:[330,490,170],w:'am Whiteboard links'},
+       {d:interTable(560,600),hl:[460,470,680,240],b:[800,500],t:[800,790,190],w:'auf dem Verhörtisch'},
+       {d:lockers(1410,200,180,480),hl:[1400,190,200,510],b:[1500,170],t:[1500,760,180],w:'an den Asservaten-Fächern rechts'}]};
+  }
+}
+function roomSVG(i){
+  const r=roomDef(RM(i)),nx=nextStep(i),stt=k=>stepDone(i,k)?'done':k===nx?'now':'wait';
+  const labels=['1 · Beweisvideo','2 · Notizen','3 · Fallakte','4 · Tresor'];
+  const names=['Beweisvideo','Notizen','Fallakte','Tresor'];
+  return `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${R[RM(i)].name}">${DEFS}
+  ${r.bg}
+  ${hs('back','Zurück in den Flur',r.door,r.dhl)}
+  ${[1,3,2,0].map(k=>hs('s'+k,names[k],r.s[k].d,r.s[k].hl)).join('')}
+  ${r.after||''}
+  <rect width="1600" height="900" fill="url(#gVig)" pointer-events="none"/>
+  <g pointer-events="none">${r.s.map((s,k)=>badge(s.b[0],s.b[1],k,stt(k))).join('')}${r.s.map((s,k)=>tag(s.t[0],Math.min(s.t[1],872),labels[k],s.t[2])).join('')}</g>
+  </svg>`;
+}
+function whereOf(i,k){return roomDef(RM(i)).s[k].w}
+
+/* ---------- Ansicht ---------- */
+const stage=$('stage');let place='hub',room=-1;
+function letters(){$('lt').innerHTML=S.map((s,i)=>`<span class="${st.solved[i]?'on':''}">${st.solved[i]?s.letter:'?'}</span>`).join('')}
+function showHub(from){
+  place='hub';room=-1;stage.className='hub';stage.innerHTML=hubSVG();letters();
+  const n=st.solved.findIndex(v=>!v);
+  $('where').textContent='Flur der Detektei';$('sub').textContent=n<0?'Alle Räume gelöst':`${st.solved.filter(Boolean).length} von ${N} Räumen gelöst`;$('chk').innerHTML='';
+  $('cap').innerHTML=n<0?'<b>Alle Spuren gesichert.</b> Geh ganz nach rechts zum Chefbüro und gib den Code ein.':`<b>Nächste Spur:</b> Tür ${n+1} – ${R[RM(n)].name}. Tippe auf die Tür.`;
+  const target=from!=null?from:(n<0?N+.4:n);
+  requestAnimationFrame(()=>{const svg=stage.querySelector('svg');const sc=svg.getBoundingClientRect().width/HW();stage.scrollLeft=Math.max(0,(target>=N?CX():DX(target))*sc-stage.clientWidth/2)});
+}
+function showRoom(i){
+  place='room';room=i;stage.className='';stage.innerHTML=roomSVG(i);letters();
+  const nx=nextStep(i);
+  $('where').textContent=`${R[RM(i)].name} · Tür ${i+1}`;$('sub').textContent=S[i].t;
+  $('chk').innerHTML=STEPS.map((t,k)=>`<li class="${stepDone(i,k)?'done':k===nx?'now':''}">${stepDone(i,k)?'✓':k+1} ${t}</li>`).join('');
+  $('cap').innerHTML=nx<4?`<b>${S[i].story}</b><br>Nächster Hinweis: ${nx+1} · ${STEPS[nx]} – ${whereOf(i,nx)}.`:`<b>Raum gelöst!</b> Dein Buchstabe: ${S[i].letter}. Geh durch die Tür links zurück in den Flur.`;
+}
+function refresh(){place==='hub'?showHub(room<0?null:room):showRoom(room)}
+function act(a){
+  if(busy)return;
+  if(a==='back'){const r=room;showHub(r);return}
+  if(a==='chef'){if(allDone()||st.teach)tresor();else toast(`Das Chefbüro ist verschlossen. Dir fehlen noch ${N-st.solved.filter(Boolean).length} Buchstaben.`);return}
+  if(a[0]==='d'){const i=+a.slice(1);if(isOpen(i))showRoom(i);else toast(`Tür ${i+1} ist verschlossen. Löse zuerst Tür ${i}.`);return}
+  if(a[0]==='s'){const k=+a.slice(1),i=room,nx=nextStep(i);if(!st.teach&&k>nx){toast(`Erst Hinweis ${nx+1}: ${STEPS[nx]} – ${whereOf(i,nx)}.`);return}[videoM,merkM,matM,testM][k](i)}
+}
+stage.addEventListener('click',e=>{const g=e.target.closest('.hs');if(g)act(g.dataset.a)});
+stage.addEventListener('keydown',e=>{const g=e.target.closest('.hs');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();act(g.dataset.a)}});
+
+/* ---------- Fenster ---------- */
+const M=$('modal'),MB=$('mb');let busy=false,onClose=null;
+function openM(h,cb){MB.innerHTML=h;M.className='ov show';busy=true;onClose=cb||null;M.querySelector('.pan').scrollTop=0}
+function closeM(){M.className='ov';MB.innerHTML='';busy=false;const c=onClose;onClose=null;if(c)c()}
+$('mx').onclick=closeM;
+function done(i,k){if(k<3&&!st.steps[i][k]){st.steps[i][k]=1;save()}closeM();showRoom(i);const n=nextStep(i);if(n<4)toast(`Gut ermittelt! Weiter mit Hinweis ${n+1}: ${STEPS[n]}.`)}
+function videoM(i){
+  const s=S[i];
+  const v=s.v.map((id,k)=>`<div><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="${s.vt[k]}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><a class="vlink" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">${s.vt[k]} – auf YouTube öffnen</a></div>`).join('');
+  const was=st.steps[i][0]||st.teach;
+  openM(`<h2>Hinweis 1: Beweisvideo</h2><p>${S[i].story}</p><div class="vids">${v}</div><div class="foot"><button id="ok" ${was?'':'disabled'}>Ich habe das Video angesehen</button><span id="cd" class="small"></span></div>`);
+  if(!was){let t=45;const iv=setInterval(()=>{const cd=$('cd');if(!cd)return clearInterval(iv);if(--t<=0){clearInterval(iv);$('ok').disabled=false;cd.textContent=''}else cd.textContent=`Der Knopf wird in ${t} s frei.`},1000);$('cd').textContent=`Der Knopf wird in ${t} s frei.`}
+  $('ok').onclick=()=>done(i,0);
+}
+function merkM(i){const s=S[i];openM(`<h2>Hinweis 2: Ermittlungsnotizen</h2><div class="merk">${s.merk}</div><div class="ex">${s.ex.map(e=>`<div>${e}</div>`).join('')}</div><div class="warn">${s.warn}</div><p>Übertrage den Merkkasten und ein Beispiel in dein Heft.</p><div class="foot"><button id="ok">Notiert und verstanden</button></div>`);$('ok').onclick=()=>done(i,1)}
+function matM(i){const s=S[i];openM(`<h2>Hinweis 3: Fallakte</h2><div class="mat">${s.mat}</div><p>Wenn du fertig bist, gehst du zum Tresor und knackst ihn.</p><div class="foot"><button id="ok">Fallakte bearbeitet</button></div>`);$('ok').onclick=()=>done(i,2)}
+function testM(i){openM(`<h2>Hinweis 4: Tresor knacken</h2><p>Das Zahlenschloss öffnet sich, wenn du mindestens ${NEED} von ${NT} Aufgaben richtig löst.</p><div id="test"></div>`,()=>showRoom(i));startTest(i)}
+
+/* ---------- Tresor-Test ---------- */
+let tst=null;
+const mkTasks=i=>Array.from({length:NT},(_,k)=>G[i][k%G[i].length]());
+function startTest(i){tst={i,tasks:mkTasks(i),k:0,res:[],done:false};if(st.solved[i])renderSolved(i,true);else renderTask()}
+function dots(){return `<div class="dots">${tst.tasks.map((_,k)=>`<i class="${tst.res[k]===1?'ok':tst.res[k]===0?'no':''} ${k===tst.k&&!tst.done?'cur':''}">${k+1}</i>`).join('')}</div>`}
+function renderTask(){
+  const box=$('test'),t=tst.tasks[tst.k];
+  if(t.mode==='mc'){
+    if(!t._o)t._o=shuffle(t.opts.map((o,k)=>({o,k})));
+    box.innerHTML=`${dots()}<div class="q">${t.q}</div><div class="opts">${t._o.map((x,j)=>`<button class="sec opt" data-j="${j}">${x.o}</button>`).join('')}</div><div class="row" style="margin-top:10px"><button id="hnt" class="sec">Tipp</button></div><div id="fb" class="fb"></div>`;
+    box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(tst.res[tst.k]!=null)return;const ok=t._o[+b.dataset.j].k===0;b.classList.add(ok?'right':'wrong');box.querySelectorAll('.opt').forEach(x=>x.disabled=true);resolve(ok)});
+  }else{
+    const hint=t.mode==='frac'?'Brüche so: 3/4 oder 2 1/4. Kürze vollständig.':t.mode==='dec'?'Dezimalzahlen mit Komma, z. B. 0,75':t.mode==='text'?'Schreibe ein Wort oder eine Zahl.':'Zahl, Bruch oder Dezimalzahl';
+    box.innerHTML=`${dots()}<div class="q">${t.q}</div><div class="row"><input id="ans" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Deine Antwort" placeholder="Antwort"><button id="chkb">Prüfen</button><button id="hnt" class="sec">Tipp</button></div><div class="fmt">${hint}</div><div id="fb" class="fb"></div>`;
+    $('chkb').onclick=check;$('ans').addEventListener('keydown',e=>{if(e.key==='Enter')check()});$('ans').focus({preventScroll:true});
+  }
+  $('hnt').onclick=()=>fb('info','<b>Tipp:</b> '+(t.hint||'Lies die Ermittlungsnotizen noch einmal.'));
+}
+function fb(c,h){const e=$('fb');e.className='fb show '+c;e.innerHTML=h}
+const norm=s=>String(s).toLowerCase().replace(/[.,;:!?"'„“‚‘()]/g,'').replace(/\s+/g,' ').trim();
+function check(){
+  const t=tst.tasks[tst.k],inp=$('ans');if(!inp||inp.disabled)return;
+  if(t.mode==='text'){if(!inp.value.trim())return;return resolve(t.ans.some(a=>norm(a)===norm(inp.value)))}
+  const p=parse(inp.value);
+  if(!p)return fb('info','Das kann ich nicht lesen. Schreibe zum Beispiel <b>3/4</b>, <b>2 1/4</b> oder <b>0,75</b>.');
+  if(t.mode==='frac'&&p.kind==='dec'&&p.val.d!==1)return fb('info','Gib das Ergebnis als <b>Bruch</b> an, zum Beispiel 3/4.');
+  if(t.mode==='dec'&&(p.kind==='frac'||p.kind==='mixed'))return fb('info','Gib das Ergebnis als <b>Dezimalzahl</b> an, zum Beispiel 0,75.');
+  const right=eq(p.val,t.ans);
+  if(right&&t.mode==='frac'&&!p.red)return fb('info','Richtig gerechnet! Aber <b>kürze noch vollständig</b> und gib es dann noch einmal ein.');
+  resolve(right);
+}
+function resolve(right){
+  const t=tst.tasks[tst.k];tst.res[tst.k]=right?1:0;
+  const inp=$('ans');if(inp){inp.disabled=true;$('chkb').disabled=true}
+  const last=tst.k===tst.tasks.length-1;
+  fb(right?'ok':'no',`${right?'<b>Richtig!</b>':'<b>Leider nicht.</b> So geht es:'}<div style="margin-top:6px;font-size:20px">${t.sol}</div><div class="row" style="margin-top:12px"><button id="nx">${last?'Auswertung':'Nächste Aufgabe'}</button></div>`);
+  $('nx').onclick=()=>{if(last)finish();else{tst.k++;renderTask()}};$('nx').focus({preventScroll:true});
+}
+function finish(){
+  tst.done=true;const sc=tst.res.filter(v=>v===1).length,i=tst.i;
+  if(sc>=NEED){st.solved[i]=1;save();letters();renderSolved(i,false,sc);return}
+  $('test').innerHTML=`${dots()}<div class="result"><p style="font-size:22px"><b>${sc} von ${NT}</b> richtig. Das Schloss braucht mindestens ${NEED}.</p><p>Lies die Ermittlungsnotizen noch einmal. Dann bekommst du neue Aufgaben.</p><button id="again">Neuer Versuch</button></div>`;
+  $('again').onclick=()=>startTest(i);
+}
+function renderSolved(i,before,sc){
+  $('test').innerHTML=`${before?'':dots()}<div class="result">${before?'<p>Diesen Tresor hast du schon geknackt.</p>':`<p style="font-size:22px"><b>${sc} von ${NT}</b> richtig – klick, der Tresor ist offen!</p>`}<p>Darin liegt ein Zettel mit einem Buchstaben:</p><div class="big">${S[i].letter}</div><div class="row" style="justify-content:center;margin-top:12px"><button id="back">${i<N-1?`In den Flur zu Tür ${i+2}`:'In den Flur zum Chefbüro'}</button><button id="more" class="sec">Weiter üben</button></div></div>`;
+  $('back').onclick=()=>{onClose=null;closeM();showHub(i<N-1?i+1:N+.4)};
+  $('more').onclick=()=>{tst={i,tasks:mkTasks(i),k:0,res:[],done:false};renderTask()};
+}
+function tresor(){
+  const lts=S.map((s,i)=>st.solved[i]||st.teach?s.letter:'?');
+  const won=()=>`<div class="result"><div class="big">${WORD}</div><h2>Fall gelöst!</h2><p>${CONFIG.abschluss}</p><p><b>Zeige diesen Bildschirm deiner Lehrkraft.</b></p></div>`;
+  openM(st.exit?won():`<h2>Der Tresor im Chefbüro</h2><p>Du hast alle Buchstaben gesammelt. Aber sie sind durcheinander! Bringe sie in die richtige Reihenfolge.</p><div class="tiles">${lts.map(l=>`<span>${l}</span>`).join('')}</div><p><b>Hinweis der Detektivin:</b> ${CONFIG.wortHinweis}</p><div class="row"><input id="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Tresor-Code" placeholder="Code"><button id="gob">Tresor öffnen</button></div><div id="fb" class="fb"></div>`,()=>showHub(N+.4));
+  if(st.exit)return;
+  const go=()=>{if($('code').value.trim().toUpperCase()===WORD){st.exit=1;save();MB.innerHTML=won()}else fb('no','Der Tresor bleibt zu. Schau dir die Buchstaben noch einmal an.')};
+  $('gob').onclick=go;$('code').addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+}
+
+/* ---------- Start und Lehrkraft ---------- */
+$('stag').textContent=`${CONFIG.fach} · Klasse ${CONFIG.klasse} · ${CONFIG.thema}`;
+$('stitle').textContent=CONFIG.fallname;
+$('sintro').innerHTML=CONFIG.einleitung;
+$('sneed').textContent=`Knacke ihn mit ${NEED} von ${NT} richtigen Aufgaben`;
+$('squelle').textContent=CONFIG.quellen;
+$('go').onclick=()=>{$('start').className='ov';busy=false};
+$('menu').onclick=()=>{$('start').className='ov show';busy=true;$('go').textContent='Weiter ermitteln'};
+$('tbtn').onclick=()=>{const v=$('tcode').value.trim().toLowerCase(),o=$('tout');if(v===String(CONFIG.lehrercode).toLowerCase()){st.teach=1;save();o.textContent='Alle Räume und Hinweise sind offen. Lösungswort: '+WORD+'. Zum Ausschalten den Fortschritt löschen.';refresh()}else o.textContent='Der Code ist falsch.'};
+let rs=0;
+$('reset').onclick=e=>{if(!rs){rs=1;e.target.textContent='Wirklich löschen? Noch einmal tippen';setTimeout(()=>{rs=0;e.target.textContent='Fortschritt löschen'},4000);return}st=fresh();save();rs=0;e.target.textContent='Fortschritt löschen';$('tout').textContent='Fortschritt gelöscht.';showHub()};
+
+/* ---------- Selbsttest (für scripts/selftest.py) ---------- */
+window.__selftest=()=>{const err=[];
+  if(N<2||N>7)err.push('2 bis 7 Stationen erlaubt, gefunden: '+N);
+  if(G.length!==N)err.push('G hat '+G.length+' Einträge, S hat '+N);
+  if(S.map(s=>s.letter).sort().join('')!==WORD.split('').sort().join(''))err.push('Buchstaben der Stationen ergeben nicht das Lösungswort '+WORD);
+  S.forEach((s,i)=>{['t','story','merk','book','kv','letter'].forEach(f=>{if(s[f]==null||s[f]==='')err.push(`S[${i}].${f} fehlt`)});if(!s.v||!s.v.length||s.v.length!==s.vt.length)err.push(`S[${i}] Videos/Titel passen nicht`);if(!s.ex||s.ex.length<1)err.push(`S[${i}].ex fehlt`)});
+  for(let r=0;r<150;r++)G.forEach((gs,i)=>gs.forEach((g,k)=>{let t;try{t=g()}catch(e){err.push(`G[${i}][${k}] wirft Fehler: ${e.message}`);return}
+    if(!t||!t.q){err.push(`G[${i}][${k}] ohne Frage`);return}
+    if(t.mode==='mc'){if(!Array.isArray(t.opts)||t.opts.length<2||new Set(t.opts).size!==t.opts.length)err.push(`G[${i}][${k}] Auswahl: mind. 2 verschiedene Optionen nötig`);return}
+    if(t.mode==='text'){if(!t.ans.length||t.ans.some(a=>!norm(a)))err.push(`G[${i}][${k}] Text: Antwort fehlt`);return}
+    const s=t.mode==='dec'?D(t.ans).replace(/ /g,''):(t.ans.d===1?String(t.ans.n):t.ans.n+'/'+t.ans.d);const p=parse(s);
+    if(!p||!eq(p.val,t.ans)||(t.mode==='frac'&&!p.red)||!isFinite(t.ans.n))err.push(`G[${i}][${k}] Rechenantwort nicht eingebbar: ${s}`)}));
+  return [...new Set(err)].slice(0,30)};
+window.__n=N;window.__room=i=>{busy=false;$('start').className='ov';i==null?showHub():showRoom(i)};
+busy=true;showHub();
+
+}
+</script>
+</body>
+</html>
