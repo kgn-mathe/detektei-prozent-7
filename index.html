@@ -54,13 +54,22 @@ input{font:700 20px Nunito,sans-serif;padding:10px 14px;border-radius:10px;borde
 @keyframes rn{to{transform:translate(-14px,60px)}}
 .flick{animation:fl 6s infinite}
 @keyframes fl{0%,92%,100%{opacity:1}94%{opacity:.55}96%{opacity:.9}}
+.inv{display:flex;gap:3px}
+body.inroom .inv{display:none}
+.inv span{width:30px;height:30px;border-radius:5px;background:#262e2d;display:grid;place-items:center;cursor:pointer}
+.inv span.e{background:none;border:2px dashed #3a4442;cursor:default}
+.inv svg{width:26px;height:26px}
+.stampIn{animation:stp .7s ease-out both;transform-box:fill-box;transform-origin:center}
+@keyframes stp{0%{opacity:0;transform:scale(3)}70%{opacity:1;transform:scale(.9)}100%{transform:scale(1)}}
+.bubin{animation:bi .25s ease-out both;transform-box:fill-box;transform-origin:center bottom}
+@keyframes bi{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 #toast{position:fixed;z-index:7;left:50%;top:22%;transform:translateX(-50%);background:var(--paper);color:var(--ink);border:3px solid var(--acc);border-radius:12px;padding:12px 18px;font:18px "Special Elite",monospace;max-width:min(90vw,480px);text-align:center;display:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 #toast.show{display:block}
 </style>
 <header id="top">
   <div><div id="where">Detektei Kommarius</div><div id="sub"></div></div>
   <ul id="chk"></ul>
-  <div class="tr"><div id="lt" class="lt" aria-label="Gefundene Buchstaben"></div><button id="menu">Menü</button></div>
+  <div class="tr"><div id="inv" class="inv" aria-label="Gesammelte Beweisstücke"></div><div id="lt" class="lt" aria-label="Gefundene Buchstaben"></div><button id="menu">Menü</button></div>
 </header>
 <main id="stage"></main>
 <div id="cap" role="status"></div>
@@ -114,6 +123,21 @@ input{font:700 20px Nunito,sans-serif;padding:10px 14px;border-radius:10px;borde
 .opts button{justify-content:flex-start;text-align:left;font-size:18px;min-height:54px;border:2px solid var(--line)}
 .opts button.right{background:#e3f4ec;border-color:var(--ok)}.opts button.wrong{background:#fbe6e4;border-color:var(--bad)}
 .opts button:disabled{opacity:1}
+.boss{display:flex;gap:14px;align-items:center;background:#2a1f2e;border-radius:10px;padding:10px 14px;margin:0 0 14px}
+#bossimg svg{width:110px;height:120px;display:block}
+.bsay{font:20px/1.35 "Special Elite",monospace;background:#fbfaf6;color:#1d2421;border-radius:12px;padding:10px 14px;flex:1;position:relative}
+.bsay::before{content:"";position:absolute;left:-12px;top:22px;border:8px solid transparent;border-right:12px solid #fbfaf6;border-left:0}
+.safeA{width:min(260px,70%);display:block;margin:6px auto}
+.sdoor{transform-box:fill-box;transform-origin:left center;animation:sd 1s .35s ease-in forwards}
+@keyframes sd{to{transform:scaleX(.08)}}
+.popin{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop .5s 1.1s ease-out forwards}
+@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+.evid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:10px 0}
+.evid div{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border:2px solid var(--line);border-radius:8px;padding:8px;font-size:14px;font-weight:700;text-align:center}
+.evid div.miss{opacity:.35}
+.evid svg{width:44px;height:44px}
+.stampW{display:inline-block;font:34px "Special Elite",monospace;color:#c8322b;border:5px solid #c8322b;padding:4px 14px;transform:rotate(-8deg);animation:stw .8s .2s ease-out both}
+@keyframes stw{0%{opacity:0;transform:rotate(-8deg) scale(3)}70%{opacity:1;transform:rotate(-8deg) scale(.9)}100%{transform:rotate(-8deg) scale(1)}}
 .tiles{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
 .tiles span{width:56px;height:64px;border-radius:6px;background:#1d2421;color:#fff;font:38px "Special Elite",monospace;display:grid;place-items:center}
 </style>
@@ -128,8 +152,13 @@ input{font:700 20px Nunito,sans-serif;padding:10px 14px;border-radius:10px;borde
     <div><b>3 Fallakte</b>Auf dem Schreibtisch – dein Arbeitsblatt verrät einen Code</div>
     <div><b>4 Tresor</b><span id="sneed"></span></div>
   </div>
-  <p class="small">Tippe auf Türen und Gegenstände. Im Flur kannst du nach links und rechts wischen.</p>
+  <p class="small">Tippe auf Türen und Gegenstände – deine Detektivin läuft hin. Im Flur kannst du nach links und rechts wischen.</p>
   <button id="go">Fall übernehmen</button>
+  <details id="cont"><summary>Weiterspielen (neues iPad)</summary>
+    <p class="small">Gib die Buchstaben von deinem Laufzettel der Reihe nach ein, z. B. KLM. Warst du schon mitten in einem Raum, gib zusätzlich den Code aus der Fallakte dieses Raums ein.</p>
+    <div class="row"><input id="cletters" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Buchstaben" aria-label="Buchstaben vom Laufzettel" style="max-width:12em"><input id="ccode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Fallakten-Code (freiwillig)" aria-label="Fallakten-Code, freiwillig" style="max-width:16em"><button id="cbtn" class="sec">Weiterspielen</button></div>
+    <p id="cout" class="small" role="status"></p>
+  </details>
   <details id="teach"><summary>Für Lehrkräfte</summary>
     <p class="small">Der Fortschritt wird nur auf diesem Gerät gespeichert. Mit dem Lehrkraft-Code öffnen sich alle Räume und Hinweise, und das Lösungswort wird angezeigt.</p>
     <div class="row"><input id="tcode" type="password" autocomplete="off" placeholder="Lehrkraft-Code" aria-label="Lehrkraft-Code"><button id="tbtn" class="sec">Freischalten</button></div>
@@ -188,6 +217,11 @@ const CONFIG={
   einleitung:'<p>In der Stadt stimmt nichts mehr: Preisschilder sind gefälscht, Rabatte erfunden und Sparbücher manipuliert. Hinter allem steckt eine Bande unter ihrem Anführer, dem <b>Rabattkönig</b>. Er hat die Detektei Kommarius verriegelt und das Beweismaterial im Tresor des Chefbüros eingeschlossen.</p><p>Knacke Raum für Raum die Tresore. Im letzten Raum wartet der Rabattkönig selbst auf sein Verhör.</p>',
   wortHinweis:'Gesucht ist das, womit die Bande die Leute getäuscht hat: ein Preisnachlass.',
   abschluss:'Der Tresor im Chefbüro springt auf. Darin liegen alle gefälschten Preisschilder und Kassenbons. Der Rabattkönig ist überführt! Detektivin Kommarius schüttelt dir die Hand: Du kannst jetzt Prozentsätze, Prozentwerte und Grundwerte sicher berechnen, prozentuale Änderungen durchschauen und Zinsen ausrechnen.',
+  sprueche:['Hier stimmt was nicht mit den Prozenten …','Riecht nach gefälschten Preisschildern.','Der Rabattkönig war hier. Ich spüre es.','Jede Zahl ist eine Spur.','Mal sehen, was hier faul ist …'],
+  boss:{name:'der Rabattkönig',start:'Ihr kriegt mich nie! Ich gebe null Prozent zu!',
+    right:['Pah! Reines Glück …','Woher weißt du das?!','Hmpf. Die Rechnung … stimmt.','Ich … ich will meinen Anwalt!','Das kann doch jeder ausrechnen!','Schwitz … Ist es hier warm?'],
+    wrong:['Hahaha! Falsch gerechnet!','Siehst du? Prozente sind zu schwer für dich.','Ich bin unschuldig – zu 100 %!','Mit mir rechnet hier keiner!'],
+    win:'Na gut … ich gestehe. Alle Rabatte waren gefälscht!',lose:'Ha! Komm wieder, wenn du rechnen kannst.'},
   lehrercode:'kgn7',
   aufgabenProTest:6, mindestRichtig:5,
   quellen:'Lernvideos: YouTube (eingebettet über youtube-nocookie.com). Buch: Kapitel III Prozentrechnung – Zinsrechnung – gibt es im Unterricht.'
@@ -257,42 +291,42 @@ G.forEach((arr,i)=>arr.forEach((fn,j)=>{arr[j]=()=>{const t=fn();t.q=`<div class
 
 /* ---------- Stationen ---------- */
 const S=[
- {t:'Prozentsätze berechnen',book:'S. 84–85',kv:'AB 1',code:['2415', '2425'],codeHint:'Tippe zuerst das Ergebnis von Aufgabe 2 d) ein, direkt danach das Ergebnis deiner Wahlpflichtaufgabe (Aufgabe 3 oder 4, in %). Ohne %-Zeichen, ohne Leerzeichen.',codeFail:'Prüfe Aufgabe 2 d) und deine Wahlpflichtaufgabe. Bei Fragen hilft dir die Hilfeseite (QR-Code auf dem Blatt).',letter:'T',raum:0,
+ {t:'Prozentsätze berechnen',book:'S. 84–85',kv:'AB 1',beweis:{n:'gefälschtes Preisschild',i:'tag'},code:['2415', '2425'],codeHint:'Tippe zuerst das Ergebnis von Aufgabe 2 d) ein, direkt danach das Ergebnis deiner Wahlpflichtaufgabe (Aufgabe 3 oder 4, in %). Ohne %-Zeichen, ohne Leerzeichen.',codeFail:'Prüfe Aufgabe 2 d) und deine Wahlpflichtaufgabe. Bei Fragen hilft dir die Hilfeseite (QR-Code auf dem Blatt).',letter:'T',raum:0,
   mat:'<b>Arbeitsblatt AB 1</b> (Fallakte 1: Prozentsätze berechnen) – bekommst du von deiner Lehrkraft. Löse es. Daraus ergibt sich ein Code, den du hier eingibst.<br>Nachlesen im Buch: Kapitel III, Abschnitt 1, S. 84–85.',
   story:'Auf dem Schreibtisch liegt ein Stapel gefälschter Preisschilder. Wie groß ist der Anteil der Fälschungen? Hier berechnest du Prozentsätze.',
   v:['rJuA1gL1wDU|30|133','amSw62SFKDI||195'],vt:['Prozentsatz mit Formel (0:30–2:13) – im Video heißt der Prozentwert „Pw“, bei uns „W“','Das Formeldreieck (0:00–3:15)'],
   merk:`<h4>Merke</h4><ul><li>Das Ganze heißt <b>Grundwert G</b> (= 100 %). Der Teil davon heißt <b>Prozentwert W</b>. Der Anteil in Prozent heißt <b>Prozentsatz p</b>.</li><li>Formel: <b>p = W : G</b> = ${f('W','G')}. Das Ergebnis schreibst du in Prozent.</li><li>Den Grundwert erkennst du oft am Wort <b>„von“</b> (30 <b>von</b> 50) oder er steht <b>hinter „als“</b>.</li><li>Prozentsätze können auch größer als 100 % sein.</li></ul>`,
   ex:[`18 von 24 Akten<small>p = ${f(18,24)} = ${f(3,4)} = ${f(75,100)} = 75 %</small>`,`Preis von 60 € auf 45 € gesenkt<small>W = 15 €, G = 60 € → p = ${f(15,60)} = 0,25 = 25 %</small>`,`Dreisatz: 40 Fälle ≙ 100 %<small>4 Fälle ≙ 10 % → 14 Fälle ≙ 35 %</small>`],
   warn:'Achtung beim Vergleich mit „als“: Der Wert hinter „als“ ist der Grundwert. „Um wie viel Prozent ist der neue Preis teurer als der alte?“ → G = alter Preis.'},
- {t:'Prozentwerte berechnen',book:'S. 89–90',kv:'AB 2',code:['827120', '82922'],codeHint:'Tippe zuerst das Ergebnis von Aufgabe 2 b) ein, direkt danach das Ergebnis deiner Wahlpflichtaufgabe (Aufgabe 3 oder 4, in €). Ohne Komma, ohne Einheit.',codeFail:'Prüfe Aufgabe 2 b) und deine Wahlpflichtaufgabe. Bei Fragen hilft dir die Hilfeseite (QR-Code auf dem Blatt).',letter:'A',raum:1,
+ {t:'Prozentwerte berechnen',book:'S. 89–90',kv:'AB 2',beweis:{n:'Foto vom Tatort',i:'photo'},code:['827120', '82922'],codeHint:'Tippe zuerst das Ergebnis von Aufgabe 2 b) ein, direkt danach das Ergebnis deiner Wahlpflichtaufgabe (Aufgabe 3 oder 4, in €). Ohne Komma, ohne Einheit.',codeFail:'Prüfe Aufgabe 2 b) und deine Wahlpflichtaufgabe. Bei Fragen hilft dir die Hilfeseite (QR-Code auf dem Blatt).',letter:'A',raum:1,
   mat:'<b>Arbeitsblatt AB 2</b> (Fallakte 2: Prozentwerte berechnen) – bekommst du von deiner Lehrkraft. Löse es. Daraus ergibt sich ein Code, den du hier eingibst.<br>Nachlesen im Buch: Kapitel III, Abschnitt 2, S. 89–90.',
   story:'An der Pinnwand hängen Werbeplakate der Bande: „Alles 20 % billiger!“ Rechne nach, wie viel die Dinge wirklich kosten.',
   v:['XDvDfzdP_Fc|11|241','w4c6fNktgx0||129','WZuEUyGgkBc|18|224'],vt:['Prozentwert mit Formel (0:11–4:01)','Prozentwert mit Dreisatz (0:00–2:09)','Prozentwert in Textaufgaben – Formeldreieck (0:18–3:44)'],
   merk:`<h4>Merke</h4><ul><li>Formel: <b>W = p · G</b>. Den Prozentsatz schreibst du als Bruch oder Dezimalzahl: 7 % = ${f(7,100)} = 0,07.</li><li>Dreisatz: 100 % ≙ G → 1 % ≙ G : 100 → p % ≙ W.</li><li><b>Preis senken um 20 %:</b> Es bleiben 80 %. Neuer Preis = 0,8 · alter Preis.</li><li><b>Preis erhöhen um 20 %:</b> Es sind 120 %. Neuer Preis = 1,2 · alter Preis.</li></ul>`,
   ex:[`35 % von 240 m<small>W = 0,35 · 240 m = 84 m</small>`,`Dreisatz: 6 % von 450 €<small>100 % ≙ 450 € → 1 % ≙ 4,50 € → 6 % ≙ 27 €</small>`,`80 € um 15 % reduziert<small>0,85 · 80 € = 68 €</small>`],
   warn:'Bei Rabatt nicht den Rabatt selbst als neuen Preis angeben! 20 % von 80 € sind 16 € Ersparnis. Der neue Preis ist 64 €.'},
- {t:'Grundwerte berechnen',book:'S. 94–95',kv:'AB 3',code:['84700', '84200'],codeHint:'Tippe zuerst das Ergebnis von Aufgabe 2 a) ein, direkt danach das Ergebnis deiner Wahlpflichtaufgabe (Aufgabe 3 oder 4, in €). Ohne Einheit.',codeFail:'Prüfe Aufgabe 2 a) und deine Wahlpflichtaufgabe. Bei Fragen hilft dir die Hilfeseite (QR-Code auf dem Blatt).',letter:'B',raum:2,
+ {t:'Grundwerte berechnen',book:'S. 94–95',kv:'AB 3',beweis:{n:'manipuliertes Kassenbuch',i:'book'},code:['84700', '84200'],codeHint:'Tippe zuerst das Ergebnis von Aufgabe 2 a) ein, direkt danach das Ergebnis deiner Wahlpflichtaufgabe (Aufgabe 3 oder 4, in €). Ohne Einheit.',codeFail:'Prüfe Aufgabe 2 a) und deine Wahlpflichtaufgabe. Bei Fragen hilft dir die Hilfeseite (QR-Code auf dem Blatt).',letter:'B',raum:2,
   mat:'<b>Arbeitsblatt AB 3</b> (Fallakte 3: Grundwerte berechnen) – bekommst du von deiner Lehrkraft. Löse es. Daraus ergibt sich ein Code, den du hier eingibst.<br>Nachlesen im Buch: Kapitel III, Abschnitt 3, S. 94–95.',
   story:'Im Archiv liegen nur noch die reduzierten Kassenbons. Die Originalpreise hat die Bande gelöscht. Rechne zurück auf die 100 %!',
   v:['gtEAmp8-K-8|10|198'],vt:['Grundwert berechnen – Formeldreieck (0:10–3:18)'],
   merk:`<h4>Merke</h4><ul><li>Formel: <b>G = W : p</b> = ${f('W','p')}.</li><li>Dreisatz: p % ≙ W → 1 % ≙ W : p → 100 % ≙ G.</li><li><b>Nach 20 % Rabatt</b> entspricht der neue Preis 80 % des alten: G = neuer Preis : 0,8.</li><li><b>Preis mit 19 % MwSt.</b> entspricht 119 % des Preises ohne MwSt.: G = Preis : 1,19.</li></ul>`,
   ex:[`30 % sind 54<small>G = 54 : 0,3 = 180</small>`,`Nach 25 % Rabatt noch 90 €<small>90 € ≙ 75 % → G = 90 € : 0,75 = 120 €</small>`,`Mit MwSt. 59,50 €<small>G = 59,50 € : 1,19 = 50 €</small>`],
   warn:'Typischer Fehler: Bei „nach 20 % Rabatt kostet es 16 €“ einfach 20 % aufschlagen. 16 € + 20 % = 19,20 € ist falsch! Richtig: 16 € : 0,8 = 20 €.'},
- {t:'Überall Prozente',book:'S. 99–100',kv:'AB 4',code:['FUNKER4456', 'FUNKER51'],codeHint:'Tippe zuerst das Lösungswort aus Aufgabe 1 ein, direkt danach das Ergebnis deiner Wahlpflichtaufgabe (Aufgabe 3 in € oder Aufgabe 4 in %). Ohne Komma, ohne Einheit.',codeFail:'Prüfe das Lösungswort und deine Wahlpflichtaufgabe. Bei Fragen hilft dir die Hilfeseite (QR-Code auf dem Blatt).',letter:'A',raum:4,
+ {t:'Überall Prozente',book:'S. 99–100',kv:'AB 4',beweis:{n:'abgehörter Funkspruch',i:'radio'},code:['FUNKER4456', 'FUNKER51'],codeHint:'Tippe zuerst das Lösungswort aus Aufgabe 1 ein, direkt danach das Ergebnis deiner Wahlpflichtaufgabe (Aufgabe 3 in € oder Aufgabe 4 in %). Ohne Komma, ohne Einheit.',codeFail:'Prüfe das Lösungswort und deine Wahlpflichtaufgabe. Bei Fragen hilft dir die Hilfeseite (QR-Code auf dem Blatt).',letter:'A',raum:4,
   mat:'<b>Arbeitsblatt AB 4</b> (Fallakte 4: Überall Prozente) – bekommst du von deiner Lehrkraft. Löse es. Daraus ergibt sich ein Code, den du hier eingibst.<br>Nachlesen im Buch: Kapitel III, Abschnitt 4, S. 99–100.',
   story:'Im Funkraum laufen abgehörte Gespräche der Bande ein: Rabatte, Aufschläge, Versicherungen. Finde heraus, was gesucht ist, und rechne es aus.',
   v:['fDW-Oa7WkqU||102','wDKJ49H8iDg||251','MbLO-TC18aU|183|301'],vt:['Vermehrter Grundwert (0:00–1:42)','Verminderter Grundwert (0:00–4:11)','Prozentfaktor (3:03–5:01)'],
   merk:`<h4>Merke: Grundaufgaben lösen</h4><ol style="margin:.2em 0;padding-left:1.3em"><li><b>Aufgabe verstehen:</b> Was ist gegeben (G, W, p)? Was ist gesucht?</li><li><b>Rechnen:</b> mit dem Dreisatz oder der passenden Formel:<br>p = W : G &nbsp;·&nbsp; W = p · G &nbsp;·&nbsp; G = W : p</li><li><b>Rückschau:</b> Überschlag oder Skizze. Antwortsatz schreiben.</li></ol><p style="margin:.3em 0 0">Bei mehreren Schritten hilft ein <b>Rechenplan</b>.</p>`,
   ex:[`Preis von 50 € auf 30 € gesenkt<small>gesucht p: ${f(20,50)} = 40 %</small>`,`50 € um 40 % gesenkt<small>gesucht W: 0,6 · 50 € = 30 €</small>`,`nach 40 % Rabatt 30 €<small>gesucht G: 30 € : 0,6 = 50 €</small>`],
   warn:'Zwei Änderungen nacheinander darfst du nicht einfach addieren: −20 % und dann +20 % ergibt nicht wieder 100 %, sondern 0,8 · 1,2 = 0,96, also 96 %.'},
- {t:'Zinsen',book:'S. 104–105',kv:'AB 5',code:['500030', '5000195'],codeHint:'Tippe zuerst das Ergebnis von Aufgabe 2 a) ein, direkt danach das Ergebnis deiner Wahlpflichtaufgabe (Aufgabe 3 oder 4, in €). Ohne Einheit.',codeFail:'Prüfe Aufgabe 2 a) und deine Wahlpflichtaufgabe. Bei Fragen hilft dir die Hilfeseite (QR-Code auf dem Blatt).',letter:'R',raum:5,
+ {t:'Zinsen',book:'S. 104–105',kv:'AB 5',beweis:{n:'gefälschtes Sparbuch',i:'bankbook'},code:['500030', '5000195'],codeHint:'Tippe zuerst das Ergebnis von Aufgabe 2 a) ein, direkt danach das Ergebnis deiner Wahlpflichtaufgabe (Aufgabe 3 oder 4, in €). Ohne Einheit.',codeFail:'Prüfe Aufgabe 2 a) und deine Wahlpflichtaufgabe. Bei Fragen hilft dir die Hilfeseite (QR-Code auf dem Blatt).',letter:'R',raum:5,
   mat:'<b>Arbeitsblatt AB 5</b> (Fallakte 5: Zinsen) – bekommst du von deiner Lehrkraft. Löse es. Daraus ergibt sich ein Code, den du hier eingibst.<br>Nachlesen im Buch: Kapitel III, Abschnitt 5, S. 104–105.',
   story:'In einer Schatzkiste auf dem Dachboden liegen die Sparbücher der Bande. Wie viel Geld haben die Konten durch Zinsen gebracht?',
   v:['MgeUs-fppBA','HHSO2nretiw'],vt:['Zinsrechnung – Grundformel und Begriffe (Lehrerschmidt)','Zinsrechnung mit Zinstagen (Lehrerschmidt)'],
   merk:`<h4>Merke</h4><table style="border-collapse:collapse;margin:.2em 0"><tr><td style="padding:2px 12px 2px 0"><b>Startkapital K</b></td><td>≙ Grundwert</td></tr><tr><td style="padding:2px 12px 2px 0"><b>Zinssatz p</b></td><td>≙ Prozentsatz</td></tr><tr><td style="padding:2px 12px 2px 0"><b>Zinsen Z</b></td><td>≙ Prozentwert</td></tr></table><ul><li>Jahreszinsen: <b>Z = p · K</b>. Guthaben nach einem Jahr: K + Z, z. B. 1,02 · K bei 2 %.</li><li>Für einen Teil des Jahres rechnet die Bank mit 30 Tagen pro Monat und 360 Tagen pro Jahr: Z = Jahreszinsen · ${f('Tage',360)}.</li></ul>`,
   ex:[`800 € zu 1,5 %<small>Z = 0,015 · 800 € = 12 €</small>`,`2400 € bringen 30 € Zinsen<small>p = ${f(30,2400)} = 0,0125 = 1,25 %</small>`,`Jahreszinsen 12 €, 7 Monate (210 Tage)<small>${f(210,360)} · 12 € = 7 €</small>`],
   warn:'Ein Jahr hat bei der Bank 360 Tage, nicht 365. Und: Das Guthaben am Jahresende ist mehr als 100 % des Startkapitals.'},
- {t:'Endgegner: Der Rabattkönig',book:'Check-out S. 73–75; Rückblick und Test S. 116–117',kv:'AB 7',code:'36516',codeHint:'Trage auf deinem Arbeitsblatt AB 7 unten im Code-Kasten die Ergebnisse von Aufgabe 3 a) und Aufgabe 4 a) ein. Tippe beide Zahlen ohne Einheit direkt hintereinander ein.',codeFail:'Prüfe Aufgabe 3 a) und Aufgabe 4 a). Bei Fragen hilft dir die Hilfeseite (QR-Code auf dem Blatt).',letter:'T',raum:6,
+ {t:'Endgegner: Der Rabattkönig',book:'Check-out S. 73–75; Rückblick und Test S. 116–117',kv:'AB 7',beweis:{n:'Krone des Rabattkönigs',i:'crown'},code:'36516',codeHint:'Trage auf deinem Arbeitsblatt AB 7 unten im Code-Kasten die Ergebnisse von Aufgabe 3 a) und Aufgabe 4 a) ein. Tippe beide Zahlen ohne Einheit direkt hintereinander ein.',codeFail:'Prüfe Aufgabe 3 a) und Aufgabe 4 a). Bei Fragen hilft dir die Hilfeseite (QR-Code auf dem Blatt).',letter:'T',raum:6,
   mat:'<b>Arbeitsblatt AB 7</b> (Check-out: Das Verhör des Rabattkönigs) – bekommst du von deiner Lehrkraft. Schätze dich zuerst mit der Checkliste ein. Löse dann die Aufgaben. Daraus ergibt sich ein Code, den du hier eingibst.<br>Zum Wiederholen im Buch: Rückblick S. 116 und Test S. 117 (ohne Zinseszins-Aufgaben).',
   story:'Im Verhörraum sitzt der Rabattkönig. Er glaubt, er kann dich mit Zahlen austricksen. Zeig ihm, dass du alles kannst: Prozentsatz, Prozentwert, Grundwert, Rabatt, Mehrwertsteuer und Zinsen.',
   v:['mLbK1IHIN7U'],vt:['Prozentrechnung mit dem Dreisatz – alle drei Grundaufgaben'],
@@ -429,7 +463,7 @@ function hubSVG(){
     <rect x="${x-74}" y="492" width="148" height="190" rx="4" fill="none" stroke="#3a2414" stroke-width="5"/>
     <circle cx="${x+70}" cy="520" r="11" fill="url(#gBrass)"/>
     ${op?`<polygon points="${x-80},702 ${x+80},702 ${x+150},860 ${x-150},860" fill="#ffe3a0" opacity=".08"/>`:`<g transform="rotate(-6 ${x+30} 560)"><line x1="${x+60}" y1="526" x2="${x+30}" y2="556" stroke="#222" stroke-width="2"/><line x1="${x+80}" y1="526" x2="${x+110}" y2="556" stroke="#222" stroke-width="2"/><rect x="${x+8}" y="554" width="124" height="40" fill="#efe9da"/>${TX(x+70,580,16,'VERSCHLOSSEN','text-anchor="middle" fill="#a3231d"')}</g>`}
-    ${done?`<g transform="rotate(-14 ${x} 452)"><rect x="${x-70}" y="430" width="140" height="44" fill="none" stroke="#c8322b" stroke-width="5"/>${TX(x,463,28,'GELÖST','text-anchor="middle" fill="#c8322b"')}</g>`:''}`;
+    ${done?`<g class="${i===justSolved?'stampIn':''}"><g transform="rotate(-14 ${x} 452)"><rect x="${x-70}" y="430" width="140" height="44" fill="none" stroke="#c8322b" stroke-width="5"/>${TX(x,463,28,'GELÖST','text-anchor="middle" fill="#c8322b"')}</g></g>`:''}`;
     return hs('d'+i,`Tür ${i+1}: ${R[RM(i)].name}`,inner,[x-112,240,224,472])
       +(done?`<g pointer-events="none"><circle cx="${x}" cy="200" r="34" fill="#c8322b" stroke="#fff" stroke-width="5"/>${TX(x,214,40,s.letter,'text-anchor="middle" fill="#fff"')}</g>`:now?`<g pointer-events="none" class="pulse"><circle cx="${x}" cy="200" r="30" fill="#c8322b" stroke="#fff" stroke-width="5"/><path d="M${x-12} 192 l12 16 l12 -16" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/></g>`:'')
       +`<g pointer-events="none"><rect x="${x+134}" y="300" width="26" height="40" rx="6" fill="url(#gBrass)"/><ellipse cx="${x+147}" cy="300" rx="90" ry="110" fill="url(#gSconce)"/></g>`}).join('');
@@ -445,8 +479,9 @@ function hubSVG(){
   <rect x="40" y="60" width="140" height="100" fill="#efe4c4" transform="rotate(-3 110 110)"/>${TX(110,100,18,'DETEKTEI','text-anchor="middle" fill="#3a2a0a" transform="rotate(-3 110 110)"')}${TX(110,130,18,'KOMMARIUS','text-anchor="middle" fill="#a3231d" transform="rotate(-3 110 110)"')}
   ${doors}${chef}
   <g pointer-events="none"><rect x="${cx-212}" y="640" width="44" height="62" fill="#7a3a2a"/><path d="M${cx-190} 640 q-40 -60 -10 -120 q20 40 10 120 q10 -80 40 -110 q0 70 -40 110" fill="#2f6b45"/></g>
+  ${detMark(dpos.hub!=null?dpos.hub:120,835)}
   <rect width="${W}" height="900" fill="url(#gVig)" pointer-events="none" opacity=".7"/>
-  </svg>`;
+  <g id="bubL" pointer-events="none"></g></svg>`;
 }
 
 /* ---------- Bausteine für unterschiedliche Räume ---------- */
@@ -556,7 +591,7 @@ function roomDef(i){
     door:metalDoor(10),dhl:[6,226,118,476],
     s:[{d:avCart(1150,560)+mv(tvObj(),1150,560,1265,560,.95),hl:[1140,270,250,440],b:[1265,250],t:[1265,750,220],w:'am Fernseher auf dem Rollwagen'},
        {d:whiteboard(150,150,360,260),hl:[130,130,400,320],b:[330,120],t:[330,490,170],w:'am Whiteboard links'},
-       {d:interTable(560,600),hl:[460,470,680,240],b:[800,500],t:[800,790,190],w:'auf dem Verhörtisch'},
+       {d:interTable(560,600),hl:[460,470,680,240],b:[620,480],t:[800,790,190],w:'auf dem Verhörtisch'},
        {d:lockers(1410,200,180,480),hl:[1400,190,200,510],b:[1500,170],t:[1500,760,180],w:'an den Asservaten-Fächern rechts'}]};
   }
 }
@@ -566,40 +601,130 @@ function roomSVG(i){
   const names=['Beweisvideo','Notizen','Fallakte','Tresor'];
   return `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${R[RM(i)].name}">${DEFS}
   ${r.bg}
+  ${RM(i)===6&&BOSS?`<g transform="translate(670 318) scale(1.3)" pointer-events="none">${kingG(st.solved[i]?6:[0,1,2].filter(k=>st.steps[i][k]).length*2)}</g>`:''}
   ${hs('back','Zurück in den Flur',r.door,r.dhl)}
   ${[1,3,2,0].map(k=>hs('s'+k,names[k],r.s[k].d,r.s[k].hl)).join('')}
   ${r.after||''}
+  ${detMark(dpos[i]!=null?dpos[i]:clampX(r.dhl[0]+r.dhl[2]/2),FY)}
   <rect width="1600" height="900" fill="url(#gVig)" pointer-events="none"/>
   <g pointer-events="none">${r.s.map((s,k)=>badge(s.b[0],s.b[1],k,stt(k))).join('')}${r.s.map((s,k)=>tag(s.t[0],Math.min(s.t[1],872),labels[k],s.t[2])).join('')}</g>
-  </svg>`;
+  <g id="bubL" pointer-events="none"></g></svg>`;
 }
 function whereOf(i,k){return roomDef(RM(i)).s[k].w}
 
 /* ---------- Ansicht ---------- */
 const stage=$('stage');let place='hub',room=-1;
-function letters(){$('lt').innerHTML=S.map((s,i)=>`<span class="${st.solved[i]?'on':''}">${st.solved[i]?s.letter:'?'}</span>`).join('')}
+/* ---------- Detektivin, Sprechblasen, Beweise, Rabattkönig ---------- */
+const RMOT=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}})();
+const dpos={f:1};let walking=false,bubT=0,justSolved=null;
+const FY=845,clampX=x=>Math.max(120,Math.min(1480,x));
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const SPR=CONFIG.sprueche||['Mal sehen, was hier faul ist …','Jede Zahl ist eine Spur.','Hier war jemand. Ich spüre es.'];
+function detBody(){return `<ellipse cx="0" cy="0" rx="62" ry="12" fill="#000" opacity=".35"/>
+<path d="M-30 -300 Q-44 -250 -36 -212 L34 -212 Q42 -250 30 -300Z" fill="#5a3320"/>
+<g id="legB"><rect x="-2" y="-100" width="20" height="98" rx="7" fill="#24242a"/><ellipse cx="12" cy="-5" rx="22" ry="9" fill="#17120e"/></g>
+<g id="legF"><rect x="-20" y="-100" width="20" height="98" rx="7" fill="#2e2e35"/><ellipse cx="-6" cy="-5" rx="22" ry="9" fill="#1c1611"/></g>
+<g id="armB"><path d="M-30 -236 Q-56 -192 -48 -152" stroke="#9c7643" stroke-width="22" fill="none" stroke-linecap="round"/><circle cx="-48" cy="-147" r="11" fill="#e9c19a"/></g>
+<path d="M-46 -246 Q-64 -160 -68 -84 L68 -84 Q60 -160 46 -246 Q0 -262 -46 -246Z" fill="#b58d54" stroke="#6e5029" stroke-width="4"/>
+<path d="M-4 -244 L0 -86" stroke="#6e5029" stroke-width="3"/>
+<rect x="-62" y="-170" width="124" height="13" fill="#7a5a30"/><rect x="-10" y="-173" width="20" height="19" fill="none" stroke="#e2b84f" stroke-width="4"/>
+<path d="M-32 -246 L-4 -200 L-20 -248Z M32 -246 L6 -200 L20 -248Z" fill="#9c7643"/>
+<circle cx="12" cy="-218" r="4" fill="#4a3418"/><circle cx="14" cy="-132" r="4" fill="#4a3418"/>
+<rect x="-12" y="-264" width="24" height="20" fill="#e9c19a"/>
+<circle cx="2" cy="-284" r="31" fill="#f0c8a0"/>
+<path d="M-28 -292 Q-30 -318 2 -318 Q22 -318 30 -300 Q8 -306 -8 -296 Q-20 -280 -28 -270Z" fill="#6b3d24"/>
+<path d="M31 -287 q9 6 -1 12" fill="#e2ad83"/>
+<circle cx="18" cy="-290" r="4" fill="#222"/><path d="M12 -299 q6 -4 12 0" stroke="#5a3320" stroke-width="3" fill="none"/>
+<path d="M10 -270 q8 4 15 -1" stroke="#a24a3a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<ellipse cx="2" cy="-306" rx="56" ry="11" fill="#33281f"/>
+<path d="M-30 -308 Q-34 -352 2 -350 Q38 -352 32 -308Z" fill="#4a3c30"/>
+<rect x="-31" y="-320" width="64" height="9" fill="#a3231d"/>
+<g id="armF"><path d="M34 -236 Q66 -206 78 -176" stroke="#b58d54" stroke-width="22" fill="none" stroke-linecap="round"/><circle cx="80" cy="-172" r="11" fill="#f0c8a0"/>
+<line x1="86" y1="-178" x2="100" y2="-198" stroke="#3a2a1a" stroke-width="8" stroke-linecap="round"/>
+<circle cx="112" cy="-216" r="22" fill="#cfe8f7" fill-opacity=".55" stroke="#2a2a2a" stroke-width="7"/></g>`}
+function detMark(x,y){return `<g id="det" transform="translate(${x} ${y})" pointer-events="none"><g id="detF" transform="scale(${dpos.f} 1)">${detBody()}</g></g>`}
+const detEl=()=>stage.querySelector('#det');
+function detXY(){const t=detEl().getAttribute('transform').match(/-?[\d.]+/g);return [+t[0],+t[1]]}
+function savePos(x){if(place==='hub')dpos.hub=x;else dpos[room]=x}
+function follow(x,dur){if(place!=='hub')return;const svg=stage.querySelector('svg');if(!svg)return;const sc=svg.getBoundingClientRect().width/HW();const l=Math.max(0,x*sc-stage.clientWidth/2);try{stage.scrollTo({left:l,behavior:dur?'smooth':'auto'})}catch(e){stage.scrollLeft=l}}
+function standAt(hl){const cx=hl[0]+hl[2]/2,sd=cx>800?-1:1;return [clampX(cx+sd*Math.min(hl[2]/2+40,170)),-sd]}
+function walkTo(x,cb,face){
+  const el=detEl();if(!el){cb&&cb();return}
+  const [x0,y]=detXY(),dx=x-x0;bubble('');
+  if(Math.abs(dx)>4){dpos.f=dx<0?-1:1;el.querySelector('#detF').setAttribute('transform',`scale(${dpos.f} 1)`)}
+  const dur=RMOT?0:Math.min(1300,220+Math.abs(dx)*.85);follow(x,dur);
+  if(dur<60||Math.abs(dx)<4){el.setAttribute('transform',`translate(${x} ${y})`);savePos(x);faceTo(face);cb&&cb();return}
+  walking=true;const t0=performance.now(),lF=el.querySelector('#legF'),lB=el.querySelector('#legB'),aB=el.querySelector('#armB');
+  const step=now=>{const p=Math.min(1,(now-t0)/dur),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2,ph=Math.sin((now-t0)/85),a=p<1?ph*24:0;
+    el.setAttribute('transform',`translate(${x0+dx*e} ${y-(p<1?Math.abs(ph)*5:0)})`);
+    lF.setAttribute('transform',`rotate(${a} -10 -98)`);lB.setAttribute('transform',`rotate(${-a} 8 -98)`);aB.setAttribute('transform',`rotate(${a*.7} -30 -236)`);
+    if(p<1)requestAnimationFrame(step);else{el.setAttribute('transform',`translate(${x} ${y})`);walking=false;savePos(x);faceTo(face);cb&&cb()}};
+  requestAnimationFrame(step);
+}
+function faceTo(f){if(!f)return;dpos.f=f;const el=detEl();if(el)el.querySelector('#detF').setAttribute('transform',`scale(${f} 1)`)}
+function shake(){const el=detEl();if(!el||RMOT)return;const f=el.querySelector('#detF'),t0=performance.now();
+  const s=now=>{const p=(now-t0)/450;if(!f.isConnected)return;if(p<1){f.setAttribute('transform',`scale(${dpos.f} 1) rotate(${Math.sin(p*28)*5} 0 -284)`);requestAnimationFrame(s)}else f.setAttribute('transform',`scale(${dpos.f} 1)`)};requestAnimationFrame(s)}
+function wrapT(t,n){const L=[];let c='';t.split(' ').forEach(w=>{if(c&&(c+' '+w).length>n){L.push(c);c=w}else c=c?c+' '+w:w});if(c)L.push(c);return L}
+function bubble(t,ms){
+  const el=detEl(),b=stage.querySelector('#bubL');if(!el||!b)return;clearTimeout(bubT);if(!t){b.innerHTML='';return}
+  const L=wrapT(t,24),W=Math.max(...L.map(l=>l.length))*16.4+46,H=L.length*36+26,[x]=detXY(),VW=place==='hub'?HW():1600;
+  let bx=Math.max(16-x,Math.min(VW-16-x-W,-W/2));const by=-372-H,tx=Math.max(bx+24,Math.min(bx+W-56,-14));
+  b.innerHTML=`<g transform="translate(${x} ${detXY()[1]})"><g class="bubin"><rect x="${bx}" y="${by}" width="${W}" height="${H}" rx="16" fill="#fbfaf6" stroke="#1d2421" stroke-width="4"/><path d="M${tx} ${by+H-2} l14 30 l16 -30" fill="#fbfaf6" stroke="#1d2421" stroke-width="4" stroke-linejoin="round"/><rect x="${tx-1}" y="${by+H-7}" width="32" height="9" fill="#fbfaf6"/>${L.map((l,k)=>TX(bx+23,by+45+k*36,27,esc(l),'fill="#1d2421"')).join('')}</g></g>`;
+  bubT=setTimeout(()=>{if(b.isConnected)b.innerHTML=''},ms||Math.max(3500,t.length*70));
+}
+/* Beweisstücke */
+const BEW=i=>S[i].beweis||{n:'Beweisstück '+(i+1),i:['tag','photo','book','radio','bankbook','crown'][i%6]};
+function icon(k){const g={
+ tag:`<path d="M5 15 L19 4 H36 V20 L22 35Z" fill="#efe1b8" stroke="#6e5029" stroke-width="2.5" stroke-linejoin="round"/><circle cx="29" cy="11" r="3" fill="#6e5029"/><text x="14" y="27" font-size="13" font-weight="800" fill="#c8322b" font-family="Nunito,sans-serif">%</text>`,
+ photo:`<rect x="5" y="7" width="30" height="26" fill="#fff" stroke="#555" stroke-width="2"/><rect x="9" y="11" width="22" height="16" fill="#3a4a52"/><circle cx="20" cy="17" r="4" fill="#cfd8dc"/><path d="M13 27 q7 -9 14 0z" fill="#cfd8dc"/>`,
+ book:`<rect x="8" y="4" width="25" height="32" rx="2" fill="#7a2a22" stroke="#3a1410" stroke-width="2"/><rect x="8" y="4" width="5" height="32" fill="#4a1a14"/><rect x="16" y="11" width="13" height="8" fill="#efe1b8"/><text x="17" y="18" font-size="7" font-weight="800" fill="#7a2a22" font-family="Nunito,sans-serif">€ %</text>`,
+ radio:`<rect x="4" y="9" width="32" height="22" fill="#f4efe0" stroke="#666" stroke-width="2"/><path d="M8 16 h4 M15 16 h2 M20 16 h6 M8 23 h2 M13 23 h6 M22 23 h2 M27 23 h4" stroke="#1d2421" stroke-width="3"/>`,
+ bankbook:`<rect x="7" y="5" width="26" height="30" rx="3" fill="#2c4a7a" stroke="#14254a" stroke-width="2"/><text x="14" y="26" font-size="16" font-weight="800" fill="#e2b84f" font-family="Nunito,sans-serif">€</text>`,
+ crown:`<path d="M5 31 L7 11 L14 20 L20 7 L26 20 L33 11 L35 31Z" fill="#e2b84f" stroke="#8a6a1a" stroke-width="2.2" stroke-linejoin="round"/><text x="15" y="29" font-size="11" font-weight="800" fill="#a3231d" font-family="Nunito,sans-serif">%</text>`};
+ return `<svg viewBox="0 0 40 40" aria-hidden="true">${g[k]||g.tag}</svg>`}
+/* Rabattkönig */
+const BOSS=CONFIG.boss||null,bossIdx=BOSS?N-1:-1;
+function kingG(nerv){nerv=Math.max(0,Math.min(6,nerv));const worried=nerv>=3;
+ const drops=[[58,62],[148,58],[50,92],[156,90],[66,40],[140,36]].slice(0,nerv).map(([x,y])=>`<path d="M${x} ${y} q-6 10 0 14 q6 -4 0 -14z" fill="#8fd0f0" stroke="#3a7aa0" stroke-width="1.5"/>`).join('');
+ return `<path d="M30 220 Q34 130 100 124 Q166 130 170 220Z" fill="#5b2a6e"/><path d="M58 132 Q100 156 142 132 L150 150 Q100 176 50 150Z" fill="#f4f0e6"/>${[66,84,100,116,134].map(x=>`<circle cx="${x}" cy="${150+(x===100?6:0)}" r="3" fill="#222"/>`).join('')}
+ <circle cx="100" cy="82" r="46" fill="#f2c9a4"/><ellipse cx="54" cy="86" rx="8" ry="12" fill="#e9b88c"/><ellipse cx="146" cy="86" rx="8" ry="12" fill="#e9b88c"/>
+ <path d="M58 46 L62 8 L80 28 L100 2 L120 28 L138 8 L142 46Z" fill="#e2b84f" stroke="#8a6a1a" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="14" r="5" fill="#c8322b"/>
+ <text x="88" y="42" font-size="22" font-weight="800" fill="#a3231d" font-family="Nunito,sans-serif">%</text>
+ <path d="M${worried?'72 62 q10 -8 20 -2':'72 66 q10 4 20 0'} M${worried?'108 60 q10 -6 20 2':'108 66 q10 4 20 0'}" stroke="#4a2a14" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <circle cx="83" cy="78" r="${worried?6:5}" fill="#fff"/><circle cx="117" cy="78" r="${worried?6:5}" fill="#fff"/><circle cx="${worried?82:85}" cy="79" r="3" fill="#222"/><circle cx="${worried?116:119}" cy="79" r="3" fill="#222"/>
+ <path d="M70 100 q15 -12 30 -2 q15 -10 30 2 q-15 6 -30 0 q-15 6 -30 0z" fill="#4a2a14"/>
+ <path d="${worried?'M86 114 q4 -6 8 0 q4 6 8 0 q4 -6 8 0':'M84 110 q18 12 34 -4'}" stroke="#7a2a22" stroke-width="4" fill="none" stroke-linecap="round"/>${drops}`}
+const kingSVG=nerv=>`<svg viewBox="0 0 200 220" aria-hidden="true">${kingG(nerv)}</svg>`;
+function bossSay(t,nerv){const s=$('bsay'),im=$('bossimg');if(s)s.textContent=t;if(im&&nerv!=null)im.innerHTML=kingSVG(nerv)}
+
+function letters(){const iv=$('inv');if(iv)iv.innerHTML=S.map((s,i)=>st.solved[i]?`<span title="${esc(BEW(i).n)}" data-n="${esc(BEW(i).n)}">${icon(BEW(i).i)}</span>`:'<span class="e"></span>').join('');$('lt').innerHTML=S.map((s,i)=>`<span class="${st.solved[i]?'on':''}">${st.solved[i]?s.letter:'?'}</span>`).join('')}
+function hubMsg(prev){const n=st.solved.findIndex(v=>!v);if(n<0)return 'Alle Buchstaben! Ab ins Chefbüro – ganz rechts.';return prev>=0&&st.solved[prev]&&prev===n-1?`Raum geknackt! Weiter zu Tür ${n+1}.`:`Weiter zu Tür ${n+1}: ${R[RM(n)].name}.`}
 function showHub(from){
-  place='hub';room=-1;stage.className='hub';stage.innerHTML=hubSVG();letters();
+  const prev=room;if(prev>=0)dpos.hub=DX(prev);
+  place='hub';room=-1;document.body.classList.remove('inroom');stage.className='hub';stage.innerHTML=hubSVG();letters();
   const n=st.solved.findIndex(v=>!v);
   $('where').textContent='Flur der Detektei';$('sub').textContent=n<0?'Alle Räume gelöst':`${st.solved.filter(Boolean).length} von ${N} Räumen gelöst`;$('chk').innerHTML='';
   $('cap').innerHTML=n<0?'<b>Alle Spuren gesichert.</b> Geh ganz nach rechts zum Chefbüro und gib den Code ein.':`<b>Nächste Spur:</b> Tür ${n+1} – ${R[RM(n)].name}. Tippe auf die Tür.`;
   const target=from!=null?from:(n<0?N+.4:n);
-  requestAnimationFrame(()=>{const svg=stage.querySelector('svg');const sc=svg.getBoundingClientRect().width/HW();stage.scrollLeft=Math.max(0,(target>=N?CX():DX(target))*sc-stage.clientWidth/2)});
+  requestAnimationFrame(()=>{const svg=stage.querySelector('svg');const sc=svg.getBoundingClientRect().width/HW();stage.scrollLeft=Math.max(0,(target>=N?CX():DX(target))*sc-stage.clientWidth/2);if(!busy)bubble(hubMsg(prev))});justSolved=null;
 }
-function showRoom(i){
-  place='room';room=i;stage.className='';stage.innerHTML=roomSVG(i);letters();
-  const nx=nextStep(i);
+function roomMsg(i){const nx=nextStep(i);if(nx>=4)return 'Hier ist alles geklärt. Zurück in den Flur.';const w=`${nx===0?'Zuerst':'Weiter'}: ${STEPS[nx]} – ${whereOf(i,nx)}.`;return RM(i)===6&&BOSS&&nx===0?`Da sitzt er: ${BOSS.name}! ${w}`:nx===0?`${pick(SPR)} ${w}`:w}
+function showRoom(i,msg){
+  place='room';room=i;document.body.classList.add('inroom');stage.className='';stage.innerHTML=roomSVG(i);letters();
+  const nx=nextStep(i);if(msg)bubble(msg===true?roomMsg(i):msg);
   $('where').textContent=`${R[RM(i)].name} · Tür ${i+1}`;$('sub').textContent=S[i].t;
   $('chk').innerHTML=STEPS.map((t,k)=>`<li class="${stepDone(i,k)?'done':k===nx?'now':''}">${stepDone(i,k)?'✓':k+1} ${t}</li>`).join('');
   $('cap').innerHTML=nx<4?`<b>${S[i].story}</b><br>Nächster Hinweis: ${nx+1} · ${STEPS[nx]} – ${whereOf(i,nx)}.`:`<b>Raum gelöst!</b> Dein Buchstabe: ${S[i].letter}. Geh durch die Tür links zurück in den Flur.`;
 }
 function refresh(){place==='hub'?showHub(room<0?null:room):showRoom(room)}
 function act(a){
-  if(busy)return;
-  if(a==='back'){const r=room;showHub(r);return}
-  if(a==='chef'){if(allDone()||st.teach)tresor();else toast(`Das Chefbüro ist verschlossen. Dir fehlen noch ${N-st.solved.filter(Boolean).length} Buchstaben.`);return}
-  if(a[0]==='d'){const i=+a.slice(1);if(isOpen(i))showRoom(i);else toast(`Tür ${i+1} ist verschlossen. Löse zuerst Tür ${i}.`);return}
-  if(a[0]==='s'){const k=+a.slice(1),i=room,nx=nextStep(i);if(!st.teach&&k>nx){toast(`Erst Hinweis ${nx+1}: ${STEPS[nx]} – ${whereOf(i,nx)}.`);return}[videoM,merkM,matM,testM][k](i)}
+  if(busy||walking)return;
+  if(place==='room'){const i=room,r=roomDef(RM(i));
+    if(a==='back'){walkTo(clampX(r.dhl[0]+r.dhl[2]/2),()=>showHub(i));return}
+    if(a[0]==='s'){const k=+a.slice(1),nx=nextStep(i),[sx,sf]=standAt(r.s[k].hl);walkTo(sx,()=>{if(!st.teach&&k>nx){shake();bubble(`Halt! Erst Hinweis ${nx+1}: ${STEPS[nx]} – ${whereOf(i,nx)}.`);return}[videoM,merkM,matM,testM][k](i)},sf);return}
+    return}
+  if(a==='chef'){walkTo(CX(),()=>{if(allDone()||st.teach)tresor();else{shake();bubble(`Verschlossen! Mir fehlen noch ${N-st.solved.filter(Boolean).length} Buchstaben.`)}});return}
+  if(a[0]==='d'){const i=+a.slice(1);walkTo(DX(i),()=>{if(isOpen(i)){dpos[i]=null;showRoom(i,true)}else{shake();bubble(`Verschlossen. Zuerst muss Tür ${i} gelöst werden.`)}});return}
 }
 stage.addEventListener('click',e=>{const g=e.target.closest('.hs');if(g)act(g.dataset.a)});
 stage.addEventListener('keydown',e=>{const g=e.target.closest('.hs');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();act(g.dataset.a)}});
@@ -609,7 +734,7 @@ const M=$('modal'),MB=$('mb');let busy=false,onClose=null;
 function openM(h,cb){MB.innerHTML=h;M.className='ov show';busy=true;onClose=cb||null;M.querySelector('.pan').scrollTop=0}
 function closeM(){M.className='ov';MB.innerHTML='';busy=false;const c=onClose;onClose=null;if(c)c()}
 $('mx').onclick=closeM;
-function done(i,k){if(k<3&&!st.steps[i][k]){st.steps[i][k]=1;save()}closeM();showRoom(i);const n=nextStep(i);if(n<4)toast(`Gut ermittelt! Weiter mit Hinweis ${n+1}: ${STEPS[n]}.`)}
+function done(i,k){if(k<3&&!st.steps[i][k]){st.steps[i][k]=1;save()}closeM();const n=nextStep(i);showRoom(i,n<4?`Gut ermittelt! Weiter: Hinweis ${n+1} – ${STEPS[n]}, ${whereOf(i,n)}.`:true)}
 function videoM(i){
   const s=S[i];
   const v=s.v.map((id,k)=>`<div><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${String(id).split('|')[0]}?rel=0${String(id).split('|')[1]?'&start='+String(id).split('|')[1]:''}${String(id).split('|')[2]?'&end='+String(id).split('|')[2]:''}" title="${s.vt[k]}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><a class="vlink" href="https://www.youtube.com/watch?v=${String(id).split('|')[0]}${String(id).split('|')[1]?'&t='+String(id).split('|')[1]+'s':''}" target="_blank" rel="noopener">${s.vt[k]} – auf YouTube öffnen</a></div>`).join('');
@@ -625,16 +750,16 @@ function matM(i){const s=S[i];const txt=s.mat||`<b>Trainingsblatt ${s.kv}</b> �
   const ok=stepDone(i,2);
   openM(`<h2>Hinweis 3: Fallakte</h2><div class="mat">${txt}</div>`+(ok?`<p><b>Code bereits eingegeben.</b> Weiter zum Tresor.</p><div class="foot"><button id="ok">Zurück in den Raum</button></div>`:
    `<h3 style="margin:.8em 0 .3em">Code aus der Fallakte</h3><p>${s.codeHint}</p><div class="foot" style="justify-content:flex-start;flex-wrap:wrap;gap:10px"><label for="fcode" style="position:absolute;left:-9999px">Code</label><input id="fcode" autocomplete="off" autocapitalize="characters" spellcheck="false" style="max-width:14em" placeholder="Code"><button id="fgo">Code prüfen</button>${st.teach?'<button id="fskip" class="sec">Lehrkraft: überspringen</button>':''}</div><p id="fout" role="status" style="min-height:1.5em"></p>`));
-  if(ok){$('ok').onclick=()=>{closeM();showRoom(i)};return}
+  if(ok){$('ok').onclick=()=>{closeM();showRoom(i,true)};return}
   const go=()=>{const v=norm($('fcode').value);if(!v){$('fout').textContent='Gib zuerst den Code ein.';return}
    if([].concat(s.code).some(c=>norm(c)===v))done(i,2);else $('fout').textContent='Der Code stimmt nicht. '+(s.codeFail||'Prüfe deine Ergebnisse auf dem Arbeitsblatt noch einmal.')};
   $('fgo').onclick=go;$('fcode').onkeydown=e=>{if(e.key==='Enter')go()};if(st.teach)$('fskip').onclick=()=>done(i,2)}
-function testM(i){openM(`<h2>Hinweis 4: Tresor knacken</h2><p>Das Zahlenschloss öffnet sich, wenn du mindestens ${NEED} von ${NT} Aufgaben richtig löst.</p><div id="test"></div>`,()=>showRoom(i));startTest(i)}
+function testM(i){openM(`<h2>Hinweis 4: Tresor knacken</h2>${i===bossIdx?`<div class="boss"><div id="bossimg">${kingSVG(0)}</div><div class="bsay" id="bsay">${esc(BOSS.start)}</div></div>`:''}<p>Das Zahlenschloss öffnet sich, wenn du mindestens ${NEED} von ${NT} Aufgaben richtig löst.</p><div id="test"></div>`,()=>showRoom(i,st.solved[i]?'Raum geknackt! Zurück in den Flur.':'Der Tresor ist noch zu. Lies die Notizen und versuch es nochmal.'));startTest(i)}
 
 /* ---------- Tresor-Test ---------- */
 let tst=null;
 const mkTasks=i=>Array.from({length:NT},(_,k)=>G[i][k%G[i].length]());
-function startTest(i){tst={i,tasks:mkTasks(i),k:0,res:[],done:false};if(st.solved[i])renderSolved(i,true);else renderTask()}
+function startTest(i){tst={i,tasks:mkTasks(i),k:0,res:[],done:false};if(i===bossIdx)bossSay(st.solved[i]?BOSS.win:BOSS.start,st.solved[i]?6:0);if(st.solved[i])renderSolved(i,true);else renderTask()}
 function dots(){return `<div class="dots">${tst.tasks.map((_,k)=>`<i class="${tst.res[k]===1?'ok':tst.res[k]===0?'no':''} ${k===tst.k&&!tst.done?'cur':''}">${k+1}</i>`).join('')}</div>`}
 function renderTask(){
   const box=$('test'),t=tst.tasks[tst.k];
@@ -664,6 +789,7 @@ function check(){
 }
 function resolve(right){
   const t=tst.tasks[tst.k];tst.res[tst.k]=right?1:0;
+  if(tst.i===bossIdx)bossSay(pick(right?BOSS.right:BOSS.wrong),tst.res.filter(v=>v===1).length);
   const inp=$('ans');if(inp){inp.disabled=true;$('chkb').disabled=true}
   const last=tst.k===tst.tasks.length-1;
   fb(right?'ok':'no',`${right?'<b>Richtig!</b>':'<b>Leider nicht.</b> So geht es:'}<div style="margin-top:6px;font-size:20px">${t.sol}</div><div class="row" style="margin-top:12px"><button id="nx">${last?'Auswertung':'Nächste Aufgabe'}</button></div>`);
@@ -671,19 +797,25 @@ function resolve(right){
 }
 function finish(){
   tst.done=true;const sc=tst.res.filter(v=>v===1).length,i=tst.i;
-  if(sc>=NEED){st.solved[i]=1;save();letters();renderSolved(i,false,sc);return}
+  if(sc>=NEED){st.solved[i]=1;justSolved=i;save();letters();if(i===bossIdx)bossSay(BOSS.win,6);renderSolved(i,false,sc);return}
+  if(i===bossIdx)bossSay(BOSS.lose,sc);
   $('test').innerHTML=`${dots()}<div class="result"><p style="font-size:22px"><b>${sc} von ${NT}</b> richtig. Das Schloss braucht mindestens ${NEED}.</p><p>Lies die Ermittlungsnotizen noch einmal. Dann bekommst du neue Aufgaben.</p><button id="again">Neuer Versuch</button></div>`;
   $('again').onclick=()=>startTest(i);
 }
-function renderSolved(i,before,sc){
-  $('test').innerHTML=`${before?'':dots()}<div class="result">${before?'<p>Diesen Tresor hast du schon geknackt.</p>':`<p style="font-size:22px"><b>${sc} von ${NT}</b> richtig – klick, der Tresor ist offen!</p>`}<p>Darin liegt ein Zettel mit einem Buchstaben:</p><div class="big">${S[i].letter}</div><div class="row" style="justify-content:center;margin-top:12px"><button id="back">${i<N-1?`In den Flur zu Tür ${i+2}`:'In den Flur zum Chefbüro'}</button><button id="more" class="sec">Weiter üben</button></div></div>`;
+function safeAnim(i){const b=BEW(i);return `<svg class="safeA" viewBox="0 0 240 190" aria-hidden="true"><rect x="20" y="10" width="200" height="170" rx="10" fill="#3a4446"/><rect x="34" y="24" width="172" height="142" rx="6" fill="#1a1f20"/>
+<g class="popin"><g transform="translate(52 52) scale(1.7)">${icon(b.i).replace(/<\/?svg[^>]*>/g,'')}</g><rect x="132" y="56" width="58" height="72" fill="#efe9da" transform="rotate(6 160 92)"/><text x="161" y="112" text-anchor="middle" font-size="46" font-family="Special Elite,monospace" fill="#c8322b" transform="rotate(6 160 92)">${S[i].letter}</text></g>
+<g class="sdoor"><rect x="34" y="24" width="172" height="142" rx="6" fill="url(#gSafeA)" stroke="#1f2526" stroke-width="4"/><circle cx="120" cy="95" r="34" fill="#9aa6a8" stroke="#3a4446" stroke-width="5"/><circle cx="120" cy="95" r="8" fill="#3a4446"/>${[0,60,120,180,240,300].map(a=>`<line x1="120" y1="95" x2="${120+28*Math.cos(a*Math.PI/180)}" y2="${95+28*Math.sin(a*Math.PI/180)}" stroke="#3a4446" stroke-width="5"/>`).join('')}</g>
+<defs><linearGradient id="gSafeA" x1="0" x2="1"><stop offset="0" stop-color="#6b7a7c"/><stop offset="1" stop-color="#4b5759"/></linearGradient></defs></svg>`}
+function renderSolved(i,before,sc){const b=BEW(i);
+  $('test').innerHTML=`${before?'':dots()}<div class="result">${before?'<p>Diesen Tresor hast du schon geknackt.</p>':`<p style="font-size:22px"><b>${sc} von ${NT}</b> richtig – klick, der Tresor ist offen!</p>`}${before?'':safeAnim(i)}<p>Darin liegen ein Beweisstück – <b>${esc(b.n)}</b> – und ein Zettel mit einem Buchstaben:</p><div class="big">${S[i].letter}</div><div class="row" style="justify-content:center;margin-top:12px"><button id="back">${i<N-1?`In den Flur zu Tür ${i+2}`:'In den Flur zum Chefbüro'}</button><button id="more" class="sec">Weiter üben</button></div></div>`;
   $('back').onclick=()=>{onClose=null;closeM();showHub(i<N-1?i+1:N+.4)};
   $('more').onclick=()=>{tst={i,tasks:mkTasks(i),k:0,res:[],done:false};renderTask()};
 }
 function tresor(){
   const lts=S.map((s,i)=>st.solved[i]||st.teach?s.letter:'?');
-  const won=()=>`<div class="result"><div class="big">${WORD}</div><h2>Fall gelöst!</h2><p>${CONFIG.abschluss}</p><p><b>Zeige diesen Bildschirm deiner Lehrkraft.</b></p></div>`;
-  openM(st.exit?won():`<h2>Der Tresor im Chefbüro</h2><p>Du hast alle Buchstaben gesammelt. Aber sie sind durcheinander! Bringe sie in die richtige Reihenfolge.</p><div class="tiles">${lts.map(l=>`<span>${l}</span>`).join('')}</div><p><b>Hinweis der Detektivin:</b> ${CONFIG.wortHinweis}</p><div class="row"><input id="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Tresor-Code" placeholder="Code"><button id="gob">Tresor öffnen</button></div><div id="fb" class="fb"></div>`,()=>showHub(N+.4));
+  const ev=()=>`<div class="evid">${S.map((s,i)=>`<div class="${st.solved[i]||st.teach?'':'miss'}">${icon(BEW(i).i)}<span>${esc(BEW(i).n)}</span></div>`).join('')}</div>`;
+  const won=()=>`<div class="result"><div class="stampW">FALL GELÖST</div><div class="big">${WORD}</div><h2>Fall gelöst!</h2>${ev()}<p>${CONFIG.abschluss}</p><p><b>Zeige diesen Bildschirm deiner Lehrkraft.</b></p></div>`;
+  openM(st.exit?won():`<h2>Der Tresor im Chefbüro</h2><p>Du hast alle Buchstaben gesammelt. Aber sie sind durcheinander! Bringe sie in die richtige Reihenfolge.</p><p><b>Deine Beweise:</b></p>${ev()}<div class="tiles">${lts.map(l=>`<span>${l}</span>`).join('')}</div><p><b>Hinweis der Detektivin:</b> ${CONFIG.wortHinweis}</p><div class="row"><input id="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Tresor-Code" placeholder="Code"><button id="gob">Tresor öffnen</button></div><div id="fb" class="fb"></div>`,()=>showHub(N+.4));
   if(st.exit)return;
   const go=()=>{if($('code').value.trim().toUpperCase()===WORD){st.exit=1;save();MB.innerHTML=won()}else fb('no','Der Tresor bleibt zu. Schau dir die Buchstaben noch einmal an.')};
   $('gob').onclick=go;$('code').addEventListener('keydown',e=>{if(e.key==='Enter')go()});
@@ -695,9 +827,18 @@ $('stitle').textContent=CONFIG.fallname;
 $('sintro').innerHTML=CONFIG.einleitung;
 $('sneed').textContent=`Knacke ihn mit ${NEED} von ${NT} richtigen Aufgaben`;
 $('squelle').textContent=CONFIG.quellen;
-$('go').onclick=()=>{$('start').className='ov';busy=false};
+$('go').onclick=()=>{$('start').className='ov';busy=false;if(place==='hub')bubble(hubMsg(-1));else bubble(roomMsg(room))};
+{const iv=$('inv');if(iv)iv.onclick=e=>{const sp=e.target.closest('span[data-n]');if(sp)toast('Beweisstück: '+sp.dataset.n)}}
 $('menu').onclick=()=>{$('start').className='ov show';busy=true;$('go').textContent='Weiter ermitteln'};
 $('tbtn').onclick=()=>{const v=$('tcode').value.trim().toLowerCase(),o=$('tout');if(v===String(CONFIG.lehrercode).toLowerCase()){st.teach=1;save();o.textContent='Alle Räume und Hinweise sind offen. Lösungswort: '+WORD+'.'+(S.some(s=>s.code)?' Codes der Fallakten: '+S.map((s,k)=>(k+1)+': '+([].concat(s.code||'–')).join(' oder ')).join(' · ')+'.':'')+' Zum Ausschalten den Fortschritt löschen.';refresh()}else o.textContent='Der Code ist falsch.'};
+$('cbtn').onclick=()=>{const o=$('cout'),L=$('cletters').value.toUpperCase().replace(/[^A-ZÄÖÜ]/g,''),nc=v=>String(v).toUpperCase().replace(/[\s.,;:\-\/|€%]/g,''),C=nc($('ccode').value);
+  if(!L&&!C){o.textContent='Gib zuerst deine Buchstaben ein.';return}
+  if(L.length>N){o.textContent=`Es gibt nur ${N} Räume. Prüfe deine Buchstaben.`;return}
+  for(let k=0;k<L.length;k++)if(L[k]!==S[k].letter){o.textContent=`Der ${k+1}. Buchstabe passt nicht zu Raum ${k+1}. Schau auf deinen Laufzettel.`;return}
+  for(let k=0;k<L.length;k++){st.solved[k]=1;st.steps[k]=[1,1,1]}
+  const n=L.length;let extra='';
+  if(C){if(n<N&&S[n].code&&[].concat(S[n].code).some(c=>nc(c)===C)){st.steps[n]=[1,1,1];extra=` In Raum ${n+1} geht es direkt am Tresor weiter.`}else{o.textContent=(n?`Die Buchstaben stimmen. `:'')+`Der Fallakten-Code passt nicht zu Raum ${n+1}. Lass das Feld leer oder prüfe den Code.`;if(n){save();refresh()}return}}
+  save();refresh();o.textContent=(n?`Geschafft: ${n} ${n===1?'Raum ist':'Räume sind'} gelöst.`:'')+extra+' Tippe auf „Weiter ermitteln“.';$('go').textContent='Weiter ermitteln'};
 let rs=0;
 $('reset').onclick=e=>{if(!rs){rs=1;e.target.textContent='Wirklich löschen? Noch einmal tippen';setTimeout(()=>{rs=0;e.target.textContent='Fortschritt löschen'},4000);return}st=fresh();save();rs=0;e.target.textContent='Fortschritt löschen';$('tout').textContent='Fortschritt gelöscht.';showHub()};
 
@@ -714,7 +855,7 @@ window.__selftest=()=>{const err=[];
     const s=t.mode==='dec'?D(t.ans).replace(/ /g,''):(t.ans.d===1?String(t.ans.n):t.ans.n+'/'+t.ans.d);const p=parse(s);
     if(!p||!eq(p.val,t.ans)||(t.mode==='frac'&&!p.red)||!isFinite(t.ans.n))err.push(`G[${i}][${k}] Rechenantwort nicht eingebbar: ${s}`)}));
   return [...new Set(err)].slice(0,30)};
-window.__n=N;window.__room=i=>{busy=false;$('start').className='ov';i==null?showHub():showRoom(i)};
+window.__n=N;window.__ans=()=>{if(!tst)return null;const t=tst.tasks[tst.k];if(t.mode==='mc')return {mc:t._o.findIndex(o=>o.k===0)};if(t.mode==='text')return t.ans[0];return t.mode==='dec'?D(t.ans).replace(/ /g,''):(t.ans.d===1?String(t.ans.n):t.ans.n+'/'+t.ans.d)};window.__room=i=>{busy=false;$('start').className='ov';i==null?showHub():showRoom(i)};
 busy=true;showHub();
 
 }
