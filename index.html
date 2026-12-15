@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Der Fall der verschwundenen Prozente</title>
-<meta name="claude:search" content="Ein Escape-Lernpfad im Stil eines Detektivbüros zur Prozentrechnung und Zinsrechnung für Klasse 7. Schülerinnen und Schüler öffnen Raum für Raum, sehen ein Lernvideo, lesen Merknotizen, bearbeiten eine Fallakte und knacken einen Tresor mit Zufallsaufgaben. Im letzten Raum wartet ein Endgegner mit einem gemischten Abschlusstest. Ähnlich einem digitalen Escape Room oder Lernspiel.">
 <meta name="claude:search" content="Ein gezeichnetes 2D-Escape-Game im Stil eines alten Detektivbüros zum Thema Prozentrechnung und Zinsen. Lernende gehen durch einen Flur mit Milchglastüren und arbeiten in sieben Räumen der Reihe nach Beweisvideo, Ermittlungsnotizen, Fallakte und Tresor ab. Jeder geknackte Tresor liefert einen Buchstaben für den Code des Chefbüros. Noir-Atmosphäre mit Regen am Fenster, grüner Schreibtischlampe und Pinnwand mit roten Fäden.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Nunito:wght@400;700;800&display=swap">
 <style>
@@ -126,7 +125,7 @@ input{font:700 20px Nunito,sans-serif;padding:10px 14px;border-radius:10px;borde
   <div class="steps4">
     <div><b>1 Beweisvideo</b>Am alten Fernseher</div>
     <div><b>2 Notizen</b>An der Pinnwand</div>
-    <div><b>3 Fallakte</b>Auf dem Schreibtisch – dein Trainingsblatt</div>
+    <div><b>3 Fallakte</b>Auf dem Schreibtisch – dein Arbeitsblatt verrät einen Code</div>
     <div><b>4 Tresor</b><span id="sneed"></span></div>
   </div>
   <p class="small">Tippe auf Türen und Gegenstände. Im Flur kannst du nach links und rechts wischen.</p>
@@ -254,43 +253,43 @@ const G=[
 
 /* ---------- Stationen ---------- */
 const S=[
- {t:'Prozentsätze berechnen',book:'S. 84–85',kv:'AB 1',letter:'T',raum:0,
-  mat:'<b>Arbeitsblatt AB 1</b> (Fallakte 1: Prozentsätze berechnen) – bekommst du von deiner Lehrkraft. Löse es und vergleiche mit der Lösung.<br>Nachlesen im Buch: Kapitel III, Abschnitt 1, S. 84–85.',
+ {t:'Prozentsätze berechnen',book:'S. 84–85',kv:'AB 1',code:'4415',codeHint:'Trage auf deinem Arbeitsblatt AB 1 unten im Code-Kasten die Ergebnisse von Aufgabe 3 und Aufgabe 5 ein. Tippe beide Zahlen ohne %-Zeichen direkt hintereinander ein.',codeFail:'Prüfe Aufgabe 3 und Aufgabe 5. Deine Ergebnisse kannst du auch auf der Hilfeseite prüfen (QR-Code auf dem Blatt).',letter:'T',raum:0,
+  mat:'<b>Arbeitsblatt AB 1</b> (Fallakte 1: Prozentsätze berechnen) – bekommst du von deiner Lehrkraft. Löse es. Daraus ergibt sich ein Code, den du hier eingibst.<br>Nachlesen im Buch: Kapitel III, Abschnitt 1, S. 84–85.',
   story:'Auf dem Schreibtisch liegt ein Stapel gefälschter Preisschilder. Wie groß ist der Anteil der Fälschungen? Hier berechnest du Prozentsätze.',
   v:['ydlXV65fbos','xh3aWMHGyw4'],vt:['Dreisatz – Prozentsatz berechnen (Lehrerschmidt)','Prozentsatz mit der Formel berechnen (Lehrerschmidt)'],
   merk:`<h4>Merke</h4><ul><li>Das Ganze heißt <b>Grundwert G</b> (= 100 %). Der Teil davon heißt <b>Prozentwert W</b>. Der Anteil in Prozent heißt <b>Prozentsatz p</b>.</li><li>Formel: <b>p = W : G</b> = ${f('W','G')}. Das Ergebnis schreibst du in Prozent.</li><li>Den Grundwert erkennst du oft am Wort <b>„von“</b> (30 <b>von</b> 50) oder er steht <b>hinter „als“</b>.</li><li>Prozentsätze können auch größer als 100 % sein.</li></ul>`,
   ex:[`18 von 24 Akten<small>p = ${f(18,24)} = ${f(3,4)} = ${f(75,100)} = 75 %</small>`,`Preis von 60 € auf 45 € gesenkt<small>W = 15 €, G = 60 € → p = ${f(15,60)} = 0,25 = 25 %</small>`,`Dreisatz: 40 Fälle ≙ 100 %<small>4 Fälle ≙ 10 % → 14 Fälle ≙ 35 %</small>`],
   warn:'Achtung beim Vergleich mit „als“: Der Wert hinter „als“ ist der Grundwert. „Um wie viel Prozent ist der neue Preis teurer als der alte?“ → G = alter Preis.'},
- {t:'Prozentwerte berechnen',book:'S. 89–90',kv:'AB 2',letter:'A',raum:1,
-  mat:'<b>Arbeitsblatt AB 2</b> (Fallakte 2: Prozentwerte berechnen) – bekommst du von deiner Lehrkraft. Löse es und vergleiche mit der Lösung.<br>Nachlesen im Buch: Kapitel III, Abschnitt 2, S. 89–90.',
+ {t:'Prozentwerte berechnen',book:'S. 89–90',kv:'AB 2',code:'8428',codeHint:'Trage auf deinem Arbeitsblatt AB 2 unten im Code-Kasten die Ergebnisse von Aufgabe 3 a) und 3 b) ein. Tippe beide Zahlen direkt hintereinander ein.',codeFail:'Prüfe Aufgabe 3 a) und 3 b). Deine Ergebnisse kannst du auch auf der Hilfeseite prüfen (QR-Code auf dem Blatt).',letter:'A',raum:1,
+  mat:'<b>Arbeitsblatt AB 2</b> (Fallakte 2: Prozentwerte berechnen) – bekommst du von deiner Lehrkraft. Löse es. Daraus ergibt sich ein Code, den du hier eingibst.<br>Nachlesen im Buch: Kapitel III, Abschnitt 2, S. 89–90.',
   story:'An der Pinnwand hängen Werbeplakate der Bande: „Alles 20 % billiger!“ Rechne nach, wie viel die Dinge wirklich kosten.',
   v:['FpAzwrPi4kg','PiTFi7dFXAI'],vt:['Dreisatz – Prozentwert berechnen (Lehrerschmidt)','Prozentwert mit der Formel berechnen (Lehrerschmidt)'],
   merk:`<h4>Merke</h4><ul><li>Formel: <b>W = p · G</b>. Den Prozentsatz schreibst du als Bruch oder Dezimalzahl: 7 % = ${f(7,100)} = 0,07.</li><li>Dreisatz: 100 % ≙ G → 1 % ≙ G : 100 → p % ≙ W.</li><li><b>Preis senken um 20 %:</b> Es bleiben 80 %. Neuer Preis = 0,8 · alter Preis.</li><li><b>Preis erhöhen um 20 %:</b> Es sind 120 %. Neuer Preis = 1,2 · alter Preis.</li></ul>`,
   ex:[`35 % von 240 m<small>W = 0,35 · 240 m = 84 m</small>`,`Dreisatz: 6 % von 450 €<small>100 % ≙ 450 € → 1 % ≙ 4,50 € → 6 % ≙ 27 €</small>`,`80 € um 15 % reduziert<small>0,85 · 80 € = 68 €</small>`],
   warn:'Bei Rabatt nicht den Rabatt selbst als neuen Preis angeben! 20 % von 80 € sind 16 € Ersparnis. Der neue Preis ist 64 €.'},
- {t:'Grundwerte berechnen',book:'S. 94–95',kv:'AB 3',letter:'B',raum:2,
-  mat:'<b>Arbeitsblatt AB 3</b> (Fallakte 3: Grundwerte berechnen) – bekommst du von deiner Lehrkraft. Löse es und vergleiche mit der Lösung.<br>Nachlesen im Buch: Kapitel III, Abschnitt 3, S. 94–95.',
+ {t:'Grundwerte berechnen',book:'S. 94–95',kv:'AB 3',code:'6084',codeHint:'Trage auf deinem Arbeitsblatt AB 3 unten im Code-Kasten die Ergebnisse von Aufgabe 3 und Aufgabe 4 ein. Tippe beide Zahlen ohne Einheit direkt hintereinander ein.',codeFail:'Prüfe Aufgabe 3 und Aufgabe 4. Deine Ergebnisse kannst du auch auf der Hilfeseite prüfen (QR-Code auf dem Blatt).',letter:'B',raum:2,
+  mat:'<b>Arbeitsblatt AB 3</b> (Fallakte 3: Grundwerte berechnen) – bekommst du von deiner Lehrkraft. Löse es. Daraus ergibt sich ein Code, den du hier eingibst.<br>Nachlesen im Buch: Kapitel III, Abschnitt 3, S. 94–95.',
   story:'Im Archiv liegen nur noch die reduzierten Kassenbons. Die Originalpreise hat die Bande gelöscht. Rechne zurück auf die 100 %!',
   v:['K04wnXsmzOE','VIQzSrTaiS4'],vt:['Dreisatz – Grundwert berechnen (Lehrerschmidt)','Grundwert mit der Formel berechnen (Lehrerschmidt)'],
   merk:`<h4>Merke</h4><ul><li>Formel: <b>G = W : p</b> = ${f('W','p')}.</li><li>Dreisatz: p % ≙ W → 1 % ≙ W : p → 100 % ≙ G.</li><li><b>Nach 20 % Rabatt</b> entspricht der neue Preis 80 % des alten: G = neuer Preis : 0,8.</li><li><b>Preis mit 19 % MwSt.</b> entspricht 119 % des Preises ohne MwSt.: G = Preis : 1,19.</li></ul>`,
   ex:[`30 % sind 54<small>G = 54 : 0,3 = 180</small>`,`Nach 25 % Rabatt noch 90 €<small>90 € ≙ 75 % → G = 90 € : 0,75 = 120 €</small>`,`Mit MwSt. 59,50 €<small>G = 59,50 € : 1,19 = 50 €</small>`],
   warn:'Typischer Fehler: Bei „nach 20 % Rabatt kostet es 16 €“ einfach 20 % aufschlagen. 16 € + 20 % = 19,20 € ist falsch! Richtig: 16 € : 0,8 = 20 €.'},
- {t:'Überall Prozente',book:'S. 99–100',kv:'AB 4',letter:'A',raum:4,
-  mat:'<b>Arbeitsblatt AB 4</b> (Fallakte 4: Überall Prozente) – bekommst du von deiner Lehrkraft. Löse es und vergleiche mit der Lösung.<br>Nachlesen im Buch: Kapitel III, Abschnitt 4, S. 99–100.',
+ {t:'Überall Prozente',book:'S. 99–100',kv:'AB 4',code:'FUNKER',codeHint:'Das Lösungswort aus dem Funkspruch in Aufgabe 1 auf deinem Arbeitsblatt AB 4 ist dein Code.',codeFail:'Prüfe die Rechnungen im Funkspruch und die Zuordnung im Schlüssel. Deine Ergebnisse kannst du auch auf der Hilfeseite prüfen (QR-Code auf dem Blatt).',letter:'A',raum:4,
+  mat:'<b>Arbeitsblatt AB 4</b> (Fallakte 4: Überall Prozente) – bekommst du von deiner Lehrkraft. Löse es. Daraus ergibt sich ein Code, den du hier eingibst.<br>Nachlesen im Buch: Kapitel III, Abschnitt 4, S. 99–100.',
   story:'Im Funkraum laufen abgehörte Gespräche der Bande ein: Rabatte, Aufschläge, Versicherungen. Finde heraus, was gesucht ist, und rechne es aus.',
   v:['D56bgocG_qU','b0LtdkZK_48'],vt:['Verminderter Grundwert (Lehrerschmidt)','Vermehrter und verminderter Grundwert'],
   merk:`<h4>Merke: Grundaufgaben lösen</h4><ol style="margin:.2em 0;padding-left:1.3em"><li><b>Aufgabe verstehen:</b> Was ist gegeben (G, W, p)? Was ist gesucht?</li><li><b>Rechnen:</b> mit dem Dreisatz oder der passenden Formel:<br>p = W : G &nbsp;·&nbsp; W = p · G &nbsp;·&nbsp; G = W : p</li><li><b>Rückschau:</b> Überschlag oder Skizze. Antwortsatz schreiben.</li></ol><p style="margin:.3em 0 0">Bei mehreren Schritten hilft ein <b>Rechenplan</b>.</p>`,
   ex:[`Preis von 50 € auf 30 € gesenkt<small>gesucht p: ${f(20,50)} = 40 %</small>`,`50 € um 40 % gesenkt<small>gesucht W: 0,6 · 50 € = 30 €</small>`,`nach 40 % Rabatt 30 €<small>gesucht G: 30 € : 0,6 = 50 €</small>`],
   warn:'Zwei Änderungen nacheinander darfst du nicht einfach addieren: −20 % und dann +20 % ergibt nicht wieder 100 %, sondern 0,8 · 1,2 = 0,96, also 96 %.'},
- {t:'Zinsen',book:'S. 104–105',kv:'AB 5',letter:'R',raum:5,
-  mat:'<b>Arbeitsblatt AB 5</b> (Fallakte 5: Zinsen) – bekommst du von deiner Lehrkraft. Löse es und vergleiche mit der Lösung.<br>Nachlesen im Buch: Kapitel III, Abschnitt 5, S. 104–105.',
+ {t:'Zinsen',book:'S. 104–105',kv:'AB 5',code:'500030',codeHint:'Trage auf deinem Arbeitsblatt AB 5 unten im Code-Kasten die Ergebnisse von Aufgabe 4 und Aufgabe 5 ein. Tippe beide Zahlen ohne Einheit direkt hintereinander ein.',codeFail:'Prüfe Aufgabe 4 und Aufgabe 5. Deine Ergebnisse kannst du auch auf der Hilfeseite prüfen (QR-Code auf dem Blatt).',letter:'R',raum:5,
+  mat:'<b>Arbeitsblatt AB 5</b> (Fallakte 5: Zinsen) – bekommst du von deiner Lehrkraft. Löse es. Daraus ergibt sich ein Code, den du hier eingibst.<br>Nachlesen im Buch: Kapitel III, Abschnitt 5, S. 104–105.',
   story:'In einer Schatzkiste auf dem Dachboden liegen die Sparbücher der Bande. Wie viel Geld haben die Konten durch Zinsen gebracht?',
   v:['MgeUs-fppBA','HHSO2nretiw'],vt:['Zinsrechnung – Grundformel und Begriffe (Lehrerschmidt)','Zinsrechnung mit Zinstagen (Lehrerschmidt)'],
   merk:`<h4>Merke</h4><table style="border-collapse:collapse;margin:.2em 0"><tr><td style="padding:2px 12px 2px 0"><b>Startkapital K</b></td><td>≙ Grundwert</td></tr><tr><td style="padding:2px 12px 2px 0"><b>Zinssatz p</b></td><td>≙ Prozentsatz</td></tr><tr><td style="padding:2px 12px 2px 0"><b>Zinsen Z</b></td><td>≙ Prozentwert</td></tr></table><ul><li>Jahreszinsen: <b>Z = p · K</b>. Guthaben nach einem Jahr: K + Z, z. B. 1,02 · K bei 2 %.</li><li>Für einen Teil des Jahres rechnet die Bank mit 30 Tagen pro Monat und 360 Tagen pro Jahr: Z = Jahreszinsen · ${f('Tage',360)}.</li></ul>`,
   ex:[`800 € zu 1,5 %<small>Z = 0,015 · 800 € = 12 €</small>`,`2400 € bringen 30 € Zinsen<small>p = ${f(30,2400)} = 0,0125 = 1,25 %</small>`,`Jahreszinsen 12 €, 7 Monate (210 Tage)<small>${f(210,360)} · 12 € = 7 €</small>`],
   warn:'Ein Jahr hat bei der Bank 360 Tage, nicht 365. Und: Das Guthaben am Jahresende ist mehr als 100 % des Startkapitals.'},
- {t:'Endgegner: Der Rabattkönig',book:'Check-out S. 73–75; Rückblick und Test S. 116–117',kv:'AB 7',letter:'T',raum:6,
-  mat:'<b>Arbeitsblatt AB 7</b> (Check-out: Das Verhör des Rabattkönigs) – bekommst du von deiner Lehrkraft. Schätze dich zuerst mit der Checkliste ein. Löse dann die Aufgaben und vergleiche mit der Lösung.<br>Zum Wiederholen im Buch: Rückblick S. 116 und Test S. 117 (ohne Zinseszins-Aufgaben).',
+ {t:'Endgegner: Der Rabattkönig',book:'Check-out S. 73–75; Rückblick und Test S. 116–117',kv:'AB 7',code:'36516',codeHint:'Trage auf deinem Arbeitsblatt AB 7 unten im Code-Kasten die Ergebnisse von Aufgabe 3 a) und Aufgabe 4 a) ein. Tippe beide Zahlen ohne Einheit direkt hintereinander ein.',codeFail:'Prüfe Aufgabe 3 a) und Aufgabe 4 a). Deine Ergebnisse kannst du auch auf der Hilfeseite prüfen (QR-Code auf dem Blatt).',letter:'T',raum:6,
+  mat:'<b>Arbeitsblatt AB 7</b> (Check-out: Das Verhör des Rabattkönigs) – bekommst du von deiner Lehrkraft. Schätze dich zuerst mit der Checkliste ein. Löse dann die Aufgaben. Daraus ergibt sich ein Code, den du hier eingibst.<br>Zum Wiederholen im Buch: Rückblick S. 116 und Test S. 117 (ohne Zinseszins-Aufgaben).',
   story:'Im Verhörraum sitzt der Rabattkönig. Er glaubt, er kann dich mit Zahlen austricksen. Zeig ihm, dass du alles kannst: Prozentsatz, Prozentwert, Grundwert, Rabatt, Mehrwertsteuer und Zinsen.',
   v:['mLbK1IHIN7U'],vt:['Prozentrechnung mit dem Dreisatz – alle drei Grundaufgaben'],
   merk:`<h4>Spickzettel für das Verhör</h4><ul><li><b>p = W : G</b> &nbsp; <b>W = p · G</b> &nbsp; <b>G = W : p</b></li><li>Rabatt p %: Rest = (100 − p) %. Erhöhung p %: neu = (100 + p) %.</li><li>Mit 19 % MwSt.: 119 %. Ohne MwSt.: Preis : 1,19.</li><li>Zinsen: Startkapital ≙ G, Zinssatz ≙ p, Zinsen ≙ W. Teiljahr: · ${f('Tage',360)}.</li><li>Immer zuerst fragen: <b>Was ist gegeben, was ist gesucht?</b></li></ul>`,
@@ -616,7 +615,16 @@ function videoM(i){
   $('ok').onclick=()=>done(i,0);
 }
 function merkM(i){const s=S[i];openM(`<h2>Hinweis 2: Ermittlungsnotizen</h2><div class="merk">${s.merk}</div><div class="ex">${s.ex.map(e=>`<div>${e}</div>`).join('')}</div><div class="warn">${s.warn}</div><p>Übertrage den Merkkasten und ein Beispiel in dein Heft.</p><div class="foot"><button id="ok">Notiert und verstanden</button></div>`);$('ok').onclick=()=>done(i,1)}
-function matM(i){const s=S[i];openM(`<h2>Hinweis 3: Fallakte</h2><div class="mat">${s.mat}</div><p>Wenn du fertig bist, gehst du zum Tresor und knackst ihn.</p><div class="foot"><button id="ok">Fallakte bearbeitet</button></div>`);$('ok').onclick=()=>done(i,2)}
+function matM(i){const s=S[i];const txt=s.mat||`<b>Trainingsblatt ${s.kv}</b> – bekommst du von deiner Lehrkraft. Löse es im Heft und vergleiche mit der Lösung.<br>Nachlesen im Buch: ${s.book}.`;
+  if(!s.code){openM(`<h2>Hinweis 3: Fallakte</h2><div class="mat">${txt}</div><p>Wenn du fertig bist, gehst du zum Tresor und knackst ihn.</p><div class="foot"><button id="ok">Fallakte bearbeitet</button></div>`);$('ok').onclick=()=>done(i,2);return}
+  const norm=v=>String(v).toUpperCase().replace(/[\s.,;:\-\/|€%]/g,'');
+  const ok=stepDone(i,2);
+  openM(`<h2>Hinweis 3: Fallakte</h2><div class="mat">${txt}</div>`+(ok?`<p><b>Code bereits eingegeben.</b> Weiter zum Tresor.</p><div class="foot"><button id="ok">Zurück in den Raum</button></div>`:
+   `<h3 style="margin:.8em 0 .3em">Code aus der Fallakte</h3><p>${s.codeHint}</p><div class="foot" style="justify-content:flex-start;flex-wrap:wrap;gap:10px"><label for="fcode" style="position:absolute;left:-9999px">Code</label><input id="fcode" autocomplete="off" autocapitalize="characters" spellcheck="false" style="max-width:14em" placeholder="Code"><button id="fgo">Code prüfen</button>${st.teach?'<button id="fskip" class="sec">Lehrkraft: überspringen</button>':''}</div><p id="fout" role="status" style="min-height:1.5em"></p>`));
+  if(ok){$('ok').onclick=()=>{closeM();showRoom(i)};return}
+  const go=()=>{const v=norm($('fcode').value);if(!v){$('fout').textContent='Gib zuerst den Code ein.';return}
+   if(v===norm(s.code))done(i,2);else $('fout').textContent='Der Code stimmt nicht. '+(s.codeFail||'Prüfe deine Ergebnisse auf dem Arbeitsblatt noch einmal.')};
+  $('fgo').onclick=go;$('fcode').onkeydown=e=>{if(e.key==='Enter')go()};if(st.teach)$('fskip').onclick=()=>done(i,2)}
 function testM(i){openM(`<h2>Hinweis 4: Tresor knacken</h2><p>Das Zahlenschloss öffnet sich, wenn du mindestens ${NEED} von ${NT} Aufgaben richtig löst.</p><div id="test"></div>`,()=>showRoom(i));startTest(i)}
 
 /* ---------- Tresor-Test ---------- */
@@ -685,7 +693,7 @@ $('sneed').textContent=`Knacke ihn mit ${NEED} von ${NT} richtigen Aufgaben`;
 $('squelle').textContent=CONFIG.quellen;
 $('go').onclick=()=>{$('start').className='ov';busy=false};
 $('menu').onclick=()=>{$('start').className='ov show';busy=true;$('go').textContent='Weiter ermitteln'};
-$('tbtn').onclick=()=>{const v=$('tcode').value.trim().toLowerCase(),o=$('tout');if(v===String(CONFIG.lehrercode).toLowerCase()){st.teach=1;save();o.textContent='Alle Räume und Hinweise sind offen. Lösungswort: '+WORD+'. Zum Ausschalten den Fortschritt löschen.';refresh()}else o.textContent='Der Code ist falsch.'};
+$('tbtn').onclick=()=>{const v=$('tcode').value.trim().toLowerCase(),o=$('tout');if(v===String(CONFIG.lehrercode).toLowerCase()){st.teach=1;save();o.textContent='Alle Räume und Hinweise sind offen. Lösungswort: '+WORD+'.'+(S.some(s=>s.code)?' Codes der Fallakten: '+S.map((s,k)=>(k+1)+': '+(s.code||'–')).join(' · ')+'.':'')+' Zum Ausschalten den Fortschritt löschen.';refresh()}else o.textContent='Der Code ist falsch.'};
 let rs=0;
 $('reset').onclick=e=>{if(!rs){rs=1;e.target.textContent='Wirklich löschen? Noch einmal tippen';setTimeout(()=>{rs=0;e.target.textContent='Fortschritt löschen'},4000);return}st=fresh();save();rs=0;e.target.textContent='Fortschritt löschen';$('tout').textContent='Fortschritt gelöscht.';showHub()};
 
