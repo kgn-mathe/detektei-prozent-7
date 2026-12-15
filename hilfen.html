@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hinweise der Detektei</title>
+<meta name="claude:search" content="Digitale Lernhilfen zu sieben Mathe-Arbeitsblättern über Prozent- und Zinsrechnung, Klasse 7, im Stil einer Detektei. Lernende wählen zuerst ihre eigene Frage, bekommen gestufte Hilfen, die mit einer Frage beginnen, prüfen Ergebnisse mit Rückfragen zu typischen Fehlern und finden Satzanfänge für das Gespräch mit Mitschülern. Ähnlich wie QR-Lernhilfen oder Tippkarten.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Nunito:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#14191a;--card:#1f2726;--paper:#f4efe2;--ink:#1d2421;--acc:#c8322b;--gold:#e2b84f;--mut:#a9b3ae;--ok:#1f7a4f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:#efe9da;font:17px/1.5 Nunito,system-ui,sans-serif}
+h1,h2{font-family:"Special Elite",Courier,monospace;font-weight:400;line-height:1.1;margin:0}
+button,select,input{font:700 16px Nunito,sans-serif}
+button{min-height:46px;padding:10px 16px;border-radius:12px;border:0;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:780px;margin:auto;padding:0 16px}
+header{padding:20px 0 10px}
+header select{margin-top:10px;width:100%;min-height:46px;border-radius:10px;padding:6px 10px;background:var(--card);color:#efe9da;border:1px solid #3a4441}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none;font-size:14px;color:var(--mut)}
+.steps li{background:var(--card);border-radius:99px;padding:4px 12px}
+.steps b{color:#efe9da}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0}
+nav button{background:var(--card);color:#efe9da;min-width:64px}
+nav button[aria-pressed=true]{background:var(--acc);color:#fff}
+.card{background:var(--paper);color:var(--ink);border-radius:14px;padding:18px;margin-bottom:14px}
+.card h2{font-size:25px}
+.lv{color:#666;font:.75em system-ui,"Segoe UI Symbol",sans-serif}
+.q{margin:.4em 0 0}
+.ask{margin:16px 0 8px;font-weight:800}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;background:#fff;color:var(--ink);border:2px solid #cfc7b3}
+.opts button.alt{background:transparent;border-style:dashed}
+.box{border:2px solid var(--gold);background:#fffaf0;border-radius:12px;padding:12px 14px;margin-top:10px}
+.box h3{margin:0 0 4px;font-size:15px;color:#6b5a1e}
+.box p{margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pri{background:var(--acc);color:#fff}
+.sec{background:#e6e0d0;color:var(--ink)}
+.chk{display:grid;grid-template-columns:minmax(0,9em) minmax(0,8em) minmax(0,1fr);gap:8px 10px;align-items:center;margin-top:8px}
+.chk input{background:#fff;color:var(--ink);min-height:44px;border-radius:8px;border:2px solid #cfc7b3;padding:6px 10px;width:100%;font-size:18px}
+.fb{font-size:15px}
+.fb.ok{color:var(--ok);font-weight:800}
+.fb.no{color:#8a1d17}
+.back{background:transparent;color:var(--ink);text-decoration:underline;padding:6px 0;min-height:0}
+.partner{background:var(--card);border-radius:14px;padding:16px 18px;margin:6px 0 30px}
+.partner h2{font-size:21px;color:var(--gold)}
+.partner ol{margin:.5em 0 0;padding-left:1.3em}
+footer{color:var(--mut);font-size:14px;padding:0 0 30px}
+a{color:#8a1d17;font-weight:800}
+@media(max-width:520px){.chk{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.chk .fb{grid-column:1/-1}}
+</style>
+<div class="wrap">
+<header>
+<h1>Hinweise der Detektei</h1>
+<label for="sel" style="position:absolute;left:-9999px">Arbeitsblatt</label>
+<select id="sel"></select>
+<ul class="steps"><li><b>Ich:</b> erst selbst probieren</li><li><b>Du:</b> jemanden aus der Gruppe fragen</li><li><b>Hier:</b> wenn du deine Frage kennst</li></ul>
+</header>
+<nav id="nav" aria-label="Aufgaben"></nav>
+<main id="m"></main>
+<section class="partner">
+<h2>Schon fertig? Werde Ermittlungspartner:in</h2>
+<ol>
+<li>Frag zuerst: „Was hast du schon? Wo genau hängst du?“</li>
+<li>Verrate nicht die Lösung. Stell eine Frage, die weiterhilft, z. B. „Was ist hier das Ganze?“</li>
+<li>Lass die andere Person selbst rechnen und schreiben.</li>
+<li>Kommt ihr zu zweit nicht weiter, meldet euch gemeinsam bei der Lehrkraft.</li>
+</ol>
+</section>
+<footer>KGN · DBUS · Diese Seite speichert nichts. Ein Hinweis verrät nie das Endergebnis.</footer>
+</div>
+<script>
+/* Daten: pro AB Merke, Videos, Aufgaben. Aufgabe: n, lv, q, h = Hilferufe [Label, Frage, Hinweis, Einstieg], c = Prüfung [Bez, Lösung(en), {Fehlwert: Rückfrage}] */
+const AB={
+1:{t:'Fallakte 1: Prozentsätze berechnen',
+ merke:'p = W : G. Der Grundwert G ist das Ganze (100 %). Er steht oft nach „von“ oder hinter „als“.',
+ v:[['ydlXV65fbos','Prozentsatz mit dem Dreisatz'],['xh3aWMHGyw4','Prozentsatz mit der Formel']],
+ a:[
+ {n:1,lv:'○',q:'Gegeben und gesucht angeben, z. B. „60 % sind 240 €“.',
+  h:[['Ich weiß nicht mehr, was G, W und p sind.','Welche Zahl hat ein %-Zeichen? Welche Zahl ist das Ganze, welche nur ein Teil davon?','Mit %-Zeichen: Prozentsatz p. Das Ganze, oft nach „von“: Grundwert G. Der Teil davon: Prozentwert W.','a) 60 % hat ein %-Zeichen. 240 € ist der Teil, der zu 60 % gehört. Welche der drei Größen fehlt dann noch?'],
+     ['Ich finde nicht, was gesucht ist.','Welche der drei Größen G, W und p kommt in der Angabe gar nicht vor?','Es sind immer genau zwei Größen gegeben. Die dritte ist gesucht.','c) 15 % von 300 g: 15 % ist p, 300 g steht nach „von“. Was fehlt?']]},
+ {n:2,lv:'○',q:'Prozentsatz im Kopf, z. B. 12 von 200 oder 7 von 20.',
+  h:[['Ich weiß nicht, wie ich das im Kopf rechne.','Wie kannst du den Bruch so erweitern oder kürzen, dass im Nenner 100 steht?','12 von 200 ist der Bruch 12/200. Kürze mit 2. Bei 7/20 erweitere mit 5.','7/20: 20 · 5 = 100, also auch 7 · 5 = … Das Ergebnis ist der Prozentsatz.'],
+     ['Ich weiß nicht, was ich bei den Zeitangaben mache.','Wie viele Minuten hat eine Stunde? Wie viele Sekunden hat eine Minute?','Rechne zuerst in die gleiche Einheit um: 1 h = 60 min. Dann ist es „30 von 60“.','f) 30 von 60 = 30/60. Kürze den Bruch. Welcher Bruch ist das? Wie viel Prozent sind das?']],
+  c:[['a',[27]],['b',[6],{12:'Du hast 12 genommen. Es sind aber 12 von 200, nicht von 100. Wie viel wären es von 100?'}],['c',[25],{9:'9 g von 36 g, nicht von 100 g. Wie viel ist 9/36 gekürzt?'}],['d',[80],{40:'40 von 50, nicht von 100. Wie oft passt 50 in 100?'}],['e',[35],{7:'7 von 20. Wie erweiterst du 7/20 auf den Nenner 100?'}],['f',[50],{30:'Eine Stunde hat 60 Minuten, nicht 100. 30 von 60 ist welcher Bruchteil?'}],['g',[25],{15:'Eine Minute hat 60 Sekunden. 15 von 60 ist welcher Bruchteil?'}],['h',[72],{18:'18 von 25. Wie erweiterst du auf den Nenner 100?'}]]},
+ {n:3,lv:'◐',q:'Dreisatz: 11 von 25 Preisschildern sind gefälscht.',
+  h:[['Ich weiß nicht, was in die mittlere Zeile kommt.','Wie viel Prozent ist ein einziges Schild, wenn 25 Schilder 100 % sind?','Teile auf beiden Seiten durch 25.','100 % : 25 = … %. Diesen Wert nimmst du danach mit 11 mal.']],
+  c:[['1 Schild',[4]],['11 Schilder',[44],{11:'11 ist die Anzahl der Schilder. Wie viel Prozent gehören zu 11 Schildern?',2.27:'Du hast 25 : 11 gerechnet. Was ist hier das Ganze?'}]]},
+ {n:4,lv:'◐',q:'Dreisatz: 3 von 8 Verdächtigen haben ein Alibi.',
+  h:[['Die Zahlen gehen nicht glatt auf.','Welche Zwischenzeile ist günstig: 1 Verdächtiger?','8 ≙ 100 %. Dann ist 1 ≙ 100 % : 8. Das Ergebnis darf eine Kommazahl sein.','100 : 8 = 12,5. Dann 12,5 · 3 = …']],
+  c:[['Prozentsatz',[37.5],{38:'Hast du gerundet? Rechne genau, es geht auf.',266.67:'Du hast 8 : 3 gerechnet. Welche Zahl ist das Ganze?',2.67:'Du hast 8 : 3 gerechnet. Welche Zahl ist das Ganze?'}]]},
+ {n:5,lv:'◐',q:'Trenchcoat: 160 € → 136 €. Um wie viel Prozent gesenkt?',
+  h:[['Ich weiß nicht, was der Prozentwert ist.','Um wie viel Euro wurde der Preis gesenkt?','W ist der Preisnachlass in Euro. G ist der alte Preis, denn man vergleicht mit dem Preis vorher.','W = 160 € − 136 € = 24 €. Dann p = 24 : 160 = …']],
+  c:[['Senkung in %',[15],{85:'85 % bedeutet: Der neue Preis ist 85 % des alten. Gefragt ist aber, um wie viel er gesenkt wurde.',17.65:'Du hast durch 136 geteilt. Mit welchem Preis vergleichst du bei „gesenkt“?'}]]},
+ {n:6,lv:'●',q:'Lupe 20 € → 25 €: Rot sagt 20 %, Blau sagt 25 %.',
+  h:[['Ich verstehe nicht, warum beide etwas anderes herausbekommen.','Durch welchen Preis hat Rot geteilt, durch welchen Blau?','Rot: 5 € : 25 €. Blau: 5 € : 20 €. Der Grundwert hängt davon ab, womit man vergleicht.','„Teurer geworden“ heißt: Vergleich mit dem Preis vorher. Welcher Preis ist also G? Wer hat recht?']]},
+ {n:7,lv:'●',q:'Rot 18 von 24, Blau 21 von 30, Grün 26 von 40 Fällen gelöst.',
+  h:[['Ich weiß nicht, wie ich das vergleichen soll.','Kann man „18 von 24“ und „21 von 30“ direkt vergleichen? Was müsste gleich sein?','Rechne jeden Anteil in Prozent um. Dann haben alle den gleichen Grundwert 100.','Rot: 18 : 24 = 0,… = … %. Dann Blau und Grün genauso.']],
+  c:[['Rot',[75]],['Blau',[70]],['Grün',[65]]]}
+ ]},
+2:{t:'Fallakte 2: Prozentwerte berechnen',
+ merke:'W = p · G. Den Prozentsatz schreibst du als Dezimalzahl: 7 % = 0,07. Preis um 20 % senken: · 0,8. Um 20 % erhöhen: · 1,2.',
+ v:[['FpAzwrPi4kg','Prozentwert mit dem Dreisatz'],['PiTFi7dFXAI','Prozentwert mit der Formel']],
+ a:[
+ {n:1,lv:'○',q:'Prozentwerte im Kopf, z. B. 25 % von 48 oder 12,5 % von 40 €.',
+  h:[['Ich weiß nicht, wie ich das im Kopf rechne.','Welche Prozentsätze kennst du als einfachen Bruch?','50 % = 1/2, 25 % = 1/4, 20 % = 1/5, 10 % = 1/10, 1 % = 1/100, 75 % = 3/4, 12,5 % = 1/8. 5 % ist die Hälfte von 10 %.','a) 25 % von 48 = 1/4 von 48 = 48 : 4 = …']],
+  c:[['a',[12]],['b',[70],{700:'1 % ist der hundertste Teil, nicht der zehnte. Durch welche Zahl teilst du?'}],['c',[65]],['d',[48]],['e',[9]],['f',[9],{3:'Das ist 25 %. 75 % sind drei Viertel. Wie viel ist dann 3 · …?'}],['g',[4],{8:'Das sind 10 %. 5 % sind die Hälfte davon.'}],['h',[5],{4:'Das sind 10 %. 12,5 % ist 1/8. Wie viel ist 40 € : 8?'}]]},
+ {n:2,lv:'○',q:'Prozentwert berechnen, z. B. G = 400; p = 35 %.',
+  h:[['Ich weiß nicht, welche Formel ich nehme.','Was ist gegeben, was ist gesucht?','Gesucht ist der Teil, also W. Dafür gilt W = p · G.','a) W = 0,2 · 250 = …'],
+     ['Ich weiß nicht, wie ich % in eine Dezimalzahl umwandle.','Was bedeutet „Prozent“ wörtlich?','Prozent heißt „von Hundert“: 35 % = 35/100 = 0,35. 8 % = 8/100 = …','c) 8 % = 0,08. Dann W = 0,08 · 6000 = …']],
+  c:[['a',[50]],['b',[140]],['c',[480],{4800:'8 % ist 0,08, nicht 0,8. Prüfe das Komma.'}],['d',[54],{5.4:'Prüfe das Komma: 15 % = 0,15.'}]]},
+ {n:3,lv:'◐',q:'Dreisatztabellen: 60 % von 140 und 35 % von 80.',
+  h:[['Ich weiß nicht, wie ich in der Tabelle weiterkomme.','Wie kommst du von 100 % zur Zwischenzeile? Wie dann zum gesuchten Prozentsatz?','Rechne links und rechts immer dasselbe. a) erst : 10, dann · 6. b) erst : 20, dann · 7.','a) 140 : 10 = 14, also 10 % ≙ 14. Dann 14 · 6 = …']],
+  c:[['a) 60 %',[84]],['b) 35 %',[28]]]},
+ {n:4,lv:'◐',q:'Pinnwand 18 m², 35 % mit Fotos beklebt.',
+  h:[['Ich weiß nicht, was G und p sind.','Was ist hier das Ganze, also 100 %?','G = 18 m² (die ganze Pinnwand), p = 35 %. Gesucht ist W.','W = 0,35 · 18 m². Rechne 35 · 18 und teile durch 100.']],
+  c:[['Fläche in m²',[6.3],{63:'Prüfe das Komma: 0,35 · 18.',51.43:'Du hast 18 : 0,35 gerechnet. Ist der Teil größer oder kleiner als das Ganze?'}]]},
+ {n:5,lv:'◐',q:'Fernglas 89 €, „Alles 20 % billiger!“.',
+  h:[['Ich weiß nicht, wie ich auf den neuen Preis komme.','Wie viel Prozent des alten Preises bezahlst du nach 20 % Rabatt noch?','a) Rabatt in Euro = 20 % von 89 €, dann abziehen. b) Du zahlst noch 80 %, also 0,8 · alter Preis.','a) 0,2 · 89 € = 17,80 €. Dann 89 € − 17,80 € = …']],
+  c:[['neuer Preis',[71.2],{17.8:'Das ist der Rabatt in Euro. Was kostet das Fernglas jetzt?',106.8:'Du hast 20 % aufgeschlagen. Wird es billiger oder teurer?'}]]},
+ {n:6,lv:'●',q:'Miete 640 €: +15 %, später −15 %.',
+  h:[['Ich verstehe nicht, warum nicht wieder 640 € herauskommen.','Die Senkung: 15 % von welchem Betrag werden abgezogen?','Erst · 1,15. Dann · 0,85, aber von der neuen, höheren Miete.','1,15 · 640 € = 736 €. Dann 0,85 · 736 € = … Vergleiche mit 640 €.']],
+  c:[['nach Erhöhung',[736]],['nach Senkung',[625.6],{640:'Die 15 % Senkung rechnest du von 736 €, nicht von 640 €.'}]]}
+ ]},
+3:{t:'Fallakte 3: Grundwerte berechnen',
+ merke:'G = W : p. Nach 20 % Rabatt sind es noch 80 % des alten Preises. Ein Preis mit 19 % MwSt. sind 119 %.',
+ v:[['K04wnXsmzOE','Grundwert mit dem Dreisatz'],['VIQzSrTaiS4','Grundwert mit der Formel']],
+ a:[
+ {n:1,lv:'○',q:'Wie viel sind 100 %? z. B. 25 % sind 300.',
+  h:[['Ich weiß nicht, wie ich auf 100 % komme.','Wie oft passt der Prozentsatz in 100 %?','25 % passen 4-mal in 100 %. Also musst du 300 auch mal 4 nehmen.','b) 1 % sind 45. 100 % sind 100-mal so viel: 45 · 100 = …']],
+  c:[['a',[1200],{75:'Du hast 25 % von 300 berechnet. Gesucht ist aber das Ganze.'}],['b',[4500]],['c',[35]],['d',[640]],['e',[430]],['f',[360]],['g',[80],{45:'Du hast 75 % von 60 berechnet. 60 sind schon 75 %. Wie viel sind dann 25 %?'}],['h',[72]]]},
+ {n:2,lv:'○',q:'Grundwert: 30 % entsprechen 42; 60 % sind 75.',
+  h:[['Ich weiß nicht, ob ich mal oder geteilt rechne.','Ist das Ganze größer oder kleiner als 42?','Das Ganze ist größer als der Teil. G = W : p, also teilen durch 0,3.','a) 42 : 0,3 = 420 : 3 = …']],
+  c:[['a',[140],{12.6:'Du hast 30 % von 42 berechnet. Gesucht ist das Ganze, also teilen.'}],['b',[125],{45:'Du hast 60 % von 75 berechnet. Gesucht ist das Ganze.'}]]},
+ {n:3,lv:'◐',q:'24 beschriftete Akten sind 40 % aller Akten.',
+  h:[['Ich weiß nicht, wie der Dreisatz geht.','Was weißt du schon: Wie viel Prozent sind 24 Akten?','40 % ≙ 24. Gehe über 10 %: Teile beide Seiten durch 4.','10 % ≙ 6 Akten. Dann 100 % ≙ 6 · 10 = …']],
+  c:[['Akten insgesamt',[60],{9.6:'Du hast 40 % von 24 berechnet. 24 sind schon die 40 %.'}]]},
+ {n:4,lv:'◐',q:'Nach 25 % Rabatt noch 63 €. Ursprünglicher Preis?',
+  h:[['Ich weiß nicht, wie viel Prozent die 63 € sind.','Sind die 63 € der alte Preis oder der neue?','63 € ist der neue Preis. Nach 25 % Rabatt sind das 75 % des alten Preises.','G = 63 € : 0,75 = …']],
+  c:[['alter Preis',[84],{78.75:'Du hast 25 % von 63 € aufgeschlagen. Aber 63 € sind nicht 100 %, sondern 75 %.',47.25:'Du hast 75 % von 63 € berechnet. 63 € sind schon die 75 %.'}]]},
+ {n:5,lv:'◐',q:'Aktenschrank mit 19 % MwSt.: 297,50 €. Preis ohne MwSt.?',
+  h:[['Ich weiß nicht, wie ich die Mehrwertsteuer herausrechne.','Wie viel Prozent sind die 297,50 €, wenn der Preis ohne Steuer 100 % ist?','Mit Steuer: 100 % + 19 % = 119 %. G = W : 1,19.','G = 297,50 € : 1,19 = …']],
+  c:[['ohne MwSt.',[250],{240.98:'Du hast 19 % von 297,50 € abgezogen. Aber 297,50 € sind 119 %, nicht 100 %.',240.97:'Du hast 19 % von 297,50 € abgezogen. Aber 297,50 € sind 119 %, nicht 100 %.'}]]},
+ {n:6,lv:'●',q:'Spitzel: „Nach 20 % Rabatt 160 €, also vorher 192 €.“',
+  h:[['Ich sehe den Fehler nicht.','Prüfe rückwärts: Was kostet eine Kamera für 192 € nach 20 % Rabatt?','0,8 · 192 € ist nicht 160 €. Der Spitzel hat 20 % von 160 € genommen statt vom alten Preis.','160 € sind 80 % des alten Preises. G = 160 € : 0,8 = …']]},
+ {n:7,lv:'●',q:'Grundwerte, z. B. 70 % sind 63; 0,1 % sind 6.',
+  c:[['a',[560]],['b',[90],{44.1:'Du hast 70 % von 63 berechnet. 63 sind schon die 70 %.'}],['c',[120]],['d',[280]],['e',[6000],{600:'0,1 % ist ein Tausendstel. 6 · 1000 = …'}],['f',[65]]],
+  h:[['Ich weiß nicht, wie ich anfange.','Wie viel ist 10 % oder 1 %, wenn du weißt, wie viel 70 % sind?','b) 70 % ≙ 63. Teile durch 7: 10 % ≙ 9.','10 % ≙ 9, also 100 % ≙ 9 · 10 = …']]}
+ ]},
+4:{t:'Fallakte 4: Überall Prozente',
+ merke:'1. Was ist gegeben, was gesucht? 2. Dreisatz oder Formel: p = W : G, W = p · G, G = W : p. 3. Überschlag und Antwortsatz.',
+ v:[['D56bgocG_qU','Verminderter Grundwert'],['b0LtdkZK_48','Vermehrter und verminderter Grundwert']],
+ a:[
+ {n:1,lv:'○',q:'Tabelle mit p, W und G vervollständigen.',
+  h:[['Ich weiß nicht, welche Formel in welche Spalte gehört.','Welche Zeile ist in der Spalte leer? Das ist die gesuchte Größe.','Fehlt W: W = p · G. Fehlt G: G = W : p. Fehlt p: p = W : G.','b) W = 35 und p = 20 %. G fehlt, also G = 35 : 0,2 = …']],
+  c:[['a) W',[60]],['b) G',[175],{7:'Du hast 20 % von 35 berechnet. 35 sind schon die 20 %.'}],['c) p in %',[25]],['d) G',[320],{5:'Du hast 12,5 % von 40 berechnet. Gesucht ist das Ganze.'}],['e) W',[52]],['f) p in %',[90]]]},
+ {n:2,lv:'○',q:'Funkspruch entschlüsseln: sechs Rechnungen, sechs Buchstaben.',
+  h:[['Eine Zahl kommt im Schlüssel nicht vor.','Ist bei dieser Aufgabe der Prozentwert gesucht oder der Grundwert?','„2 % von 450“: W gesucht. „50 % sind 41“: G gesucht, denn 41 ist nur die Hälfte.','b) 50 % sind 41. Das Ganze ist doppelt so groß: 41 · 2 = …']],
+  c:[['Lösungswort',['FUNKER']]]},
+ {n:3,lv:'◐',q:'Versicherung: 25 % selbst, höchstens 300 €.',
+  h:[['Ich weiß nicht, was gesucht ist.','Was sind die 300 €: das Ganze oder ein Teil?','300 € sind 25 % des Schadens, also W. Der ganze Schaden ist G.','G = 300 € : 0,25 = …']],
+  c:[['Schaden',[1200],{75:'Du hast 25 % von 300 € berechnet. Die 300 € sind schon die 25 %.'}]]},
+ {n:4,lv:'◐',q:'Funkgerät: A 132 €, B 120 €. a) A teurer als B? b) B billiger als A?',
+  h:[['Bei a) und b) kommt dasselbe heraus.','Womit vergleichst du bei „teurer als B“, womit bei „billiger als A“?','Der Grundwert steht hinter „als“. a) G = 120 €. b) G = 132 €. W ist beide Male 12 €.','b) p = 12 : 132 = … Runde auf eine Nachkommastelle.']],
+  c:[['a) in %',[10]],['b) in %',[9.1,9.09,9],{10:'Bei b) ist der Grundwert der Preis hinter „als“, also 132 €.'}]]},
+ {n:5,lv:'●',q:'3 Paar Handschuhe je 12,90 €, 2 Mützen je 8,50 €, 20 % Rabatt. Reichen 45 €?',
+  h:[['Ich weiß nicht, in welcher Reihenfolge ich rechne.','Was musst du zuerst wissen, bevor du den Rabatt abziehen kannst?','Rechenplan: 1. alles zusammenrechnen, 2. davon bleiben 80 %, 3. mit 45 € vergleichen.','1. 3 · 12,90 € + 2 · 8,50 € = …']],
+  c:[['Betrag in €',[44.56],{55.7:'Das ist der Preis ohne Rabatt. Es gibt noch 20 % Rabatt.',11.14:'Das ist der Rabatt in Euro. Was muss sie bezahlen?'}]]},
+ {n:6,lv:'●',q:'Wahr oder falsch: −30 % und nochmal −30 % ergibt −60 %.',
+  h:[['Ich weiß nicht, wie ich das begründe.','Probiere es mit einem Preis von 100 € aus. Was kostet es nach der ersten Senkung?','Nach −30 %: 70 €. Die zweite Senkung rechnest du von 70 €, nicht von 100 €.','0,7 · 70 € = … Wie viel Prozent von 100 € sind das?']]}
+ ]},
+5:{t:'Fallakte 5: Zinsen',
+ merke:'Startkapital K ≙ Grundwert, Zinssatz p ≙ Prozentsatz, Zinsen Z ≙ Prozentwert. Z = p · K. Bank: 30 Tage pro Monat, 360 Tage pro Jahr.',
+ v:[['MgeUs-fppBA','Zinsrechnung: Begriffe'],['HHSO2nretiw','Zinsen für einige Tage']],
+ a:[
+ {n:1,lv:'○',q:'Guthaben und Jahreszinsen bei 4 % verbinden.',
+  h:[['Ich weiß nicht, wie ich die Zinsen schnell finde.','Wie viel sind 1 % von 500 €? Und dann 4 %?','4 % = 0,04. Oder: 1 % ist der hundertste Teil, dann mal 4.','500 € : 100 = 5 €. Dann 5 € · 4 = …']]},
+ {n:2,lv:'○',q:'Tabelle: Startkapital, Zinssatz, Jahreszinsen ergänzen.',
+  h:[['Ich weiß nicht, welche Formel ich nehme.','Welche Größe der Prozentrechnung entspricht dem Feld, das leer ist?','Zinsen fehlen: Z = p · K. Zinssatz fehlt: p = Z : K. Startkapital fehlt: K = Z : p.','b) p = 75 : 2500 = 0,03 = …']],
+  c:[['a',[30],{3000:'2 % ist 0,02, nicht 2. Prüfe das Komma.'}],['b in %',[3]],['c',[6000],{1.35:'Du hast 1,5 % von 90 berechnet. Gesucht ist das Startkapital.'}],['d',[20]],['e in %',[1.2]],['f',[1500]]]},
+ {n:3,lv:'◐',q:'6400 € das ganze Jahr, Ende 6608 €. Zinssatz?',
+  h:[['Ich weiß nicht, was die Zinsen sind.','Um wie viel Euro ist das Guthaben im Jahr gewachsen?','Zinsen = 6608 € − 6400 €. Dann p = Z : K mit K = 6400 €.','Z = 208 €. p = 208 : 6400 = …']],
+  c:[['Zinssatz in %',[3.25],{3.15:'Du hast durch 6608 € geteilt. Das Startkapital ist 6400 €.',103.25:'Das ist das ganze Guthaben in Prozent. Wie viel Prozent sind nur die Zinsen?'}]]},
+ {n:4,lv:'◐',q:'0,6 % Zinssatz bringen 27 € Zinsen. Startguthaben?',
+  h:[['Ich weiß nicht, ob ich mal oder geteilt rechne.','Ist das Startguthaben größer oder kleiner als 27 €?','Gesucht ist das Ganze: K = Z : p = 27 € : 0,006.','27 : 0,006 = 27 000 : 6 = …']],
+  c:[['Startguthaben',[4500],{0.16:'Du hast 0,6 % von 27 € berechnet. Gesucht ist das Startguthaben.',45:'Prüfe das Komma: 0,6 % = 0,006.'}]]},
+ {n:5,lv:'◐',q:'3600 € für 5 Monate zu 2 % pro Jahr.',
+  h:[['Ich weiß nicht, wie ich mit den Monaten rechne.','Wie viele Tage sind 5 Monate bei der Bank? Welcher Teil des Jahres ist das?','Erst die Jahreszinsen: 0,02 · 3600 €. Dann den Anteil 150 Tage von 360 Tagen.','Jahreszinsen: 72 €. Dann 72 € · 150 : 360 = …']],
+  c:[['Zinsen',[30],{72:'Das sind die Zinsen für ein ganzes Jahr. Das Geld liegt nur 5 Monate.'}]]},
+ {n:6,lv:'●',q:'3000 € leihen: Bank A 6,5 %, Bank B 4,9 % + 50 € Gebühr.',
+  h:[['Ich weiß nicht, wie ich die Angebote vergleiche.','Wie viel Euro kostet das Leihen bei jeder Bank insgesamt?','A: nur Zinsen. B: Zinsen plus 50 €. Vergleiche die Euro-Beträge, nicht die Zinssätze.','A: 0,065 · 3000 € = … B: 0,049 · 3000 € + 50 € = …']],
+  c:[['Kosten A',[195]],['Kosten B',[197],{147:'Bei B kommt noch die Gebühr von 50 € dazu.'}]]}
+ ]},
+6:{t:'Zusatzakte: Zinseszinsen',
+ merke:'Zinsen werden mitverzinst. K = (1 + p)^t · G. Bei 2 % ist der Zinsfaktor 1,02.',
+ v:[['jpHznfL_TeE','Zinseszins: der lange Weg'],['NIdWRErSsso','Zinseszinsformel']],
+ a:[
+ {n:1,lv:'○',q:'Zinsfaktor angeben, z. B. bei 1,5 %.',
+  h:[['Ich weiß nicht, was ein Zinsfaktor ist.','Wie viel Prozent des Guthabens hast du nach einem Jahr, wenn 2 % dazukommen?','100 % + 2 % = 102 % = 1,02. Das ist der Zinsfaktor.','b) 100 % + 1,5 % = 101,5 % = …']],
+  c:[['a',[1.02],{1.2:'2 % = 0,02. Also 1 + 0,02 = …'}],['b',[1.015],{1.15:'1,5 % = 0,015, nicht 0,15.'}],['c',[1.008],{1.08:'0,8 % = 0,008.'}],['d',[1.04]]]},
+ {n:2,lv:'◐',q:'Mia und Tom: je 8000 €, 3 Jahre zu 3 %.',
+  h:[['Ich verstehe den Unterschied zwischen Mia und Tom nicht.','Bekommt Tom im 2. Jahr Zinsen auf 8000 € oder auf mehr?','Mia: jedes Jahr Zinsen auf 8000 €. Tom: jedes Jahr Zinsen auf das neue, größere Guthaben.','Tom: 1,03 · 8000 € = 8240 €. Dann 1,03 · 8240 € = … Oder gleich 1,03³ · 8000 €.']],
+  c:[['a) Mia',[720]],['b) Tom Guthaben',[8741.82],{8720:'Das wären 3 · 240 € Zinsen ohne Zinseszins. Bei Tom werden die Zinsen mitverzinst.'}]]},
+ {n:3,lv:'◐',q:'2500 € 4 Jahre zu 1,5 % mit Zinseszins.',
+  h:[['Ich weiß nicht, wie ich die Formel benutze.','Was ist hier G, was ist der Zinsfaktor, was ist t?','G = 2500 €, Zinsfaktor 1,015, t = 4. Also K = 1,015⁴ · 2500 €.','Tippe in den Taschenrechner: 1,015 ^ 4 · 2500 = …']],
+  c:[['a) Betrag',[2653.41],{2650:'So rechnet man ohne Zinseszins (4 · 1,5 %). Hier werden die Zinsen mitverzinst.'}],['b) Zunahme in %',[6.1,6.14,6.1]]]},
+ {n:4,lv:'●',q:'50 000 €: A jährlich 2 %, B nach 2 Jahren einmal 4 %.',
+  h:[['Ich denke, beide sind gleich.','Bekommst du bei A im zweiten Jahr Zinsen auf 50 000 € oder auf mehr?','A: 1,02² · 50 000 €. B: 1,04 · 50 000 €.','1,02 · 1,02 = … Ist das mehr oder weniger als 1,04?']],
+  c:[['A',[52020]],['B',[52000]]]},
+ {n:5,lv:'●',q:'1000 € zu 2,5 %: Wann erstmals mehr als 1200 €?',
+  h:[['Ich weiß nicht, wie ich systematisch probiere.','Welchen Wert für t probierst du zuerst? Ist das Ergebnis zu groß oder zu klein?','Setze in K = 1,025^t · 1000 € nacheinander t = 5, 6, 7, … ein.','t = 7: 1,025⁷ · 1000 € = … Reicht das schon?']],
+  c:[['Jahre',[8],{7:'Nach 7 Jahren sind es etwa 1188,69 €. Das ist noch weniger als 1200 €.'}]]},
+ {n:6,lv:'●',q:'Faustregel 72 : p für p = 3 % überprüfen.',
+  h:[['Ich weiß nicht, was ich überprüfen soll.','Was sagt die Faustregel voraus? Was müsste dann mit 100 € passiert sein?','72 : 3 = 24 Jahre. Nach 24 Jahren sollten aus 100 € etwa 200 € geworden sein.','1,03 ^ 24 · 100 € = … Sind das etwa 200 €?']],
+  c:[['Jahre',[24]],['Kapital',[203.28]]]}
+ ]},
+7:{t:'Check-out: Das Verhör des Rabattkönigs',
+ merke:'p = W : G · W = p · G · G = W : p. Rabatt p %: es bleiben (100 − p) %. Mit 19 % MwSt.: 119 %. Zinsen: K ≙ G, p ≙ p, Z ≙ W.',
+ v:[['mLbK1IHIN7U','Alle drei Grundaufgaben mit dem Dreisatz']],
+ a:[
+ {n:1,lv:'○',q:'A 12 von 40, B 9 von 25, C 14 von 50: Anteile vergleichen.',
+  h:[['Ich weiß nicht, wie ich vergleiche.','Was müsste gleich sein, damit man die Anteile direkt vergleichen kann?','Rechne jeden Anteil in Prozent um: p = W : G.','A: 12 : 40 = 0,3 = …']],
+  c:[['A',[30]],['B',[36]],['C',[28]]]},
+ {n:2,lv:'○',q:'„15 % von 1200 kg sind 180 kg“: p, G, W benennen.',
+  h:[['Ich bin unsicher bei den Begriffen.','Welche Zahl hat ein %-Zeichen? Welche steht nach „von“?','Mit %-Zeichen: p. Nach „von“: G (das Ganze). Der Rest ist W.','15 % ist p. 1200 kg steht nach „von“, also … ']]},
+ {n:3,lv:'◐',q:'234 von 650; 16 % sind 360 €; 35 % von 2400 kg.',
+  h:[['Ich weiß nicht, welche Grundaufgabe es ist.','Welche zwei Größen sind gegeben? Welche fehlt?','a) W und G gegeben → p. b) p und W gegeben → G. c) p und G gegeben → W.','b) G = 360 € : 0,16 = …']],
+  c:[['a in %',[36]],['b',[2250],{57.6:'Du hast 16 % von 360 € berechnet. 360 € sind schon die 16 %.'}],['c',[840]]]},
+ {n:4,lv:'◐',q:'430 % von 120 km; 0,84 € mit 25 % Rabatt; 53,55 € mit MwSt.',
+  h:[['Ich weiß nicht, wie ich mit über 100 % rechne.','Wird das Ergebnis größer oder kleiner als 120 km?','430 % = 4,3. W = 4,3 · 120 km.','4,3 · 120 = …'],
+     ['Ich weiß nicht, wie ich die MwSt. herausrechne.','Wie viel Prozent sind 53,55 €?','53,55 € sind 119 %. G = 53,55 € : 1,19.','53,55 : 1,19 = …']],
+  c:[['a km',[516]],['b €',[0.63],{0.21:'Das ist der Rabatt. Was kostet der Block jetzt?'}],['c €',[45],{43.37:'Du hast 19 % von 53,55 € abgezogen. Aber 53,55 € sind 119 %.',43.38:'Du hast 19 % von 53,55 € abgezogen. Aber 53,55 € sind 119 %.'}]]},
+ {n:5,lv:'●',q:'Angebot I: 320 € mit 20 % Rabatt. Angebot II: 210 € + 19 % MwSt.',
+  h:[['Ich weiß nicht, wie ich die Angebote vergleiche.','Was musst du bei jedem Angebot zuerst ausrechnen?','I: es bleiben 80 % von 320 €. II: es sind 119 % von 210 €.','I: 0,8 · 320 € = … II: 1,19 · 210 € = …']],
+  c:[['I',[256]],['II',[249.9]]]},
+ {n:6,lv:'◐',q:'Zinstabelle mit Guthaben nach einem Jahr.',
+  h:[['Ich weiß nicht, was das Guthaben nach einem Jahr ist.','Was kommt zum Startkapital am Jahresende dazu?','Guthaben nach einem Jahr = Startkapital + Zinsen.','a) Z = 0,02 · 900 € = 18 €. Guthaben: 900 € + 18 € = …']],
+  c:[['a Guthaben',[918]],['b Startkapital',[2400]],['c Zinssatz %',[3.2]],['d Zinsen',[54]]]},
+ {n:7,lv:'●',q:'a) 240 € + Einzahlungen am 1.4. und 1.10. b) 4120 € am Jahresende bei 3 %.',
+  h:[['Ich weiß nicht, wie ich die Einzahlungen verzinse.','Wie viele Monate liegt jeder Betrag bis zum Jahresende auf dem Konto?','240 €: 12 Monate. 150 € ab 1. April: 9 Monate. 200 € ab 1. Oktober: 3 Monate.','150 €: Jahreszinsen 4,50 €. Für 9 Monate: 4,50 € · 9 : 12 = …'],
+     ['Ich weiß nicht, wie ich bei b) zurückrechne.','Sind 4120 € das Startkapital oder schon mehr?','4120 € sind 103 % des Startkapitals. K = 4120 € : 1,03.','4120 : 1,03 = …']],
+  c:[['a €',[602.08,602.07]],['b €',[4000],{3996.4:'Du hast 3 % von 4120 € abgezogen. Aber 4120 € sind 103 %, nicht 100 %.'}]]}
+ ]}
+};
+
+</script>
+<script>
+{
+const sel=document.getElementById('sel'),nav=document.getElementById('nav'),m=document.getElementById('m');
+let ab=2,ti=0,view='menu',hi=0,step=0,vals={},res=null;
+const keys=Object.keys(AB).map(Number);
+sel.innerHTML=keys.map(k=>`<option value="${k}">AB ${k} · ${AB[k].t}</option>`).join('');
+const num=s=>{s=String(s).trim().replace(/\s|€|%|km|kg|m²/g,'');if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');s=s.replace(',','.');return s===''?NaN:Number(s)};
+const near=(a,b)=>Math.abs(a-b)<0.011;
+function setHash(){history.replaceState(null,'','#ab'+ab+'-a'+AB[ab].a[ti].n)}
+function draw(){
+ const A=AB[ab],t=A.a[ti];
+ sel.value=ab;
+ nav.innerHTML=A.a.map((x,i)=>`<button aria-pressed="${i===ti}" data-i="${i}">Aufg. ${x.n}</button>`).join('');
+ let h=`<section class="card"><h2>Aufgabe ${t.n} <span class="lv">${t.lv}</span></h2><p class="q">${t.q}</p>`;
+ if(view==='menu'){
+  h+=`<p class="ask">Wo hängst du? Wähle deine Frage.</p><div class="opts">`+
+   (t.h||[]).map((x,i)=>`<button data-act="help" data-i="${i}">${x[0]}</button>`).join('')+
+   (t.c?`<button data-act="check">Ich habe ein Ergebnis und möchte es prüfen.</button>`:'')+
+   `<button class="alt" data-act="topic">Ich verstehe das Thema noch nicht.</button>`+
+   `<button class="alt" data-act="talk">Meine Frage ist nicht dabei.</button></div>`;
+ }else if(view==='help'){
+  const x=t.h[hi],L=['Frage an dich','Hinweis','So kannst du anfangen'];
+  h+=`<p class="ask">${x[0]}</p>`;
+  for(let k=0;k<=step;k++)h+=`<div class="box"><h3>${L[k]}</h3><p>${x[k+1]}</p></div>`;
+  h+=`<div class="row"><button class="pri" data-act="go">Jetzt geht es weiter</button>`+
+   (step<2?`<button class="sec" data-act="more">Ich komme noch nicht weiter</button>`:`<button class="sec" data-act="talk">Ich komme immer noch nicht weiter</button>`)+`</div>`;
+  h+=`<button class="back" data-act="menu">andere Frage wählen</button>`;
+ }else if(view==='check'){
+  h+=`<p class="ask">Trage deine Ergebnisse ein. Du bekommst eine Rückmeldung zu jedem Feld.</p><div class="chk">`+
+   t.c.map((c,i)=>{const r=res&&res[i];return `<label for="c${i}">${c[0]}</label><input id="c${i}" data-i="${i}" inputmode="${typeof c[1][0]==='string'?'text':'decimal'}" autocomplete="off" value="${vals[i]||''}"><span class="fb ${r?r.k:''}">${r?r.s:''}</span>`}).join('')+`</div>`;
+  h+=`<div class="row"><button class="pri" data-act="test">Prüfen</button></div>`;
+  if(res&&res.all)h+=`<div class="box"><h3>Alles richtig</h3><p>Kannst du jemandem erklären, wie du gerechnet hast? Dann hilf als Ermittlungspartner:in (unten auf der Seite).</p></div>`;
+  else if(res&&res.some)h+=`<div class="box"><h3>Noch nicht alles</h3><p>Lies die Rückfrage neben dem Feld und rechne noch einmal. Hilft das nicht, wähle deine Frage.</p></div>`;
+  h+=`<button class="back" data-act="menu">zurück zu den Fragen</button>`;
+ }else if(view==='topic'){
+  h+=`<div class="box"><h3>Merke</h3><p>${A.merke}</p></div><div class="box"><h3>Erklärvideos</h3><p>`+
+   A.v.map(v=>`<a href="https://www.youtube-nocookie.com/embed/${v[0]}" target="_blank" rel="noopener">${v[1]}</a>`).join('<br>')+
+   `</p></div><p class="q">Schau dir danach die Aufgabe noch einmal an. Was ist gegeben, was ist gesucht?</p><button class="back" data-act="menu">zurück zu den Fragen</button>`;
+ }else if(view==='talk'){
+  h+=`<div class="box"><h3>Sprich mit jemandem</h3><p>Frag zuerst jemanden aus deiner Gruppe. Kommt ihr zu zweit nicht weiter, meldet euch bei der Lehrkraft. Zeigt, was ihr schon habt.</p></div>`+
+   `<div class="box"><h3>So kannst du fragen</h3><p>„Ich verstehe nicht, warum …“<br>„Ich habe … gerechnet, aber …“<br>„Ist hier … der Grundwert?“<br>„Ich weiß nicht, ob ich mal oder geteilt rechne, weil …“</p></div>`+
+   `<button class="back" data-act="menu">zurück zu den Fragen</button>`;
+ }
+ m.innerHTML=h+`</section>`;
+}
+function test(){
+ const t=AB[ab].a[ti];let all=true,some=false;
+ res=t.c.map((c,i)=>{
+  const v=(vals[i]||'').trim();
+  if(!v){all=false;return {k:'',s:''}}
+  if(typeof c[1][0]==='string'){const ok=c[1].some(a=>a.toUpperCase()===v.toUpperCase().replace(/\s/g,''));if(!ok){all=false;some=true}return ok?{k:'ok',s:'Stimmt.'}:{k:'no',s:'Noch nicht. Welche Zahl hast du in deinem Schlüssel nicht gefunden?'}}
+  const n=num(v);
+  if(isNaN(n)){all=false;some=true;return {k:'no',s:'Gib nur eine Zahl ein, z. B. 12,5.'}}
+  if(c[1].some(a=>near(a,n)))return {k:'ok',s:'Stimmt.'};
+  all=false;some=true;
+  const w=c[2]?Object.keys(c[2]).find(k=>near(Number(k),n)):null;
+  return {k:'no',s:w?c[2][w]:'Stimmt noch nicht. Welche Zahl hast du als Grundwert genommen? Ist das wirklich das Ganze?'};
+ });
+ res.all=all;res.some=some;draw();
+}
+sel.addEventListener('change',()=>{ab=+sel.value;ti=0;view='menu';vals={};res=null;setHash();draw()});
+nav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ti=+b.dataset.i;view='menu';vals={};res=null;setHash();draw()});
+m.addEventListener('input',e=>{if(e.target.dataset.i!==undefined)vals[e.target.dataset.i]=e.target.value});
+m.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.act;
+ if(a==='help'){view='help';hi=+b.dataset.i;step=0}
+ else if(a==='more'){step++}
+ else if(a==='go'){view='menu'}
+ else if(['check','topic','talk','menu'].includes(a)){view=a;if(a==='check')res=null}
+ else if(a==='test'){test();return}
+ draw();
+});
+const mh=location.hash.match(/^#ab(\d)(?:-a(\d))?/);
+if(mh&&AB[+mh[1]]){ab=+mh[1];if(mh[2]){const i=AB[ab].a.findIndex(x=>x.n===+mh[2]);if(i>=0)ti=i}}
+draw();
+}
+</script>
+</body>
+</html>
